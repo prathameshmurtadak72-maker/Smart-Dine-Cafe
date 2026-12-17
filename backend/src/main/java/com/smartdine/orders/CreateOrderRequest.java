@@ -18,8 +18,12 @@ public record CreateOrderRequest(
     @Size(max = 20)
     @Pattern(regexp = "^[0-9+() -]{7,20}$", message = "Invalid customer phone")
     String customerPhone,
-    UUID customerKey
+    UUID customerKey,
+    @jakarta.validation.constraints.Pattern(regexp = "^(CASH|ONLINE)$") String paymentMethod
 ) {
+    public CreateOrderRequest {
+        if (paymentMethod == null || paymentMethod.isBlank()) paymentMethod = "CASH";
+    }
     public record OrderLineRequest(
         @NotNull UUID menuItemId,
         @NotNull @Positive Integer quantity
