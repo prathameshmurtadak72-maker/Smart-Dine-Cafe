@@ -15,6 +15,9 @@ services:
       - key: DB_PASSWORD
         sync: false
       - key: JWT_SECRET
-        sync: false
+        generateValue: true
       - key: FRONTEND_URL
-        sync: false
+        fromService:
+          type: web
+          name: smart-dine-cafe
+          envVarKey: RENDER_EXTERNAL_URL
