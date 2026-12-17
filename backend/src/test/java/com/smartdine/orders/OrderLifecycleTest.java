@@ -1,0 +1,153 @@
+package com.smartdine.orders;
+
+import com.smartdine.menu.MenuCategoryRepository;
+import com.smartdine.menu.MenuItemRepository;
+import com.smartdine.restaurants.RestaurantRepository;
+import com.smartdine.tables.DiningTableRepository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+class OrderLifecycleTest {
+
+    private static final UUID ORDER_ID = UUID.randomUUID();
+    private static final UUID RESTAURANT_ID = UUID.randomUUID();
+    private static final UUID TABLE_ID = UUID.randomUUID();
+
+    private OrderRepository orderRepository;
+    private OrderItemRepository orderItemRepository;
+    private DiningTableRepository tableRepository;
+    private OrderService orderService;
+
+    @BeforeEach
+    void setUp() {
+        orderRepository = mock(OrderRepository.class);
+        orderItemRepository = mock(OrderItemRepository.class);
+        tableRepository = mock(DiningTableRepository.class);
+
+        orderService = new OrderService(
+                orderRepository,
+                orderItemRepository,
+                tableRepository,
+                mock(RestaurantRepository.class),
+                mock(MenuItemRepository.class),
+                mock(MenuCategoryRepository.class)
+        );
+
+        when(orderRepository.save(any(Order.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+        when(orderItemRepository.findByOrderId(ORDER_ID)).thenReturn(List.of());
+        when(tableRepository.findByIdAndRestaurantId(TABLE_ID, RESTAURANT_ID))
+                .thenReturn(Optional.empty());
+    }
+
+    private Order prepareOrder(String status, String paymentStatus) {
+        Order order = new Order();
+        order.setId(ORDER_ID);
+        order.setRestaurantId(RESTAURANT_ID);
+        order.setTableId(TABLE_ID);
+        order.setStatus(status);
+        order.setPaymentStatus(paymentStatus);
+        order.setPaymentMethod("CASH");
+        when(orderRepository.findByIdAndRestaurantId(ORDER_ID, RESTAURANT_ID))
+                .thenReturn(Optional.of(order));
+        return order;
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "PLACED, ACCEPTED",
+            "ACCEPTED, PREPARING",
+            "PREPARING, READY",
+            "READY, SERVED"
+    })
+    void allowsOnlyNextForwardOrderTransition(String current, String next) {
+        prepareOrder(current, "UNPAID");
+
+        OrderResponse response = orderService.updateOrderStatus(
+                ORDER_ID, RESTAURANT_ID, next);
+
+        assertEquals(next, response.status());
+        verify(orderRepository).save(any(Order.class));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "PLACED, PREPARING",
+            "ACCEPTED, READY",
+            "PREPARING, SERVED",
+            "READY, ACCEPTED",
+            "SERVED, CANCELLED",
+            "CANCELLED, ACCEPTED"
+    })
+    void rejectsInvalidOrderStatusTransitions(String current, String next) {
+        prepareOrder(current, "UNPAID");
+
+        ResponseStatusException exception = assertThrows(
+                ResponseStatusException.class,
+                () -> orderService.updateOrderStatus(ORDER_ID, RESTAURANT_ID, next)
+        );
+
+        assertEquals(400, exception.getStatusCode().value());
+        verify(orderRepository, never()).save(any(Order.class));
+    }
+
+    @Test
+    void allowsCancellationOfUnpaidPlacedOrder() {
+        prepareOrder("PLACED", "UNPAID");
+
+        OrderResponse response = orderService.updateOrderStatus(
+                ORDER_ID, RESTAURANT_ID, "CANCELLED");
+
+        assertEquals("CANCELLED", response.status());
+    }
+
+    @Test
+    void preventsCancellationOfPaidPlacedOrder() {
+        prepareOrder("PLACED", "PAID");
+
+        ResponseStatusException exception = assertThrows(
+                ResponseStatusException.class,
+                () -> orderService.updateOrderStatus(
+                        ORDER_ID, RESTAURANT_ID, "CANCELLED")
+        );
+
+        assertEquals(400, exception.getStatusCode().value());
+        verify(orderRepository, never()).save(any(Order.class));
+    }
+
+    @Test
+    void confirmsPaymentForNonCancelledOrder() {
+        prepareOrder("SERVED", "UNPAID");
+
+        OrderResponse response = orderService.updatePaymentStatus(
+                ORDER_ID, RESTAURANT_ID, "PAID");
+
+        assertEquals("PAID", response.paymentStatus());
+        assertEquals("SERVED", response.status());
+    }
+
+    @Test
+    void preventsPaymentConfirmationForCancelledOrder() {
+        prepareOrder("CANCELLED", "UNPAID");
+
+        ResponseStatusException exception = assertThrows(
+                ResponseStatusException.class,
+                () -> orderService.updatePaymentStatus(
+                        ORDER_ID, RESTAURANT_ID, "PAID")
+        );
+
+        assertEquals(400, exception.getStatusCode().value());
+        verify(orderRepository, never()).save(any(Order.class));
+    }
+}
