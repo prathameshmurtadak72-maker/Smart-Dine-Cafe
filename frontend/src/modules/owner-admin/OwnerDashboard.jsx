@@ -547,6 +547,8 @@ export default function OwnerDashboard() {
         <div class="details">
           <strong>Order:</strong> #${escapeHtml(order.orderNumber ?? 'Pending')}<br>
           <strong>Date:</strong> ${escapeHtml(order.createdAt ? new Date(order.createdAt).toLocaleString('en-IN') : '')}<br>
+          <strong>Customer:</strong> ${escapeHtml(order.customerName || 'Walk-in customer')}<br>
+          <strong>Mobile:</strong> ${escapeHtml(order.customerPhone || 'Not provided')}<br>
           <strong>Table:</strong> ${escapeHtml(order.tableLabel || 'N/A')}<br>
           <strong>Status:</strong> ${escapeHtml(order.status)}
         </div>
