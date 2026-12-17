@@ -707,7 +707,7 @@ export default function OwnerDashboard() {
                 <span>Total Revenue</span>
                 <strong>
                   {formatINR(orders
-                    .filter(o => o.status === 'SERVED')
+                    .filter(o => o.status === 'SERVED' && o.paymentStatus === 'PAID')
                     .reduce((total, o) => total + Number(o.totalAmount || 0), 0))}
                 </strong>
               </div>
@@ -723,7 +723,7 @@ export default function OwnerDashboard() {
                 const now = new Date();
 
                 const servedOrders = orders.filter(
-                  o => o.status === 'SERVED' && o.createdAt
+                  o => o.status === 'SERVED' && o.paymentStatus === 'PAID' && o.createdAt
                 );
 
                 const getRevenue = (start, end) =>
@@ -843,18 +843,22 @@ export default function OwnerDashboard() {
                   o => o.status === 'SERVED'
                 );
 
+                const paidServedOrders = servedOrders.filter(
+                  o => o.paymentStatus === 'PAID'
+                );
+
                 const todayServedOrders = todayOrders.filter(
-                  o => o.status === 'SERVED'
+                  o => o.status === 'SERVED' && o.paymentStatus === 'PAID'
                 );
 
                 const todayRevenue = todayServedOrders.reduce(
                   (sum, o) => sum + Number(o.totalAmount || 0), 0
                 );
 
-                const averageOrderValue = servedOrders.length
-                  ? servedOrders.reduce(
+                const averageOrderValue = paidServedOrders.length
+                  ? paidServedOrders.reduce(
                       (sum, o) => sum + Number(o.totalAmount || 0), 0
-                    ) / servedOrders.length
+                    ) / paidServedOrders.length
                   : 0;
 
                 const itemStats = {};
