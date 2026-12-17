@@ -16,7 +16,9 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 @Service
@@ -76,8 +78,15 @@ public class OrderService {
 
         BigDecimal subtotal = BigDecimal.ZERO;
         List<OrderItem> orderItems = new ArrayList<>();
+        Set<UUID> requestedMenuItemIds = new HashSet<>();
 
         for (CreateOrderRequest.OrderLineRequest line : request.items()) {
+
+            if (!requestedMenuItemIds.add(line.menuItemId())) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Duplicate menu items are not allowed in one order");
+            }
 
             MenuItem menuItem = menuItemRepository
                     .findByIdAndRestaurantId(line.menuItemId(), restaurantId)
