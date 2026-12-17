@@ -88,6 +88,9 @@ export default function OwnerDashboard() {
   const [imageUploadMessage, setImageUploadMessage] = useState('');
   const [menuError, setMenuError] = useState('');
   const [tables, setTables] = useState(null);
+  const [wifiSettings, setWifiSettings] = useState({ enabled: false, ssid: '', password: '' });
+  const [wifiBusy, setWifiBusy] = useState(false);
+  const [wifiError, setWifiError] = useState('');
   const [orders, setOrders] = useState(null);
   const [orderSearch, setOrderSearch] = useState('');
   const [orderStatusFilter, setOrderStatusFilter] = useState('ALL');
@@ -144,6 +147,30 @@ export default function OwnerDashboard() {
       setTables(await api('/owner/tables'));
     } catch (e) {
       setError(e.message);
+    }
+  }
+
+  async function loadWifiSettings() {
+    try {
+      setWifiSettings(await api('/owner/settings/wifi'));
+      setWifiError('');
+    } catch (e) {
+      setWifiError(e.message);
+    }
+  }
+
+  async function saveWifiSettings(event) {
+    event.preventDefault();
+    setWifiBusy(true);
+    setWifiError('');
+    try {
+      const saved = await api('/owner/settings/wifi', wifiSettings, 'PUT');
+      setWifiSettings(saved);
+      setWifiError('Wi-Fi settings saved successfully.');
+    } catch (e) {
+      setWifiError(e.message);
+    } finally {
+      setWifiBusy(false);
     }
   }
 
@@ -301,7 +328,7 @@ export default function OwnerDashboard() {
   }
 
   async function refreshDashboard() {
-    await Promise.all([loadTables(), loadOrders(), loadMenu()]);
+    await Promise.all([loadTables(), loadOrders(), loadMenu(), loadWifiSettings()]);
   }
 
   useEffect(() => {
@@ -1198,6 +1225,54 @@ export default function OwnerDashboard() {
             </div>
           </>
         )}
+      </section>
+
+      <section className="owner-section wifi-settings-section">
+        <div className="section-heading">
+          <div>
+            <h2>Guest Wi-Fi Settings</h2>
+            <p>Manage the network details shown on your restaurant QR menu.</p>
+          </div>
+          <span className={wifiSettings.enabled ? 'wifi-status is-enabled' : 'wifi-status'}>
+            {wifiSettings.enabled ? 'Enabled' : 'Hidden from guests'}
+          </span>
+        </div>
+        <form className="wifi-settings-form" onSubmit={saveWifiSettings}>
+          <label className="wifi-enabled-toggle">
+            <input
+              type="checkbox"
+              checked={Boolean(wifiSettings.enabled)}
+              onChange={event => setWifiSettings(current => ({ ...current, enabled: event.target.checked }))}
+            />
+            Show Wi-Fi network name on customer QR menu
+          </label>
+          <label>
+            Network name (SSID)
+            <input
+              type="text"
+              maxLength="80"
+              value={wifiSettings.ssid || ''}
+              onChange={event => setWifiSettings(current => ({ ...current, ssid: event.target.value }))}
+              placeholder="Cafe Wi-Fi"
+            />
+          </label>
+          <label>
+            Wi-Fi password (owner only)
+            <input
+              type="password"
+              maxLength="128"
+              autoComplete="new-password"
+              value={wifiSettings.password || ''}
+              onChange={event => setWifiSettings(current => ({ ...current, password: event.target.value }))}
+              placeholder="Enter network password"
+            />
+          </label>
+          <p className="wifi-settings-note">The saved password stays in the owner dashboard and is not sent to the public menu.</p>
+          <button type="submit" disabled={wifiBusy}>
+            {wifiBusy ? 'Saving...' : 'Save Wi-Fi Settings'}
+          </button>
+          {wifiError && <p role="status" className="wifi-settings-feedback">{wifiError}</p>}
+        </form>
       </section>
 
       <section className="owner-section">
