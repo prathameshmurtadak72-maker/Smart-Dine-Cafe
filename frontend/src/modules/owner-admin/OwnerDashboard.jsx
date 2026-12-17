@@ -1176,13 +1176,16 @@ export default function OwnerDashboard() {
               <div className="orders-panel-buttons">
                 <button
                   type="button"
+                  className={ordersPanelExpanded ? 'orders-toggle-button is-expanded' : 'orders-toggle-button'}
                   onClick={() => setOrdersPanelExpanded(value => !value)}
                   aria-expanded={ordersPanelExpanded}
                   aria-controls="orders-viewport"
                   aria-label={ordersPanelExpanded ? 'Collapse orders to first four' : 'Expand to show all orders'}
                   title={ordersPanelExpanded ? 'Show only first 4 orders' : 'Show all orders'}
+                  disabled={filteredOrders.length <= ORDERS_PREVIEW_COUNT}
                 >
-                  {ordersPanelExpanded ? '↑ Show less' : '↓ Show all orders'}
+                  <span className="orders-toggle-chevron" aria-hidden="true">{ordersPanelExpanded ? '⌃' : '⌄'}</span>
+                  {ordersPanelExpanded ? 'Show only 4 orders' : `Show ${Math.max(0, filteredOrders.length - ORDERS_PREVIEW_COUNT)} more orders`}
                 </button>
               </div>
             </div>
