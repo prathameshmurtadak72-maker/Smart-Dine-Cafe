@@ -12,6 +12,8 @@ public record OrderResponse(
     String tableLabel,
     String status,
     BigDecimal subtotal,
+    BigDecimal taxRate,
+    BigDecimal taxAmount,
     BigDecimal totalAmount,
     String customerNote,
     String customerName,
