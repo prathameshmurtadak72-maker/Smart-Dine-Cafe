@@ -350,7 +350,9 @@ export default function OwnerDashboard() {
     orderPage * ORDERS_PER_PAGE,
     (orderPage + 1) * ORDERS_PER_PAGE
   );
-  if (orderPage >= orderPageCount && orderPage !== 0) setOrderPage(orderPageCount - 1);
+  useEffect(() => {
+    if (orderPage >= orderPageCount) setOrderPage(orderPageCount - 1);
+  }, [orderPage, orderPageCount]);
 
   const exportOrdersCsv = () => {
     const quote = value =>
