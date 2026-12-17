@@ -222,6 +222,7 @@ export default function OwnerDashboard() {
 
   async function uploadMenuImage(event) {
     const file = event.target.files?.[0];
+    const form = event.currentTarget.form;
     if (!file) return;
     const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
     const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
@@ -256,7 +257,7 @@ export default function OwnerDashboard() {
       if (!response.ok || !result.secure_url) {
         throw new Error(result.error?.message || 'Cloudinary upload failed.');
       }
-      const imageField = event.currentTarget.form?.elements?.imageUrl;
+      const imageField = form?.elements?.imageUrl;
       if (imageField) imageField.value = result.secure_url;
       setImageUploadMessage('Photo uploaded. Save the food item to publish it on the customer menu.');
     } catch (error) {
