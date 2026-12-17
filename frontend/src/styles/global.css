@@ -1405,3 +1405,96 @@ img {
 .customer-profile-favourites li span {
   opacity: 0.75;
 }
+
+
+/* Compact, fixed-height owner order browser */
+.orders-panel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0 10px;
+  padding: 10px 13px;
+  border: 1px solid #e3ebe2;
+  border-radius: 12px;
+  background: #f8fbf7;
+}
+
+.orders-panel-hint {
+  color: #647568;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.orders-panel-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.orders-panel-buttons button {
+  min-width: 38px;
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid #dce7dc;
+  border-radius: 9px;
+  background: #fff;
+  color: #145b3d;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.orders-panel-buttons button:last-child {
+  padding-inline: 13px;
+  background: #176b49;
+  border-color: #176b49;
+  color: #fff;
+  font-size: 12px;
+}
+
+.orders-panel-buttons button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.orders-viewport {
+  max-height: 720px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 3px 5px 8px 2px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.orders-viewport .orders-list {
+  align-items: start;
+}
+
+.orders-viewport .order-card {
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .orders-viewport {
+    max-height: 650px;
+  }
+}
+
+@media (max-width: 600px) {
+  .orders-panel-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .orders-panel-buttons {
+    width: 100%;
+  }
+
+  .orders-panel-buttons button:last-child {
+    flex: 1;
+  }
+
+  .orders-viewport {
+    max-height: 560px;
+  }
+}
