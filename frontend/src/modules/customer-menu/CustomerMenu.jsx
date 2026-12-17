@@ -354,6 +354,14 @@ export default function CustomerMenu() {
         </p>
       </section>
 
+      {menu.wifiEnabled && menu.wifiSsid && (
+        <section className="customer-wifi-card" aria-label="Guest Wi-Fi details">
+          <span className="menu-eyebrow">COMPLIMENTARY GUEST WI-FI</span>
+          <strong>{menu.wifiSsid}</strong>
+          <p>Please ask our team for the Wi-Fi password.</p>
+        </section>
+      )}
+
       {menu.categories?.length ? (
         <div className="menu-categories">
           {menu.categories.map((category, index) => (
