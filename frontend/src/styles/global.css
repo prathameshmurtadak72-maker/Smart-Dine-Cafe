@@ -1679,3 +1679,12 @@ img {
   .menu-admin-item-info img { width: 54px; height: 54px; flex-basis: 54px; }
   .menu-admin-actions button { flex: 1 1 auto; }
 }
+
+
+.menu-upload-hint {
+  display: block;
+  margin-top: -5px;
+  color: #c7c9b9;
+  font-size: 11px;
+  line-height: 1.6;
+}
