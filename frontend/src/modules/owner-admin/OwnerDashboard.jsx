@@ -84,6 +84,8 @@ export default function OwnerDashboard() {
   const [editingCategoryId, setEditingCategoryId] = useState(null);
   const [editingMenuItemId, setEditingMenuItemId] = useState(null);
   const [menuBusy, setMenuBusy] = useState(false);
+  const [imageUploading, setImageUploading] = useState(false);
+  const [imageUploadMessage, setImageUploadMessage] = useState('');
   const [menuError, setMenuError] = useState('');
   const [tables, setTables] = useState(null);
   const [orders, setOrders] = useState(null);
@@ -216,6 +218,53 @@ export default function OwnerDashboard() {
       await api(editingCategoryId ? `/owner/menu/categories/${editingCategoryId}` : '/owner/menu/categories', body, editingCategoryId ? 'PUT' : 'POST');
       setEditingCategoryId(null); form.reset(); await loadMenu();
     } catch (e) { setMenuError(e.message); } finally { setMenuBusy(false); }
+  }
+
+  async function uploadMenuImage(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+    const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+    if (!cloudName || !uploadPreset) {
+      setMenuError('Food photo upload setup pending: add Cloudinary cloud name and unsigned upload preset in frontend/.env.');
+      event.target.value = '';
+      return;
+    }
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      setMenuError('Choose a JPG, PNG or WEBP food photo.');
+      event.target.value = '';
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setMenuError('Food photo must be 5 MB or smaller.');
+      event.target.value = '';
+      return;
+    }
+    setImageUploading(true);
+    setImageUploadMessage('');
+    setMenuError('');
+    try {
+      const payload = new FormData();
+      payload.append('file', file);
+      payload.append('upload_preset', uploadPreset);
+      payload.append('folder', 'smart-dine/menu');
+      const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+        method: 'POST',
+        body: payload
+      });
+      const result = await response.json();
+      if (!response.ok || !result.secure_url) {
+        throw new Error(result.error?.message || 'Cloudinary upload failed.');
+      }
+      const imageField = event.currentTarget.form?.elements?.imageUrl;
+      if (imageField) imageField.value = result.secure_url;
+      setImageUploadMessage('Photo uploaded. Save the food item to publish it on the customer menu.');
+    } catch (error) {
+      setMenuError(error.message || 'Food photo upload failed.');
+    } finally {
+      setImageUploading(false);
+      event.target.value = '';
+    }
   }
 
   async function saveMenuItem(event) {
@@ -1144,6 +1193,8 @@ export default function OwnerDashboard() {
             <label>Description<textarea name="itemDescription" maxLength="1000" rows="2" placeholder="Food description" /></label>
             <label>Price (₹)<input name="itemPrice" type="number" min="0" step="0.01" required placeholder="180.00" /></label>
             <label>Food photo URL<input name="imageUrl" type="url" maxLength="1000" placeholder="https://..." /></label>
+            <label>Upload food photo<input name="foodPhoto" type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadMenuImage} disabled={imageUploading} /></label>
+            <small className="menu-upload-hint">{imageUploading ? 'Uploading photo securely...' : imageUploadMessage || 'JPG, PNG or WEBP · maximum 5 MB · Cloudinary storage'}</small>
             <label>Display order<input name="itemOrder" type="number" min="0" defaultValue="0" /></label>
             <div className="menu-admin-checks"><label><input name="veg" type="checkbox" defaultChecked /> Vegetarian</label><label><input name="available" type="checkbox" defaultChecked /> Available</label></div>
             <div className="menu-admin-actions"><button type="submit" disabled={menuBusy || menuCategories.length === 0}>{editingMenuItemId ? 'Update Item' : 'Add Item'}</button>{editingMenuItemId && <button type="button" onClick={() => setEditingMenuItemId(null)}>Cancel</button>}</div>
