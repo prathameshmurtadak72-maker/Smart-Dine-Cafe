@@ -2237,3 +2237,168 @@ img {
     animation-duration: .01ms !important;
   }
 }
+
+
+/* ORDERS DASHBOARD — DARK OBSIDIAN & CHAMPAGNE GOLD THEME */
+.orders-dashboard-section {
+  color: #eee8dc;
+  border: 1px solid rgba(207, 174, 119, .24);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(183, 139, 82, .12), transparent 32%),
+    radial-gradient(ellipse at 100% 12%, rgba(79, 99, 133, .18), transparent 35%),
+    linear-gradient(145deg, #10131b 0%, #171b27 52%, #0d1119 100%);
+  box-shadow: 0 26px 70px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.045);
+}
+.orders-dashboard-section::before {
+  background: linear-gradient(90deg, #765532, #d9bd83 42%, #f0dfb7 55%, #8b6940);
+}
+.orders-dashboard-section > .section-heading {
+  border-bottom-color: rgba(220, 190, 137, .17);
+}
+.orders-dashboard-section > .section-heading h2,
+.orders-dashboard-section .analytics-heading h2 {
+  color: #f1dfba;
+  text-shadow: 0 2px 16px rgba(211, 177, 118, .12);
+}
+.orders-dashboard-section > .section-heading h2::after {
+  background: linear-gradient(90deg, #987447, #ead5a6);
+}
+.orders-dashboard-section > .section-heading p,
+.orders-dashboard-section .analytics-heading > span {
+  color: #a9a9ad;
+}
+.orders-dashboard-section > .section-heading button {
+  border-color: rgba(218, 190, 139, .25);
+  background: linear-gradient(145deg, #252a36, #191e29);
+  color: #e9d7b0;
+  box-shadow: 0 5px 16px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.orders-dashboard-section > .section-heading button:first-of-type,
+.orders-dashboard-section .customer-search-form button[type="submit"],
+.orders-dashboard-section .orders-panel-buttons button:last-child {
+  border-color: #b89661;
+  background: linear-gradient(135deg, #d8bd88, #a47b48 58%, #80603d);
+  color: #17130e;
+  box-shadow: 0 7px 20px rgba(174, 133, 75, .2);
+}
+.orders-dashboard-section .summary-card,
+.orders-dashboard-section .insight-stat-card {
+  border-color: rgba(213, 183, 132, .18);
+  background: linear-gradient(145deg, rgba(39,43,54,.96), rgba(23,27,37,.98));
+  box-shadow: 0 10px 26px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.045);
+}
+.orders-dashboard-section .summary-card::before {
+  background: linear-gradient(180deg, #f0d9a7, #9a7143);
+}
+.orders-dashboard-section .summary-card span,
+.orders-dashboard-section .insight-stat-card span {
+  color: #aaa9a7;
+}
+.orders-dashboard-section .summary-card strong,
+.orders-dashboard-section .insight-stat-card strong {
+  color: #ead3a3;
+  text-shadow: 0 2px 12px rgba(219, 183, 119, .10);
+}
+.orders-dashboard-section .revenue-analytics,
+.orders-dashboard-section .order-insights {
+  border-color: rgba(213, 183, 132, .17);
+  background: linear-gradient(145deg, rgba(30,34,45,.94), rgba(18,22,31,.96));
+  box-shadow: 0 12px 30px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.035);
+}
+.orders-dashboard-section .analytics-card,
+.orders-dashboard-section .insight-ranking-card,
+.orders-dashboard-section .customer-search-order,
+.orders-dashboard-section .customer-profile-card {
+  border-color: rgba(213, 183, 132, .17);
+  background: linear-gradient(150deg, #292d39, #1b202c);
+  box-shadow: 0 8px 22px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.orders-dashboard-section .analytics-card h3,
+.orders-dashboard-section .insight-ranking-card h3 {
+  color: #ead7af;
+}
+.orders-dashboard-section .analytics-card p,
+.orders-dashboard-section .insight-ranking-card p,
+.orders-dashboard-section .customer-search-order,
+.orders-dashboard-section .customer-profile-card {
+  color: #c0bdba;
+}
+.orders-dashboard-section .revenue-bar-track {
+  border-color: rgba(221, 194, 150, .12);
+  background: linear-gradient(180deg, #252a36, #171c27);
+}
+.orders-dashboard-section .revenue-bar.daily-bar {
+  background: linear-gradient(180deg, #f0d8a3, #b58a50 70%, #785638);
+  box-shadow: 0 3px 13px rgba(198, 155, 91, .22);
+}
+.orders-dashboard-section .revenue-bar.weekly-bar {
+  background: linear-gradient(180deg, #d9c18f, #9c794d 70%, #66503a);
+  box-shadow: 0 3px 13px rgba(198, 155, 91, .18);
+}
+.orders-dashboard-section .revenue-bar-item > strong,
+.orders-dashboard-section .revenue-bar-item > span {
+  color: #c9b58e;
+}
+.orders-dashboard-section .insight-rank {
+  border-color: rgba(223, 194, 143, .2);
+  background: linear-gradient(145deg, rgba(213,181,124,.2), rgba(146,111,67,.12));
+  color: #efd9a9;
+}
+.orders-dashboard-section .insight-row {
+  border-bottom-color: rgba(222, 194, 146, .12);
+}
+.orders-dashboard-section .insight-row strong,
+.orders-dashboard-section .order-total strong {
+  color: #e6ca91;
+}
+.orders-dashboard-section .customer-search-section {
+  border-color: rgba(213, 183, 132, .2);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(176, 137, 81, .12), transparent 38%),
+    linear-gradient(145deg, #252a36, #171c27);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+.orders-dashboard-section .customer-search-form input {
+  border-color: rgba(218, 190, 139, .2);
+  background: #111620;
+  color: #f1e8d7;
+}
+.orders-dashboard-section .customer-search-form input::placeholder { color: #888b91; }
+.orders-dashboard-section .customer-search-form input:focus {
+  border-color: #c6a36d;
+  box-shadow: 0 0 0 4px rgba(198, 163, 109, .13);
+}
+.orders-dashboard-section .customer-profile-count {
+  background: rgba(213,181,124,.15);
+  color: #e6ca91;
+}
+.orders-dashboard-section .orders-panel-controls {
+  border-color: rgba(213, 183, 132, .17);
+  background: rgba(12,16,24,.55);
+  color: #d8c7a6;
+}
+.orders-dashboard-section .order-card {
+  border-color: rgba(213, 183, 132, .2);
+  background: linear-gradient(145deg, #292d39, #191e29);
+  box-shadow: 0 10px 26px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.035);
+}
+.orders-dashboard-section .order-card:hover {
+  border-color: rgba(225, 194, 139, .42);
+  box-shadow: 0 16px 34px rgba(0,0,0,.32);
+}
+.orders-dashboard-section .order-total {
+  border-color: rgba(213,183,132,.2);
+  color: #e8d5ad;
+}
+.orders-dashboard-section button:focus-visible,
+.orders-dashboard-section input:focus-visible {
+  outline-color: rgba(224, 190, 128, .48);
+}
+@media (prefers-reduced-motion: reduce) {
+  .orders-dashboard-section *,
+  .orders-dashboard-section *::before,
+  .orders-dashboard-section *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
