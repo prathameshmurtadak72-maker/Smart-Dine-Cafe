@@ -39,6 +39,14 @@ public class OwnerOrderController {
                 id, user.restaurantId(), request.status());
     }
 
+    @PutMapping("/{id}/payment-status")
+    public OrderResponse updatePaymentStatus(
+            @PathVariable UUID id,
+            @AuthenticationPrincipal AuthUser user,
+            @RequestBody UpdatePaymentStatusRequest request) {
+        return orderService.updatePaymentStatus(id, user.restaurantId(), request.status());
+    }
+
     @GetMapping("/customers")
     public List<OrderResponse> searchCustomers(
             @AuthenticationPrincipal AuthUser user,
