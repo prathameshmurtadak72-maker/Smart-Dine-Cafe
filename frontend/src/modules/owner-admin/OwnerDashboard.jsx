@@ -99,6 +99,9 @@ export default function OwnerDashboard() {
   const [wifiSettings, setWifiSettings] = useState({ enabled: false, ssid: '', password: '' });
   const [wifiBusy, setWifiBusy] = useState(false);
   const [wifiError, setWifiError] = useState('');
+  const [billingSettings, setBillingSettings] = useState({ taxEnabled: false, taxRate: '0', upiId: '', upiPayeeName: '' });
+  const [billingBusy, setBillingBusy] = useState(false);
+  const [billingMessage, setBillingMessage] = useState('');
   const [orders, setOrders] = useState(null);
   const [orderSearch, setOrderSearch] = useState('');
   const [orderStatusFilter, setOrderStatusFilter] = useState('ALL');
@@ -156,6 +159,20 @@ export default function OwnerDashboard() {
     } catch (e) {
       setError(e.message);
     }
+  }
+
+  async function loadBillingSettings() {
+    try { setBillingSettings(await api('/owner/settings/billing')); setBillingMessage(''); }
+    catch (e) { setBillingMessage(e.message); }
+  }
+
+  async function saveBillingSettings(event) {
+    event.preventDefault(); setBillingBusy(true); setBillingMessage('');
+    try {
+      const saved = await api('/owner/settings/billing', { ...billingSettings, taxRate: Number(billingSettings.taxRate || 0) }, 'PUT');
+      setBillingSettings(saved); setBillingMessage('Billing settings saved. New orders will use these settings.');
+    } catch (e) { setBillingMessage(e.message); }
+    finally { setBillingBusy(false); }
   }
 
   async function loadWifiSettings() {
@@ -336,7 +353,7 @@ export default function OwnerDashboard() {
   }
 
   async function refreshDashboard() {
-    await Promise.all([loadTables(), loadOrders(), loadMenu(), loadWifiSettings()]);
+    await Promise.all([loadTables(), loadOrders(), loadMenu(), loadWifiSettings(), loadBillingSettings()]);
   }
 
   useEffect(() => {
@@ -585,6 +602,7 @@ export default function OwnerDashboard() {
           th, td { padding: 10px 5px; border-bottom: 1px solid #ddd; text-align: left; }
           th { background: #f2f5f2; }
           .total { text-align: right; margin-top: 22px; font-size: 20px; font-weight: bold; }
+          .tax-row { text-align: right; margin-top: 8px; color: #555; }
           .note { margin-top: 20px; }
           .footer { margin-top: 35px; text-align: center; color: #666; }
           @media print { body { padding: 0; } }
@@ -609,7 +627,9 @@ export default function OwnerDashboard() {
           </thead>
           <tbody>${itemRows}</tbody>
         </table>
-        <p class="total">Total: ${formatINR(order.totalAmount)}</p>
+        <p class="tax-row">Subtotal: ${formatINR(order.subtotal)}</p>
+        ${Number(order.taxRate || 0) > 0 ? `<p class="tax-row">GST / Tax (${Number(order.taxRate).toFixed(2)}%): ${formatINR(order.taxAmount)}</p>` : ""}
+        <p class="total">Amount Payable: ${formatINR(order.totalAmount)}</p>
         ${order.customerNote ? `<p class="note"><strong>Note:</strong> ${escapeHtml(order.customerNote)}</p>` : ''}
         <p class="footer">Thank you for visiting!</p>
       </body>
@@ -1236,6 +1256,36 @@ export default function OwnerDashboard() {
             </div>
           </>
         )}
+      </section>
+
+      <section className="owner-section wifi-settings-section">
+        <div className="section-heading">
+          <div>
+            <h2>Billing, GST & UPI Settings</h2>
+            <p>Set the tax percentage confirmed by the cafe owner/accountant and the cafe UPI ID. Changes apply to new orders only.</p>
+          </div>
+        </div>
+        <form className="wifi-settings-form" onSubmit={saveBillingSettings}>
+          <label className="wifi-enabled-toggle">
+            <input type="checkbox" checked={Boolean(billingSettings.taxEnabled)} onChange={event => setBillingSettings(current => ({ ...current, taxEnabled: event.target.checked }))} />
+            Apply GST / tax to new bills
+          </label>
+          <label>
+            GST / Tax percentage (%)
+            <input type="number" min="0" max="100" step="0.01" value={billingSettings.taxRate ?? '0'} onChange={event => setBillingSettings(current => ({ ...current, taxRate: event.target.value }))} disabled={!billingSettings.taxEnabled} />
+          </label>
+          <label>
+            Cafe UPI ID
+            <input type="text" maxLength="120" value={billingSettings.upiId || ''} onChange={event => setBillingSettings(current => ({ ...current, upiId: event.target.value }))} placeholder="cafe@upi" />
+          </label>
+          <label>
+            UPI account / cafe name
+            <input type="text" maxLength="100" value={billingSettings.upiPayeeName || ''} onChange={event => setBillingSettings(current => ({ ...current, upiPayeeName: event.target.value }))} placeholder="Cafe name as shown in UPI app" />
+          </label>
+          <p className="wifi-settings-note">The bill shows item subtotal, configured tax amount and final payable total. Online UPI QR is generated with the exact order amount. Payment is marked PAID only after the owner verifies receipt; this QR is not a bank payment gateway.</p>
+          <button type="submit" disabled={billingBusy}>{billingBusy ? 'Saving...' : 'Save Billing Settings'}</button>
+          {billingMessage && <p role="status" className="wifi-settings-feedback">{billingMessage}</p>}
+        </form>
       </section>
 
       <section className="owner-section wifi-settings-section">
