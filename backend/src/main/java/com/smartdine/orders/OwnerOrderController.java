@@ -43,7 +43,7 @@ public class OwnerOrderController {
     public OrderResponse updatePaymentStatus(
             @PathVariable UUID id,
             @AuthenticationPrincipal AuthUser user,
-            @RequestBody UpdatePaymentStatusRequest request) {
+            @Valid @RequestBody UpdatePaymentStatusRequest request) {
         return orderService.updatePaymentStatus(id, user.restaurantId(), request.status());
     }
 
