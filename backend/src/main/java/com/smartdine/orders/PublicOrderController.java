@@ -31,7 +31,7 @@ public class PublicOrderController {
     }
 
     @GetMapping("/history")
-    public List<OrderResponse> customerHistory(
+    public List<PublicCustomerOrderHistoryResponse> customerHistory(
             @RequestParam String qrToken,
             @RequestParam UUID customerKey) {
         return orderService.getCustomerHistory(qrToken, customerKey);
