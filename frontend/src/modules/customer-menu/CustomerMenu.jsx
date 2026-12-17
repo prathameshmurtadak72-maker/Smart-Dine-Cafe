@@ -7,6 +7,7 @@ export default function CustomerMenu() {
 
   const [cart, setCart] = useState({});
   const [customerNote, setCustomerNote] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState('CASH');
   const [placingOrder, setPlacingOrder] = useState(false);
   const [orderMessage, setOrderMessage] = useState('');
   const [orderError, setOrderError] = useState('');
@@ -256,7 +257,8 @@ export default function CustomerMenu() {
           customerNote: customerNote.trim(),
           customerName: customerName.trim(),
           customerPhone: customerPhone.trim(),
-          customerKey
+          customerKey,
+          paymentMethod
         })
       });
 
@@ -288,6 +290,7 @@ export default function CustomerMenu() {
 
       setCart({});
       setCustomerNote('');
+      setPaymentMethod('CASH');
       await loadCustomerHistory();
     } catch (err) {
       setOrderError(err.message);
@@ -621,6 +624,13 @@ export default function CustomerMenu() {
                 </strong>
               </div>
             ))}
+
+            <div className="customer-payment-method">
+              <h3>Payment Method</h3>
+              <label><input type="radio" name="paymentMethod" value="CASH" checked={paymentMethod === 'CASH'} onChange={event => setPaymentMethod(event.target.value)} /> Cash at counter</label>
+              <label><input type="radio" name="paymentMethod" value="ONLINE" checked={paymentMethod === 'ONLINE'} onChange={event => setPaymentMethod(event.target.value)} /> Online payment (payment link / UPI confirmation pending)</label>
+              <p>Online payment will remain unpaid until the restaurant verifies receipt.</p>
+            </div>
 
             <textarea
               className="menu-note-input"
