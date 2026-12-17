@@ -97,14 +97,8 @@ export default function OwnerDashboard() {
   const knownOrderIds = useRef(null);
   const [newOrderIds, setNewOrderIds] = useState([]);
   const [ordersPanelExpanded, setOrdersPanelExpanded] = useState(true);
-  const ordersViewportRef = useRef(null);
+  const [orderPage, setOrderPage] = useState(0);
   const audioContextRef = useRef(null);
-
-  function scrollOrders(direction) {
-    const viewport = ordersViewportRef.current;
-    if (!viewport) return;
-    viewport.scrollBy({ top: direction * Math.max(320, viewport.clientHeight * 0.8), behavior: 'smooth' });
-  }
 
   function enableOrderSound() {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -349,6 +343,14 @@ export default function OwnerDashboard() {
 
     return matchesSearch && matchesStatus && matchesDate;
   });
+
+  const ORDERS_PER_PAGE = 4;
+  const orderPageCount = Math.max(1, Math.ceil(filteredOrders.length / ORDERS_PER_PAGE));
+  const visibleOrders = filteredOrders.slice(
+    orderPage * ORDERS_PER_PAGE,
+    (orderPage + 1) * ORDERS_PER_PAGE
+  );
+  if (orderPage >= orderPageCount && orderPage !== 0) setOrderPage(orderPageCount - 1);
 
   const exportOrdersCsv = () => {
     const quote = value =>
@@ -921,12 +923,12 @@ export default function OwnerDashboard() {
                 type="text"
                 placeholder="Search order number..."
                 value={orderSearch}
-                onChange={e => setOrderSearch(e.target.value)}
+                onChange={e => { setOrderSearch(e.target.value); setOrderPage(0); }}
               />
 
               <select
                 value={orderStatusFilter}
-                onChange={e => setOrderStatusFilter(e.target.value)}
+                onChange={e => { setOrderStatusFilter(e.target.value); setOrderPage(0); }}
               >
                 <option value="ALL">All Statuses</option>
                 <option value="PLACED">Pending</option>
@@ -940,7 +942,7 @@ export default function OwnerDashboard() {
               <input
                 type="date"
                 value={orderDateFilter}
-                onChange={e => setOrderDateFilter(e.target.value)}
+                onChange={e => { setOrderDateFilter(e.target.value); setOrderPage(0); }}
                 aria-label="Filter orders by date"
               />
 
@@ -962,14 +964,14 @@ export default function OwnerDashboard() {
             </div>
 
             <p className="order-filter-count">
-              Showing {filteredOrders.length} of {orders.length} orders
+              Showing {filteredOrders.length === 0 ? 0 : orderPage * ORDERS_PER_PAGE + 1}–{Math.min((orderPage + 1) * ORDERS_PER_PAGE, filteredOrders.length)} of {filteredOrders.length} filtered orders ({orders.length} total)
             </p>
 
             <div className="orders-panel-controls" aria-label="Order panel controls">
-              <span className="orders-panel-hint">Browse orders</span>
+              <span className="orders-panel-hint">Showing up to 4 orders per page</span>
               <div className="orders-panel-buttons">
-                <button type="button" onClick={() => scrollOrders(-1)} disabled={!ordersPanelExpanded} aria-label="Previous orders" title="Previous orders">↑</button>
-                <button type="button" onClick={() => scrollOrders(1)} disabled={!ordersPanelExpanded} aria-label="Next orders" title="Next orders">↓</button>
+                <button type="button" onClick={() => setOrderPage(page => Math.max(0, page - 1))} disabled={!ordersPanelExpanded || orderPage === 0} aria-label="Previous 4 orders" title="Previous 4 orders">↑</button>
+                <button type="button" onClick={() => setOrderPage(page => Math.min(orderPageCount - 1, page + 1))} disabled={!ordersPanelExpanded || orderPage >= orderPageCount - 1} aria-label="Next 4 orders" title="Next 4 orders">↓</button>
                 <button type="button" onClick={() => setOrdersPanelExpanded(value => !value)} aria-expanded={ordersPanelExpanded} aria-controls="orders-viewport">
                   {ordersPanelExpanded ? 'Hide orders' : 'Show orders'} {ordersPanelExpanded ? '⌃' : '⌄'}
                 </button>
@@ -977,9 +979,9 @@ export default function OwnerDashboard() {
             </div>
 
             {ordersPanelExpanded && (
-            <div className="orders-viewport" id="orders-viewport" ref={ordersViewportRef}>
+            <div className="orders-viewport" id="orders-viewport">
               <div className="orders-list">
-              {filteredOrders.map(order => (
+              {visibleOrders.map(order => (
                                 <article
                   className={`order-card ${newOrderIds.includes(order.id) ? 'order-card-new' : ''}`}
                   key={order.id}
