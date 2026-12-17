@@ -399,6 +399,20 @@ export default function OwnerDashboard() {
     setQrUrl('');
   }
 
+  async function confirmOrderPayment(order) {
+    if (!window.confirm(`Confirm that payment for order #${order.orderNumber} has actually been received?`)) return;
+    setUpdatingOrder(order.id);
+    setError('');
+    try {
+      await api(`/owner/orders/${order.id}/payment-status`, { status: 'PAID' }, 'PUT');
+      await loadOrders();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setUpdatingOrder(null);
+    }
+  }
+
   async function updateOrderStatus(order, status) {
     if (status === 'CANCELLED' &&
         !window.confirm(`Cancel order #${order.orderNumber}?`)) {
@@ -1134,6 +1148,13 @@ export default function OwnerDashboard() {
                     <p className="customer-note">
                       <strong>Customer note:</strong> {order.customerNote}
                     </p>
+                  )}
+
+                  <div className="order-payment-summary"><span>Payment: <strong>{order.paymentMethod || 'CASH'}</strong></span><span>Status: <strong>{order.paymentStatus || 'UNPAID'}</strong></span></div>
+                  {order.paymentStatus !== 'PAID' && (
+                    <button type="button" className="payment-confirm-button" disabled={updatingOrder === order.id} onClick={() => confirmOrderPayment(order)}>
+                      Confirm Payment Received
+                    </button>
                   )}
 
                   <div className="order-total">
