@@ -80,6 +80,7 @@ function buildCustomerProfiles(orders) {
 }
 export default function OwnerDashboard() {
   const [menuCategories, setMenuCategories] = useState([]);
+  const [expandedMenuCategoryId, setExpandedMenuCategoryId] = useState(null);
   const [menuItems, setMenuItems] = useState([]);
   const [editingCategoryId, setEditingCategoryId] = useState(null);
   const [editingMenuItemId, setEditingMenuItemId] = useState(null);
@@ -1302,15 +1303,87 @@ export default function OwnerDashboard() {
             {menuCategories.length === 0 && <small>Create a category first.</small>}
           </form>
         </div>
-        <div className="menu-admin-lists">
-          <div><h3>Categories ({menuCategories.length})</h3>
-            {menuCategories.map(category => <article className="menu-admin-row" key={category.id}><div><strong>{category.name}</strong><small>{category.description || 'No description'}</small></div><div className="menu-admin-actions"><button type="button" onClick={() => { setEditingCategoryId(category.id); const f = document.querySelectorAll('.menu-admin-form')[0]; f.elements.categoryName.value = category.name; f.elements.categoryDescription.value = category.description || ''; f.elements.categoryOrder.value = category.displayOrder ?? 0; f.scrollIntoView({behavior:'smooth',block:'center'}); }}>Edit</button><button type="button" className="cancel-button" onClick={() => deleteMenuCategory(category.id)}>Delete</button></div></article>)}
-            {menuCategories.length === 0 && <p>No categories yet.</p>}
+        <div className="menu-category-accordion">
+          <div className="menu-category-accordion-heading">
+            <div>
+              <h3>Menu Categories</h3>
+              <p>Choose a category to view its food items.</p>
+            </div>
+            <span>{menuCategories.length} categories · {menuItems.length} items</span>
           </div>
-          <div><h3>Food Items ({menuItems.length})</h3>
-            {menuItems.map(item => <article className="menu-admin-row" key={item.id}><div className="menu-admin-item-info">{item.imageUrl && <img src={item.imageUrl} alt={item.name} loading="lazy" />}<div><strong>{item.name}</strong><small>{menuCategories.find(c => c.id === item.categoryId)?.name || 'Category'} · ₹{Number(item.price || 0).toFixed(2)} · {item.veg ? 'Veg' : 'Non-veg'} · {item.available ? 'Available' : 'Unavailable'}</small><small>{item.description || 'No description'}</small></div></div><div className="menu-admin-actions"><button type="button" onClick={() => { setEditingMenuItemId(item.id); const f = document.querySelectorAll('.menu-admin-form')[1]; f.elements.categoryId.value = item.categoryId; f.elements.itemName.value = item.name; f.elements.itemDescription.value = item.description || ''; f.elements.itemPrice.value = item.price; f.elements.imageUrl.value = item.imageUrl || ''; f.elements.itemOrder.value = item.displayOrder ?? 0; f.elements.veg.checked = Boolean(item.veg); f.elements.available.checked = Boolean(item.available); f.scrollIntoView({behavior:'smooth',block:'center'}); }}>Edit</button><button type="button" disabled={menuBusy} onClick={() => toggleMenuItem(item)}>{item.available ? 'Disable' : 'Enable'}</button><button type="button" className="cancel-button" onClick={() => deleteMenuItem(item.id)}>Delete</button></div></article>)}
-            {menuItems.length === 0 && <p>No food items yet.</p>}
-          </div>
+          {menuCategories.length === 0 ? (
+            <p className="menu-accordion-empty">No categories yet. Add your first category above.</p>
+          ) : (
+            <div className="menu-category-list">
+              {menuCategories.map(category => {
+                const categoryItems = menuItems
+                  .filter(item => item.categoryId === category.id)
+                  .sort((a, b) => Number(a.displayOrder || 0) - Number(b.displayOrder || 0));
+                const isExpanded = expandedMenuCategoryId === category.id;
+                return (
+                  <section className={`menu-category-accordion-card${isExpanded ? ' is-expanded' : ''}`} key={category.id}>
+                    <div className="menu-category-bar">
+                      <button
+                        type="button"
+                        className="menu-category-toggle"
+                        aria-expanded={isExpanded}
+                        onClick={() => setExpandedMenuCategoryId(current => current === category.id ? null : category.id)}
+                      >
+                        <span className="menu-category-chevron" aria-hidden="true">⌄</span>
+                        <span className="menu-category-title">
+                          <strong>{category.name}</strong>
+                          <small>{category.description || 'Explore this category'} · {categoryItems.length} {categoryItems.length === 1 ? 'item' : 'items'}</small>
+                        </span>
+                      </button>
+                      <div className="menu-admin-actions menu-category-actions">
+                        <button type="button" onClick={() => { setEditingCategoryId(category.id); const f = document.querySelectorAll('.menu-admin-form')[0]; f.elements.categoryName.value = category.name; f.elements.categoryDescription.value = category.description || ''; f.elements.categoryOrder.value = category.displayOrder ?? 0; f.scrollIntoView({behavior:'smooth',block:'center'}); }}>Edit</button>
+                        <button type="button" className="cancel-button" onClick={() => deleteMenuCategory(category.id)}>Delete</button>
+                      </div>
+                    </div>
+                    {isExpanded && (
+                      <div className="menu-category-products">
+                        {categoryItems.length === 0 ? (
+                          <p className="menu-accordion-empty">No food items in this category yet.</p>
+                        ) : categoryItems.map(item => (
+                          <article className="menu-admin-row menu-product-row" key={item.id}>
+                            <div className="menu-admin-item-info">
+                              {item.imageUrl ? <img src={item.imageUrl} alt={item.name} loading="lazy" /> : <div className="menu-product-placeholder">SD</div>}
+                              <div>
+                                <strong>{item.name}</strong>
+                                <small>₹{Number(item.price || 0).toFixed(2)} · {item.veg ? 'Veg' : 'Non-veg'} · {item.available ? 'Available' : 'Unavailable'}</small>
+                                <small>{item.description || 'No description'}</small>
+                              </div>
+                            </div>
+                            <div className="menu-admin-actions">
+                              <button type="button" onClick={() => { setEditingMenuItemId(item.id); const f = document.querySelectorAll('.menu-admin-form')[1]; f.elements.categoryId.value = item.categoryId; f.elements.itemName.value = item.name; f.elements.itemDescription.value = item.description || ''; f.elements.itemPrice.value = item.price; f.elements.imageUrl.value = item.imageUrl || ''; f.elements.itemOrder.value = item.displayOrder ?? 0; f.elements.veg.checked = Boolean(item.veg); f.elements.available.checked = Boolean(item.available); f.scrollIntoView({behavior:'smooth',block:'center'}); }}>Edit</button>
+                              <button type="button" disabled={menuBusy} onClick={() => toggleMenuItem(item)}>{item.available ? 'Disable' : 'Enable'}</button>
+                              <button type="button" className="cancel-button" onClick={() => deleteMenuItem(item.id)}>Delete</button>
+                            </div>
+                          </article>
+                        ))}
+                      </div>
+                    )}
+                  </section>
+                );
+              })}
+              {menuItems.some(item => !menuCategories.some(category => category.id === item.categoryId)) && (
+                <section className="menu-category-accordion-card">
+                  <div className="menu-category-bar">
+                    <button type="button" className="menu-category-toggle" aria-expanded={expandedMenuCategoryId === '__uncategorised'} onClick={() => setExpandedMenuCategoryId(current => current === '__uncategorised' ? null : '__uncategorised')}>
+                      <span className="menu-category-chevron" aria-hidden="true">⌄</span>
+                      <span className="menu-category-title"><strong>Uncategorised</strong><small>Items not linked to an active category</small></span>
+                    </button>
+                  </div>
+                  {expandedMenuCategoryId === '__uncategorised' && menuItems.filter(item => !menuCategories.some(category => category.id === item.categoryId)).map(item => (
+                    <article className="menu-admin-row menu-product-row" key={item.id}>
+                      <div className="menu-admin-item-info">{item.imageUrl && <img src={item.imageUrl} alt={item.name} loading="lazy" />}<div><strong>{item.name}</strong><small>₹{Number(item.price || 0).toFixed(2)} · {item.available ? 'Available' : 'Unavailable'}</small></div></div>
+                      <div className="menu-admin-actions"><button type="button" onClick={() => { setEditingMenuItemId(item.id); const f = document.querySelectorAll('.menu-admin-form')[1]; f.elements.categoryId.value = item.categoryId; f.elements.itemName.value = item.name; f.elements.itemDescription.value = item.description || ''; f.elements.itemPrice.value = item.price; f.elements.imageUrl.value = item.imageUrl || ''; f.elements.itemOrder.value = item.displayOrder ?? 0; f.elements.veg.checked = Boolean(item.veg); f.elements.available.checked = Boolean(item.available); f.scrollIntoView({behavior:'smooth',block:'center'}); }}>Edit</button><button type="button" disabled={menuBusy} onClick={() => toggleMenuItem(item)}>{item.available ? 'Disable' : 'Enable'}</button><button type="button" className="cancel-button" onClick={() => deleteMenuItem(item.id)}>Delete</button></div>
+                    </article>
+                  ))}
+                </section>
+              )}
+            </div>
+          )}
         </div>
 
         <h2>Manage Tables</h2>
