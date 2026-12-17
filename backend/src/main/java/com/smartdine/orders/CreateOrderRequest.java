@@ -2,6 +2,7 @@ package com.smartdine.orders;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -11,8 +12,8 @@ import java.util.List;
 import java.util.UUID;
 
 public record CreateOrderRequest(
-    @NotBlank String qrToken,
-    @NotEmpty @Valid List<OrderLineRequest> items,
+    @NotBlank @Size(max = 128) String qrToken,
+    @NotEmpty @Size(max = 50) @Valid List<OrderLineRequest> items,
     @Size(max = 500) String customerNote,
     @Size(max = 100) String customerName,
     @Size(max = 20)
@@ -26,6 +27,6 @@ public record CreateOrderRequest(
     }
     public record OrderLineRequest(
         @NotNull UUID menuItemId,
-        @NotNull @Positive Integer quantity
+        @NotNull @Positive @Max(100) Integer quantity
     ) {}
 }
