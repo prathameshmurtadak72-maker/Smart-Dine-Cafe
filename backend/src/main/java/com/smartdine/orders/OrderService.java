@@ -243,7 +243,7 @@ public class OrderService {
         );
     }
     @Transactional(readOnly = true)
-    public List<OrderResponse> getCustomerHistory(String qrToken, UUID customerKey) {
+    public List<PublicCustomerOrderHistoryResponse> getCustomerHistory(String qrToken, UUID customerKey) {
         DiningTable table = tableRepository.findByQrToken(qrToken)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Invalid QR code"));
@@ -262,9 +262,19 @@ public class OrderService {
                             .findByIdAndRestaurantId(
                                     order.getTableId(), table.getRestaurantId())
                             .orElse(null);
-                    return toResponse(
+                    OrderResponse response = toResponse(
                             order,
                             orderTable != null ? orderTable.getLabel() : "Unknown");
+                    return new PublicCustomerOrderHistoryResponse(
+                            response.id(),
+                            response.orderNumber(),
+                            response.tableId(),
+                            response.tableLabel(),
+                            response.status(),
+                            response.subtotal(),
+                            response.totalAmount(),
+                            response.createdAt(),
+                            response.items());
                 })
                 .toList();
     }
