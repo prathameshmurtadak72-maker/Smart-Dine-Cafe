@@ -1,7 +1,7 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/smartdine?options=-c%20TimeZone%3DAsia%2FKolkata
-    username: smartdine
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/smartdine?options=-c%20TimeZone%3DAsia%2FKolkata}
+    username: ${DB_USERNAME:smartdine}
     password: ${DB_PASSWORD}
   jpa:
     hibernate:

@@ -13,7 +13,7 @@ public class SecurityConfig {
   return http.csrf(c->c.disable())
    .sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
    .exceptionHandling(e->e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
-   .authorizeHttpRequests(a->a.requestMatchers("/api/v1/auth/**","/error").permitAll()
+   .authorizeHttpRequests(a->a.requestMatchers("/", "/index.html", "/assets/**", "/favicon.ico", "/login", "/register", "/owner", "/menu", "/api/v1/auth/**", "/error").permitAll()
     .requestMatchers("/api/v1/public/**").permitAll()
      .requestMatchers("/api/v1/owner/**").hasRole("RESTAURANT_OWNER").anyRequest().authenticated())
    .addFilterBefore(new JwtFilter(jwt),UsernamePasswordAuthenticationFilter.class).build();
