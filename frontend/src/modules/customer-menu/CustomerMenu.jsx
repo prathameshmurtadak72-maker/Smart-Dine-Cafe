@@ -10,6 +10,7 @@ export default function CustomerMenu() {
   const [paymentMethod, setPaymentMethod] = useState('CASH');
   const [placingOrder, setPlacingOrder] = useState(false);
   const [orderMessage, setOrderMessage] = useState('');
+  const [onlinePaymentOrder, setOnlinePaymentOrder] = useState(null);
   const [orderError, setOrderError] = useState('');
   const [tracking, setTracking] = useState(null);
   const [customerKey] = useState(() => {
@@ -172,6 +173,12 @@ export default function CustomerMenu() {
     (total, item) => total + Number(item.price) * item.quantity,
     0
   );
+  const estimatedTaxRate = menu?.taxEnabled ? Number(menu.taxRate || 0) : 0;
+  const estimatedTax = Number((subtotal * estimatedTaxRate / 100).toFixed(2));
+  const estimatedTotal = subtotal + estimatedTax;
+  const onlinePaymentUri = onlinePaymentOrder && menu?.upiId
+    ? `upi://pay?pa=${encodeURIComponent(menu.upiId)}&pn=${encodeURIComponent(menu.upiPayeeName || menu.restaurantName)}&am=${Number(onlinePaymentOrder.totalAmount).toFixed(2)}&cu=INR&tn=${encodeURIComponent(`Smart Dine Order ${onlinePaymentOrder.orderNumber || ''}`)}`
+    : '';
 
   function updateQuantity(item, change) {
     setCart(previous => {
@@ -287,6 +294,7 @@ export default function CustomerMenu() {
       );
       setTracking(newTracking);
       setOrderMessage(`Order #${data.orderNumber} placed successfully! Total: INR ${Number(data.totalAmount).toFixed(2)}`);
+      setOnlinePaymentOrder(paymentMethod === 'ONLINE' ? data : null);
 
       setCart({});
       setCustomerNote('');
@@ -636,8 +644,9 @@ export default function CustomerMenu() {
             <div className="customer-payment-method">
               <h3>Payment Method</h3>
               <label><input type="radio" name="paymentMethod" value="CASH" checked={paymentMethod === 'CASH'} onChange={event => setPaymentMethod(event.target.value)} /> Cash at counter</label>
-              <label><input type="radio" name="paymentMethod" value="ONLINE" checked={paymentMethod === 'ONLINE'} onChange={event => setPaymentMethod(event.target.value)} /> Online payment (payment link / UPI confirmation pending)</label>
-              <p>Online payment will remain unpaid until the restaurant verifies receipt.</p>
+              <label><input type="radio" name="paymentMethod" value="ONLINE" checked={paymentMethod === 'ONLINE'} onChange={event => setPaymentMethod(event.target.value)} /> Online payment (UPI)</label>
+              {!menu.upiId && <p>Online payment is not configured yet. Please choose cash or ask the cafe owner to add its UPI ID.</p>}
+              {menu.upiId && <p>For online orders, a QR code with the exact final bill amount will appear after placing the order.</p>}
             </div>
 
             <textarea
@@ -649,13 +658,19 @@ export default function CustomerMenu() {
             />
 
             <div className="menu-cart-total">
-              <span>Subtotal</span>
+              <span>Item subtotal</span>
               <strong>₹{subtotal.toFixed(2)}</strong>
             </div>
-
-            <p>
-              Taxes or additional charges, if applicable, are calculated by the restaurant.
-            </p>
+            {estimatedTaxRate > 0 && (
+              <div className="menu-cart-total">
+                <span>GST / Tax ({estimatedTaxRate.toFixed(2)}%)</span>
+                <strong>₹{estimatedTax.toFixed(2)}</strong>
+              </div>
+            )}
+            <div className="menu-cart-total">
+              <span>Final payable amount</span>
+              <strong>₹{estimatedTotal.toFixed(2)}</strong>
+            </div>
 
             <button
               className="menu-order-button"
@@ -677,6 +692,20 @@ export default function CustomerMenu() {
           <div className="menu-order-message" role="status">
             {orderMessage}
           </div>
+        )}
+        {onlinePaymentOrder && menu.upiId && (
+          <section className="customer-upi-payment" aria-label="Pay online">
+            <h3>Pay this exact bill by UPI</h3>
+            <p>Order #{onlinePaymentOrder.orderNumber} · Amount ₹{Number(onlinePaymentOrder.totalAmount).toFixed(2)}</p>
+            <img
+              src={`/api/v1/public/orders/${onlinePaymentOrder.id}/payment-qr?qrToken=${encodeURIComponent(tableToken)}`}
+              alt="UPI QR code for this exact order amount"
+              width="260"
+              height="260"
+            />
+            <a className="menu-order-button customer-upi-open" href={onlinePaymentUri}>Open UPI App & Pay ₹{Number(onlinePaymentOrder.totalAmount).toFixed(2)}</a>
+            <p>After payment, show the successful transaction to the cafe staff. Your order is marked PAID only after the owner verifies the payment.</p>
+          </section>
         )}
       </section>
 
