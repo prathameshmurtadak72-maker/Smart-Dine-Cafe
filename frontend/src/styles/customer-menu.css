@@ -1186,3 +1186,10 @@
 .customer-wifi-card { width: min(680px,calc(100% - 32px)); margin: 22px auto 34px; padding: 22px 26px; display: grid; justify-items: center; gap: 9px; text-align: center; border: 1px solid rgba(190,151,87,.38); border-radius: 18px; background: linear-gradient(145deg,rgba(255,255,255,.08),rgba(190,151,87,.07)); box-shadow: 0 16px 38px rgba(0,0,0,.12); }
 .customer-wifi-card > strong { color: var(--menu-text,#f4eadb); font-size: clamp(18px,3vw,24px); letter-spacing: .04em; overflow-wrap: anywhere; }
 .customer-wifi-card > p { margin: 0; color: var(--menu-muted,#c9c5b9); font-size: 13px; line-height: 1.6; }
+
+
+.customer-upi-payment { display:grid; justify-items:center; gap:12px; margin-top:18px; padding:22px; border:1px solid #d8c69d; border-radius:18px; background:#fffdf7; text-align:center; }
+.customer-upi-payment h3 { margin:0; color:#073b2c; }
+.customer-upi-payment p { margin:0; color:#59675d; font-size:13px; line-height:1.6; }
+.customer-upi-payment img { display:block; width:min(260px,100%); height:auto; padding:8px; border:1px solid #e5e5e5; border-radius:12px; background:#fff; }
+.customer-upi-open { display:flex; align-items:center; justify-content:center; text-decoration:none; padding:14px 18px; }
