@@ -182,11 +182,13 @@ public class OrderService {
         boolean allowed = switch (currentStatus) {
             case "PLACED" ->
                     newStatus.equals("ACCEPTED")
-                    || newStatus.equals("CANCELLED");
+                    || (newStatus.equals("CANCELLED")
+                        && !"PAID".equals(order.getPaymentStatus()));
 
             case "ACCEPTED" ->
                     newStatus.equals("PREPARING")
-                    || newStatus.equals("CANCELLED");
+                    || (newStatus.equals("CANCELLED")
+                        && !"PAID".equals(order.getPaymentStatus()));
 
             case "PREPARING" ->
                     newStatus.equals("READY");
@@ -305,6 +307,11 @@ public class OrderService {
         }
         Order order = orderRepository.findByIdAndRestaurantId(orderId, restaurantId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Order not found"));
+        if ("CANCELLED".equals(order.getStatus())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Payment cannot be confirmed for a cancelled order");
+        }
         order.setPaymentStatus("PAID");
         Order savedOrder = orderRepository.save(order);
         DiningTable table = tableRepository.findByIdAndRestaurantId(order.getTableId(), restaurantId).orElse(null);
