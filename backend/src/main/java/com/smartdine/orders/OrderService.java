@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -130,8 +131,14 @@ public class OrderService {
             orderItems.add(item);
         }
 
+        BigDecimal taxRate = restaurant.isTaxEnabled() ? restaurant.getTaxRate() : BigDecimal.ZERO;
+        if (taxRate == null) taxRate = BigDecimal.ZERO;
+        BigDecimal taxAmount = subtotal.multiply(taxRate)
+                .divide(new BigDecimal("100"), 2, RoundingMode.HALF_UP);
         order.setSubtotal(subtotal);
-        order.setTotalAmount(subtotal);
+        order.setTaxRate(taxRate);
+        order.setTaxAmount(taxAmount);
+        order.setTotalAmount(subtotal.add(taxAmount));
 
         Order savedOrder = orderRepository.save(order);
         orderItemRepository.saveAll(orderItems);
@@ -347,6 +354,8 @@ public class OrderService {
                 tableLabel,
                 order.getStatus(),
                 order.getSubtotal(),
+                order.getTaxRate(),
+                order.getTaxAmount(),
                 order.getTotalAmount(),
                 order.getCustomerNote(),
                 order.getCustomerName(),
