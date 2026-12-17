@@ -2643,3 +2643,13 @@ img {
 .wifi-settings-section .wifi-settings-feedback {
   color: #d2e8dc;
 }
+
+
+/* Inline GST editor on each owner order bill */
+.order-tax-editor { display:grid; grid-template-columns:minmax(150px,220px) minmax(0,1fr); gap:10px 16px; align-items:end; margin:14px 0; padding:14px; border:1px solid #e3e9df; border-radius:12px; background:#f8faf6; }
+.order-tax-editor label { display:grid; gap:6px; color:#34483b; font-size:12px; font-weight:700; }
+.order-tax-editor input { width:100%; min-height:40px; box-sizing:border-box; padding:8px 10px; border:1px solid #cfdacf; border-radius:8px; background:#fff; color:#263d30; font:inherit; }
+.order-tax-preview { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px 14px; color:#59675d; font-size:12px; }
+.order-tax-preview strong { color:#073b2c; }
+.order-tax-editor button { grid-column:1/-1; justify-self:start; }
+@media(max-width:560px) { .order-tax-editor { grid-template-columns:1fr; } .order-tax-preview { justify-content:flex-start; } }
