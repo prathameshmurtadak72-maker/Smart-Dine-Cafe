@@ -1180,3 +1180,9 @@
     padding: 15px;
   }
 }
+
+
+/* Guest Wi-Fi card on the QR menu */
+.customer-wifi-card { width: min(680px,calc(100% - 32px)); margin: 22px auto 34px; padding: 22px 26px; display: grid; justify-items: center; gap: 9px; text-align: center; border: 1px solid rgba(190,151,87,.38); border-radius: 18px; background: linear-gradient(145deg,rgba(255,255,255,.08),rgba(190,151,87,.07)); box-shadow: 0 16px 38px rgba(0,0,0,.12); }
+.customer-wifi-card > strong { color: var(--menu-text,#f4eadb); font-size: clamp(18px,3vw,24px); letter-spacing: .04em; overflow-wrap: anywhere; }
+.customer-wifi-card > p { margin: 0; color: var(--menu-muted,#c9c5b9); font-size: 13px; line-height: 1.6; }
