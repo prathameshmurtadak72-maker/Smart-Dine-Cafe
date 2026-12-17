@@ -96,8 +96,7 @@ export default function OwnerDashboard() {
   const [soundEnabled, setSoundEnabled] = useState(false);
   const knownOrderIds = useRef(null);
   const [newOrderIds, setNewOrderIds] = useState([]);
-  const [ordersPanelExpanded, setOrdersPanelExpanded] = useState(true);
-  const [orderPage, setOrderPage] = useState(0);
+  const [ordersPanelExpanded, setOrdersPanelExpanded] = useState(false);
   const audioContextRef = useRef(null);
 
   function enableOrderSound() {
@@ -344,15 +343,10 @@ export default function OwnerDashboard() {
     return matchesSearch && matchesStatus && matchesDate;
   });
 
-  const ORDERS_PER_PAGE = 4;
-  const orderPageCount = Math.max(1, Math.ceil(filteredOrders.length / ORDERS_PER_PAGE));
-  const visibleOrders = filteredOrders.slice(
-    orderPage * ORDERS_PER_PAGE,
-    (orderPage + 1) * ORDERS_PER_PAGE
-  );
-  useEffect(() => {
-    if (orderPage >= orderPageCount) setOrderPage(orderPageCount - 1);
-  }, [orderPage, orderPageCount]);
+  const ORDERS_PREVIEW_COUNT = 4;
+  const visibleOrders = ordersPanelExpanded
+    ? filteredOrders
+    : filteredOrders.slice(0, ORDERS_PREVIEW_COUNT);
 
   const exportOrdersCsv = () => {
     const quote = value =>
@@ -925,12 +919,12 @@ export default function OwnerDashboard() {
                 type="text"
                 placeholder="Search order number..."
                 value={orderSearch}
-                onChange={e => { setOrderSearch(e.target.value); setOrderPage(0); }}
+                onChange={e => setOrderSearch(e.target.value)}
               />
 
               <select
                 value={orderStatusFilter}
-                onChange={e => { setOrderStatusFilter(e.target.value); setOrderPage(0); }}
+                onChange={e => setOrderStatusFilter(e.target.value)}
               >
                 <option value="ALL">All Statuses</option>
                 <option value="PLACED">Pending</option>
@@ -944,7 +938,7 @@ export default function OwnerDashboard() {
               <input
                 type="date"
                 value={orderDateFilter}
-                onChange={e => { setOrderDateFilter(e.target.value); setOrderPage(0); }}
+                onChange={e => setOrderDateFilter(e.target.value)}
                 aria-label="Filter orders by date"
               />
 
@@ -959,7 +953,6 @@ export default function OwnerDashboard() {
                   setOrderSearch('');
                   setOrderStatusFilter('ALL');
                   setOrderDateFilter('');
-                  setOrderPage(0);
                 }}
               >
                 Clear Filters
@@ -967,16 +960,23 @@ export default function OwnerDashboard() {
             </div>
 
             <p className="order-filter-count">
-              Showing {filteredOrders.length === 0 ? 0 : orderPage * ORDERS_PER_PAGE + 1}–{Math.min((orderPage + 1) * ORDERS_PER_PAGE, filteredOrders.length)} of {filteredOrders.length} filtered orders ({orders.length} total)
+              Showing {visibleOrders.length} of {filteredOrders.length} filtered orders ({orders.length} total)
             </p>
 
             <div className="orders-panel-controls" aria-label="Order panel controls">
-              <span className="orders-panel-hint">Showing up to 4 orders per page</span>
+              <span className="orders-panel-hint">
+                {ordersPanelExpanded ? `All ${filteredOrders.length} orders are visible` : `Showing first ${Math.min(4, filteredOrders.length)} orders`}
+              </span>
               <div className="orders-panel-buttons">
-                <button type="button" onClick={() => setOrderPage(page => Math.max(0, page - 1))} disabled={!ordersPanelExpanded || orderPage === 0} aria-label="Previous 4 orders" title="Previous 4 orders">↑</button>
-                <button type="button" onClick={() => setOrderPage(page => Math.min(orderPageCount - 1, page + 1))} disabled={!ordersPanelExpanded || orderPage >= orderPageCount - 1} aria-label="Next 4 orders" title="Next 4 orders">↓</button>
-                <button type="button" onClick={() => setOrdersPanelExpanded(value => !value)} aria-expanded={ordersPanelExpanded} aria-controls="orders-viewport">
-                  {ordersPanelExpanded ? 'Hide orders' : 'Show orders'} {ordersPanelExpanded ? '⌃' : '⌄'}
+                <button
+                  type="button"
+                  onClick={() => setOrdersPanelExpanded(value => !value)}
+                  aria-expanded={ordersPanelExpanded}
+                  aria-controls="orders-viewport"
+                  aria-label={ordersPanelExpanded ? 'Collapse orders to first four' : 'Expand to show all orders'}
+                  title={ordersPanelExpanded ? 'Show only first 4 orders' : 'Show all orders'}
+                >
+                  {ordersPanelExpanded ? '↑ Show less' : '↓ Show all orders'}
                 </button>
               </div>
             </div>
