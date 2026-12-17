@@ -16,6 +16,8 @@ public record OrderResponse(
     String customerNote,
     String customerName,
     String customerPhone,
+    String paymentMethod,
+    String paymentStatus,
     OffsetDateTime createdAt,
     List<OrderItemResponse> items
 ) {
