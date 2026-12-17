@@ -322,6 +322,30 @@ public class OrderService {
 
 
     @Transactional
+    public OrderResponse updateOrderTax(UUID orderId, UUID restaurantId, BigDecimal taxRate) {
+        if (taxRate == null || taxRate.compareTo(BigDecimal.ZERO) < 0
+                || taxRate.compareTo(new BigDecimal("100")) > 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Tax percentage must be between 0 and 100");
+        }
+        Order order = orderRepository.findByIdAndRestaurantId(orderId, restaurantId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Order not found"));
+        if ("PAID".equals(order.getPaymentStatus()) || "CANCELLED".equals(order.getStatus())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Tax cannot be changed after payment or cancellation");
+        }
+        BigDecimal normalizedRate = taxRate.setScale(2, RoundingMode.HALF_UP);
+        BigDecimal taxAmount = order.getSubtotal().multiply(normalizedRate)
+                .divide(new BigDecimal("100"), 2, RoundingMode.HALF_UP);
+        order.setTaxRate(normalizedRate);
+        order.setTaxAmount(taxAmount);
+        order.setTotalAmount(order.getSubtotal().add(taxAmount));
+        Order savedOrder = orderRepository.save(order);
+        DiningTable table = tableRepository.findByIdAndRestaurantId(order.getTableId(), restaurantId).orElse(null);
+        return toResponse(savedOrder, table != null ? table.getLabel() : "Unknown");
+    }
+
+    @Transactional
     public OrderResponse updatePaymentStatus(UUID orderId, UUID restaurantId, String paymentStatus) {
         if (!"PAID".equals(paymentStatus)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only payment confirmation is supported");
