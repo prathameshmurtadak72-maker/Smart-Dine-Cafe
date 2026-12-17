@@ -642,7 +642,7 @@ export default function OwnerDashboard() {
 
       {error && <p role="alert">{error}</p>}
 
-      <section className="owner-section">
+      <section className="owner-section orders-dashboard-section">
         <div className="section-heading">
           <div>
             <h2>Orders Dashboard</h2>
