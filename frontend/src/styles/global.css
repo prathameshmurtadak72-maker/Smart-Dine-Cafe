@@ -1714,3 +1714,139 @@ img {
 .wifi-settings-feedback { color: #d8c18d; }
 .wifi-settings-form button { justify-self: start; }
 @media (max-width: 640px) { .wifi-settings-form { grid-template-columns: 1fr; } .wifi-settings-form > * { grid-column: 1 !important; } }
+
+
+/* =========================================================
+   MENU CATEGORY ACCORDION — PREMIUM PRODUCT DISCLOSURE
+   The two creation forms stay visible; products open per category.
+========================================================= */
+.menu-category-accordion {
+  position: relative;
+  margin: 24px 0 30px;
+  padding: clamp(17px, 2.2vw, 25px);
+  border: 1px solid rgba(218,190,135,.24);
+  border-radius: 19px;
+  background: linear-gradient(150deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+  box-shadow: 0 12px 30px rgba(0,0,0,.13), inset 0 1px 0 rgba(255,255,255,.055);
+}
+.menu-category-accordion-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.menu-category-accordion-heading h3 {
+  margin: 0;
+  color: #f1d69f;
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+}
+.menu-category-accordion-heading p,
+.menu-category-accordion-heading > span {
+  margin: 5px 0 0;
+  color: #c1cbbf;
+  font-size: 12px;
+}
+.menu-category-list { display: grid; gap: 11px; }
+.menu-category-accordion-card {
+  overflow: hidden;
+  border: 1px solid rgba(222,190,125,.2);
+  border-radius: 14px;
+  background: linear-gradient(110deg, rgba(255,255,255,.065), rgba(255,255,255,.025));
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.menu-category-accordion-card:hover,
+.menu-category-accordion-card.is-expanded {
+  border-color: rgba(222,190,125,.48);
+  background: rgba(255,255,255,.065);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+.menu-category-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 13px;
+}
+.menu-category-toggle {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 13px;
+  padding: 8px 5px;
+  border: 0;
+  background: transparent;
+  color: #f7f1e5;
+  text-align: left;
+  cursor: pointer;
+}
+.menu-category-chevron {
+  display: grid;
+  flex: 0 0 31px;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 1px solid rgba(222,190,125,.34);
+  border-radius: 50%;
+  color: #e6c98f;
+  font-size: 23px;
+  line-height: 1;
+  transform: rotate(-90deg);
+  transition: transform .22s ease, background .22s ease;
+}
+.menu-category-toggle[aria-expanded="true"] .menu-category-chevron {
+  transform: rotate(0deg);
+  background: rgba(222,190,125,.12);
+}
+.menu-category-title { display: grid; min-width: 0; gap: 4px; }
+.menu-category-title strong { color: #f2dba9; font-size: 15px; }
+.menu-category-title small { color: #c0cabe; font-size: 11px; line-height: 1.5; }
+.menu-category-actions { flex-shrink: 0; }
+.menu-category-products {
+  display: grid;
+  gap: 8px;
+  padding: 2px 13px 13px 56px;
+  animation: menuProductsReveal .22s ease both;
+}
+.menu-category-products .menu-product-row {
+  margin: 0;
+  background: rgba(3,17,12,.28);
+}
+.menu-product-row .menu-admin-item-info { flex: 1; }
+.menu-product-placeholder {
+  display: grid;
+  flex: 0 0 66px;
+  width: 66px;
+  height: 66px;
+  place-items: center;
+  border: 1px solid rgba(222,190,125,.28);
+  border-radius: 11px;
+  background: rgba(222,190,125,.09);
+  color: #e6c98f;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+}
+.menu-accordion-empty {
+  margin: 0;
+  padding: 18px;
+  border: 1px dashed rgba(222,190,125,.25);
+  border-radius: 11px;
+  color: #c1cbbf;
+  font-size: 13px;
+}
+@keyframes menuProductsReveal {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 640px) {
+  .menu-category-accordion-heading { align-items: flex-start; flex-direction: column; }
+  .menu-category-bar { align-items: flex-start; flex-direction: column; }
+  .menu-category-actions { width: 100%; padding-left: 48px; }
+  .menu-category-actions button { flex: 1; }
+  .menu-category-products { padding-left: 12px; }
+  .menu-product-row { align-items: stretch; }
+  .menu-product-row .menu-admin-actions { padding-left: 0; }
+  .menu-category-accordion { padding: 15px; }
+}
