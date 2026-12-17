@@ -65,6 +65,11 @@ public class OrderService {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST, "Restaurant is inactive");
         }
+        if ("ONLINE".equals(request.paymentMethod())
+                && (restaurant.getUpiId() == null || restaurant.getUpiId().isBlank())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Online payment is not configured by the restaurant yet.");
+        }
 
         Order order = new Order();
         order.setRestaurantId(restaurantId);
