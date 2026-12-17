@@ -71,6 +71,8 @@ public class OrderService {
         order.setCustomerName(request.customerName());
         order.setCustomerPhone(request.customerPhone());
         order.setCustomerKey(request.customerKey());
+        order.setPaymentMethod(request.paymentMethod());
+        order.setPaymentStatus("UNPAID");
 
         BigDecimal subtotal = BigDecimal.ZERO;
         List<OrderItem> orderItems = new ArrayList<>();
@@ -285,6 +287,20 @@ public class OrderService {
                 .toList();
     }
 
+
+    @Transactional
+    public OrderResponse updatePaymentStatus(UUID orderId, UUID restaurantId, String paymentStatus) {
+        if (!"PAID".equals(paymentStatus)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only payment confirmation is supported");
+        }
+        Order order = orderRepository.findByIdAndRestaurantId(orderId, restaurantId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Order not found"));
+        order.setPaymentStatus("PAID");
+        Order savedOrder = orderRepository.save(order);
+        DiningTable table = tableRepository.findByIdAndRestaurantId(order.getTableId(), restaurantId).orElse(null);
+        return toResponse(savedOrder, table != null ? table.getLabel() : "Unknown");
+    }
+
     private OrderResponse toResponse(Order order, String tableLabel) {
 
         List<OrderResponse.OrderItemResponse> items =
@@ -309,6 +325,8 @@ public class OrderService {
                 order.getCustomerNote(),
                 order.getCustomerName(),
                 order.getCustomerPhone(),
+                order.getPaymentMethod(),
+                order.getPaymentStatus(),
                 order.getCreatedAt(),
                 items
         );
