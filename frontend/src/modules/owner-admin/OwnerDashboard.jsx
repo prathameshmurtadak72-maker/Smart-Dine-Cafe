@@ -981,7 +981,6 @@ export default function OwnerDashboard() {
               </div>
             </div>
 
-            {ordersPanelExpanded && (
             <div className="orders-viewport" id="orders-viewport">
               <div className="orders-list">
               {visibleOrders.map(order => (
@@ -1063,7 +1062,6 @@ export default function OwnerDashboard() {
               ))}
               </div>
             </div>
-            )}
           </>
         )}
       </section>
