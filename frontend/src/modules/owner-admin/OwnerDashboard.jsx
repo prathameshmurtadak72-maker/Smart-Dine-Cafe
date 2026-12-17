@@ -96,7 +96,15 @@ export default function OwnerDashboard() {
   const [soundEnabled, setSoundEnabled] = useState(false);
   const knownOrderIds = useRef(null);
   const [newOrderIds, setNewOrderIds] = useState([]);
+  const [ordersPanelExpanded, setOrdersPanelExpanded] = useState(true);
+  const ordersViewportRef = useRef(null);
   const audioContextRef = useRef(null);
+
+  function scrollOrders(direction) {
+    const viewport = ordersViewportRef.current;
+    if (!viewport) return;
+    viewport.scrollBy({ top: direction * Math.max(320, viewport.clientHeight * 0.8), behavior: 'smooth' });
+  }
 
   function enableOrderSound() {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -957,7 +965,20 @@ export default function OwnerDashboard() {
               Showing {filteredOrders.length} of {orders.length} orders
             </p>
 
-            <div className="orders-list">
+            <div className="orders-panel-controls" aria-label="Order panel controls">
+              <span className="orders-panel-hint">Browse orders</span>
+              <div className="orders-panel-buttons">
+                <button type="button" onClick={() => scrollOrders(-1)} disabled={!ordersPanelExpanded} aria-label="Previous orders" title="Previous orders">↑</button>
+                <button type="button" onClick={() => scrollOrders(1)} disabled={!ordersPanelExpanded} aria-label="Next orders" title="Next orders">↓</button>
+                <button type="button" onClick={() => setOrdersPanelExpanded(value => !value)} aria-expanded={ordersPanelExpanded} aria-controls="orders-viewport">
+                  {ordersPanelExpanded ? 'Hide orders' : 'Show orders'} {ordersPanelExpanded ? '⌃' : '⌄'}
+                </button>
+              </div>
+            </div>
+
+            {ordersPanelExpanded && (
+            <div className="orders-viewport" id="orders-viewport" ref={ordersViewportRef}>
+              <div className="orders-list">
               {filteredOrders.map(order => (
                                 <article
                   className={`order-card ${newOrderIds.includes(order.id) ? 'order-card-new' : ''}`}
@@ -1035,7 +1056,9 @@ export default function OwnerDashboard() {
                   )}
                 </article>
               ))}
+              </div>
             </div>
+            )}
           </>
         )}
       </section>
