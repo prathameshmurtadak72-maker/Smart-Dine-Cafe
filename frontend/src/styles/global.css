@@ -1458,12 +1458,9 @@ img {
 }
 
 .orders-viewport {
-  max-height: 520px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 3px 5px 8px 2px;
-  scroll-behavior: smooth;
-  scrollbar-width: thin;
+  max-height: none;
+  overflow: visible;
+  padding: 3px 2px 8px;
 }
 
 .orders-viewport .orders-list {
@@ -1472,12 +1469,6 @@ img {
 
 .orders-viewport .order-card {
   height: auto;
-}
-
-@media (max-width: 900px) {
-  .orders-viewport {
-    max-height: 520px;
-  }
 }
 
 @media (max-width: 600px) {
@@ -1494,7 +1485,4 @@ img {
     flex: 1;
   }
 
-  .orders-viewport {
-    max-height: 520px;
-  }
 }
