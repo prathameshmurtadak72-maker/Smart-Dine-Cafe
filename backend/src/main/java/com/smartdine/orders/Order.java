@@ -45,6 +45,12 @@ public class Order {
     @Column(name = "customer_key")
     private UUID customerKey;
 
+    @Column(name = "payment_method", nullable = false, length = 20)
+    private String paymentMethod = "CASH";
+
+    @Column(name = "payment_status", nullable = false, length = 20)
+    private String paymentStatus = "UNPAID";
+
     @Column(name = "created_at", nullable = false)
     private OffsetDateTime createdAt = OffsetDateTime.now();
 
