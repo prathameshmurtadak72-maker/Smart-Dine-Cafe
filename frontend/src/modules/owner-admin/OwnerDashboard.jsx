@@ -1003,7 +1003,7 @@ export default function OwnerDashboard() {
                             <div className="customer-profile-stats">
                               <div>
                                 <span>Total Spent</span>
-                                <strong>₹{profile.totalSpent.toFixed(2)}</strong>
+                                <strong>{formatINR(profile.totalSpent)}</strong>
                               </div>
                               <div>
                                 <span>Tables Used</span>
@@ -1061,12 +1061,12 @@ export default function OwnerDashboard() {
                             <strong>Items</strong>
                             {(order.items || []).map((item, index) => (
                               <p key={`${order.id}-${index}`}>
-                                {item.itemName} × {item.quantity} — ₹{Number(item.lineTotal || 0).toFixed(2)}
+                                {item.itemName} × {item.quantity} — {formatINR(item.lineTotal)}
                               </p>
                             ))}
                           </div>
 
-                          <strong>Total: ₹{Number(order.totalAmount || 0).toFixed(2)}</strong>
+                          <strong>Total: {formatINR(order.totalAmount)}</strong>
                         </article>
                       ))}
                     </div>
