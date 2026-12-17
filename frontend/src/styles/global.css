@@ -1850,3 +1850,191 @@ img {
   .menu-product-row .menu-admin-actions { padding-left: 0; }
   .menu-category-accordion { padding: 15px; }
 }
+
+
+/* =========================================================
+   ORDERS DASHBOARD — DISTINCT EXECUTIVE ANALYTICS THEME
+   Scoped to the order-management section; Menu Studio untouched.
+========================================================= */
+.orders-dashboard-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(22px, 2.8vw, 34px);
+  border: 1px solid #dce5ef;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(83, 135, 201, .10), transparent 34%),
+    linear-gradient(145deg, #f8fbff 0%, #f1f5fa 56%, #f8fafc 100%);
+  box-shadow: 0 18px 46px rgba(31, 54, 82, .09);
+  color: #243449;
+}
+.orders-dashboard-section > .section-heading {
+  position: relative;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #dce5ef;
+}
+.orders-dashboard-section > .section-heading h2 {
+  color: #1d3552;
+  font-size: clamp(25px, 2.6vw, 32px);
+  letter-spacing: -.6px;
+}
+.orders-dashboard-section > .section-heading p,
+.orders-dashboard-section .analytics-heading > span {
+  color: #718096;
+}
+.orders-dashboard-section > .section-heading button {
+  min-height: 40px;
+  padding: 9px 15px;
+  border: 1px solid #d4dfeb;
+  border-radius: 10px;
+  background: #fff;
+  color: #34506f;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(35, 60, 90, .05);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.orders-dashboard-section > .section-heading button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 16px rgba(35, 60, 90, .10);
+}
+.orders-dashboard-section > .section-heading button:first-of-type {
+  border-color: #244f7a;
+  background: linear-gradient(135deg, #315f8e, #24496f);
+  color: #fff;
+}
+.orders-dashboard-section .order-summary {
+  gap: 13px;
+  margin: 22px 0 28px;
+}
+.orders-dashboard-section .summary-card {
+  min-height: 104px;
+  padding: 17px 18px;
+  border: 1px solid #e0e8f1;
+  border-radius: 16px;
+  background: linear-gradient(150deg, #fff, #f7faff);
+  box-shadow: 0 6px 18px rgba(40, 67, 98, .055);
+}
+.orders-dashboard-section .summary-card::after { display: none; }
+.orders-dashboard-section .summary-card span {
+  color: #718096;
+  font-size: 12px;
+  font-weight: 650;
+}
+.orders-dashboard-section .summary-card strong {
+  margin-top: 9px;
+  color: #244b73;
+  font-size: clamp(21px, 2vw, 27px);
+  letter-spacing: -.5px;
+  font-variant-numeric: tabular-nums;
+}
+.orders-dashboard-section .revenue-analytics,
+.orders-dashboard-section .order-insights {
+  margin: 25px 0;
+  padding: clamp(17px, 2.2vw, 24px);
+  border: 1px solid #e0e8f1;
+  border-radius: 18px;
+  background: rgba(255,255,255,.82);
+  box-shadow: 0 7px 22px rgba(40, 67, 98, .045);
+}
+.orders-dashboard-section .analytics-heading {
+  margin-bottom: 17px;
+}
+.orders-dashboard-section .analytics-heading h2 {
+  color: #263d58;
+  font-size: 20px;
+  letter-spacing: -.25px;
+}
+.orders-dashboard-section .analytics-card,
+.orders-dashboard-section .insight-ranking-card {
+  border: 1px solid #e5ebf3;
+  border-radius: 15px;
+  background: linear-gradient(155deg, #fff, #f9fbfe);
+  box-shadow: 0 5px 16px rgba(39, 64, 94, .045);
+}
+.orders-dashboard-section .analytics-card h3,
+.orders-dashboard-section .insight-ranking-card h3 {
+  color: #2d4663;
+}
+.orders-dashboard-section .revenue-bar-track {
+  background: #edf2f7;
+}
+.orders-dashboard-section .revenue-bar.daily-bar {
+  background: linear-gradient(180deg, #65a2df, #326da8);
+}
+.orders-dashboard-section .revenue-bar.weekly-bar {
+  background: linear-gradient(180deg, #8aa8d9, #5279b8);
+}
+.orders-dashboard-section .revenue-bar-item > strong {
+  color: #365d86;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.orders-dashboard-section .insight-stat-card {
+  border: 1px solid #e1e9f2;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #fff, #f4f8fd);
+  box-shadow: 0 5px 16px rgba(39, 64, 94, .045);
+}
+.orders-dashboard-section .insight-stat-card span { color: #77879a; }
+.orders-dashboard-section .insight-stat-card strong {
+  color: #24537e;
+  font-variant-numeric: tabular-nums;
+}
+.orders-dashboard-section .insight-rank {
+  background: #eaf1f9;
+  color: #315f8e;
+}
+.orders-dashboard-section .insight-row strong { color: #315f8e; }
+.orders-dashboard-section .customer-search-section {
+  margin: 26px 0 0;
+  padding: clamp(17px, 2.2vw, 24px);
+  border: 1px solid #dce6f0;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f8fbff, #eef4fa);
+}
+.orders-dashboard-section .customer-search-order,
+.orders-dashboard-section .customer-profile-card {
+  border-color: #e0e8f1;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(39, 64, 94, .045);
+}
+.orders-dashboard-section .customer-profile-count {
+  background: #eaf1f9;
+  color: #315f8e;
+}
+.orders-dashboard-section .customer-search-form input {
+  min-height: 44px;
+  border: 1px solid #d7e1ec;
+  border-radius: 10px;
+  background: #fff;
+}
+.orders-dashboard-section .customer-search-form button[type="submit"] {
+  border-radius: 10px;
+  background: linear-gradient(135deg, #315f8e, #24496f);
+}
+.orders-dashboard-section .orders-panel-controls {
+  border-color: #dce6f0;
+  background: #f4f8fc;
+}
+.orders-dashboard-section .orders-panel-buttons button:last-child {
+  background: #315f8e;
+  border-color: #315f8e;
+}
+.orders-dashboard-section .order-card {
+  border-color: #e0e8f1;
+  border-radius: 16px;
+  box-shadow: 0 7px 20px rgba(39, 64, 94, .06);
+}
+.orders-dashboard-section .order-total {
+  border-color: #e1e9f2;
+  color: #244b73;
+}
+@media (max-width: 760px) {
+  .orders-dashboard-section { padding: 18px 13px; border-radius: 18px; }
+  .orders-dashboard-section > .section-heading { align-items: flex-start; }
+  .orders-dashboard-section .revenue-analytics,
+  .orders-dashboard-section .order-insights,
+  .orders-dashboard-section .customer-search-section { padding: 15px; }
+}
