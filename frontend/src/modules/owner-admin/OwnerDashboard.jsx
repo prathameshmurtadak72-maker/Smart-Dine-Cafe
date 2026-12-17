@@ -472,6 +472,37 @@ export default function OwnerDashboard() {
     }
   }
 
+  function sendCustomerWhatsApp(order, messageType) {
+    const rawPhone = String(order.customerPhone || '').trim();
+    let phone = rawPhone.replace(/\\D/g, '');
+    if (phone.length === 10) phone = '91' + phone;
+    else if (phone.length === 11 && phone.startsWith('0')) phone = '91' + phone.slice(1);
+
+    if (phone.length < 10 || phone.length > 15) {
+      setError('Customer mobile number is missing or invalid for WhatsApp.');
+      return;
+    }
+
+    const cafeName = (billingSettings.upiPayeeName || '').trim() || 'Our Cafe';
+    const customerName = (order.customerName || 'Customer').trim();
+    let message = '';
+
+    if (messageType === 'bill') {
+      const itemLines = (order.items || []).map(item =>
+        `• ${item.itemName} x ${item.quantity}: ${formatINR(item.lineTotal)}`
+      ).join('\\n');
+      const paymentLine = order.paymentStatus === 'PAID'
+        ? 'Payment status: PAID'
+        : `Payment status: UNPAID\\nPlease complete your payment at the counter${billingSettings.upiId ? ` or UPI ID: ${billingSettings.upiId}` : ''}.`;
+      message = `Hello ${customerName}!\\nYour bill from *${cafeName}* is ready.\\n\\nOrder: #${order.orderNumber}\\n${itemLines ? itemLines + '\\n\\n' : ''}Subtotal: ${formatINR(order.subtotal)}\\nGST / Tax (${Number(order.taxRate || 0).toFixed(2)}%): ${formatINR(order.taxAmount)}\\n*Total Payable: ${formatINR(order.totalAmount)}*\\n${paymentLine}\\n\\nThank you for choosing ${cafeName}!`;
+    } else {
+      message = `Hello ${customerName}!\\nWe have received your payment of ${formatINR(order.totalAmount)} for order #${order.orderNumber}.\\n\\nThank you for visiting *${cafeName}*. We truly appreciate your visit. Hope to serve you again soon!\\n\\nHave a wonderful day!\\n— Team ${cafeName}`;
+    }
+
+    const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  }
+
   async function confirmOrderPayment(order) {
     if (!window.confirm(`Confirm that payment for order #${order.orderNumber} has actually been received?`)) return;
     setUpdatingOrder(order.id);
@@ -1276,11 +1307,31 @@ export default function OwnerDashboard() {
                   <div className="order-print-action">
                     <button
                       type="button"
+                      onClick={() => sendCustomerWhatsApp(order, 'bill')}
+                      disabled={!order.customerPhone}
+                      title={!order.customerPhone ? 'Customer mobile number is not available' : 'Open WhatsApp with the bill message'}
+                    >
+                      Send Bill on WhatsApp
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => printOrderBill(order)}
                     >
                       Print Bill
                     </button>
                   </div>
+                  {order.paymentStatus === 'PAID' && (
+                    <div className="order-print-action">
+                      <button
+                        type="button"
+                        onClick={() => sendCustomerWhatsApp(order, 'thanks')}
+                        disabled={!order.customerPhone}
+                        title={!order.customerPhone ? 'Customer mobile number is not available' : 'Open WhatsApp with the thank-you message'}
+                      >
+                        Send Thank You Message
+                      </button>
+                    </div>
+                  )}
 
                   {NEXT_STATUS[order.status]?.length > 0 && (
                     <div className="order-actions">
