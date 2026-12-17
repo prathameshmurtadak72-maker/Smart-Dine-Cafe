@@ -10,6 +10,13 @@ const NEXT_STATUS = {
   CANCELLED: []
 };
 
+const formatINR = value => new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+}).format(Number(value) || 0);
+
 function buildCustomerProfiles(orders) {
   const profiles = new Map();
 
@@ -557,8 +564,8 @@ export default function OwnerDashboard() {
       <tr>
         <td>${escapeHtml(item.itemName)}</td>
         <td>${Number(item.quantity || 0)}</td>
-        <td>â‚¹${Number(item.unitPrice || 0).toFixed(2)}</td>
-        <td>â‚¹${Number(item.lineTotal || 0).toFixed(2)}</td>
+        <td>${formatINR(item.unitPrice)}</td>
+        <td>${formatINR(item.lineTotal)}</td>
       </tr>
     `).join('');
 
@@ -602,7 +609,7 @@ export default function OwnerDashboard() {
           </thead>
           <tbody>${itemRows}</tbody>
         </table>
-        <p class="total">Total: â‚¹${Number(order.totalAmount || 0).toFixed(2)}</p>
+        <p class="total">Total: ${formatINR(order.totalAmount)}</p>
         ${order.customerNote ? `<p class="note"><strong>Note:</strong> ${escapeHtml(order.customerNote)}</p>` : ''}
         <p class="footer">Thank you for visiting!</p>
       </body>
@@ -699,10 +706,9 @@ export default function OwnerDashboard() {
               <div className="summary-card">
                 <span>Total Revenue</span>
                 <strong>
-                  â‚¹{orders
+                  {formatINR(orders
                     .filter(o => o.status === 'SERVED')
-                    .reduce((total, o) => total + Number(o.totalAmount || 0), 0)
-                    .toFixed(2)}
+                    .reduce((total, o) => total + Number(o.totalAmount || 0), 0))}
                 </strong>
               </div>
             </div>
@@ -774,7 +780,7 @@ export default function OwnerDashboard() {
                         <div className="revenue-chart">
                           {daily.map((day, index) => (
                             <div className="revenue-bar-item" key={index}>
-                              <strong>â‚¹{day.value.toFixed(0)}</strong>
+                              <strong>{formatINR(day.value)}</strong>
                               <div className="revenue-bar-track">
                                 <div
                                   className="revenue-bar daily-bar"
@@ -793,7 +799,7 @@ export default function OwnerDashboard() {
                         <div className="revenue-chart">
                           {weekly.map((week, index) => (
                             <div className="revenue-bar-item" key={index}>
-                              <strong>â‚¹{week.value.toFixed(0)}</strong>
+                              <strong>{formatINR(week.value)}</strong>
                               <div className="revenue-bar-track">
                                 <div
                                   className="revenue-bar weekly-bar"
@@ -882,12 +888,12 @@ export default function OwnerDashboard() {
 
                       <div className="insight-stat-card">
                         <span>Today's Revenue</span>
-                        <strong>â‚¹{todayRevenue.toFixed(2)}</strong>
+                        <strong>{formatINR(todayRevenue)}</strong>
                       </div>
 
                       <div className="insight-stat-card">
                         <span>Average Order Value</span>
-                        <strong>â‚¹{averageOrderValue.toFixed(2)}</strong>
+                        <strong>{formatINR(averageOrderValue)}</strong>
                       </div>
                     </div>
 
@@ -927,7 +933,7 @@ export default function OwnerDashboard() {
                               <div className="insight-row" key={name}>
                                 <span className="insight-rank">{index + 1}</span>
                                 <span className="insight-item-name">{name}</span>
-                                <strong>â‚¹{stats.revenue.toFixed(2)}</strong>
+                                <strong>{formatINR(stats.revenue)}</strong>
                               </div>
                             ))}
                           </div>
@@ -1168,8 +1174,8 @@ export default function OwnerDashboard() {
 
                     {order.items?.map((item, index) => (
                       <div className="order-item" key={`${item.menuItemId}-${index}`}>
-                        <span>{item.itemName} Ã— {item.quantity}</span>
-                        <strong>â‚¹{Number(item.lineTotal).toFixed(2)}</strong>
+                        <span>{item.itemName} × {item.quantity}</span>
+                        <strong>{formatINR(item.lineTotal)}</strong>
                       </div>
                     ))}
                   </div>
@@ -1189,7 +1195,7 @@ export default function OwnerDashboard() {
 
                   <div className="order-total">
                     <span>Total Amount</span>
-                    <strong>â‚¹{Number(order.totalAmount).toFixed(2)}</strong>
+                    <strong>{formatINR(order.totalAmount)}</strong>
                   </div>
 
                   <div className="order-print-action">
