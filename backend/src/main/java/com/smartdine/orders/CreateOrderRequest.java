@@ -15,8 +15,8 @@ public record CreateOrderRequest(
     @NotBlank @Size(max = 128) String qrToken,
     @NotEmpty @Size(max = 50) @Valid List<OrderLineRequest> items,
     @Size(max = 500) String customerNote,
-    @Size(max = 100) String customerName,
-    @Size(max = 20)
+    @NotBlank @Size(max = 100) String customerName,
+    @NotBlank @Size(max = 20)
     @Pattern(regexp = "^[0-9+() -]{7,20}$", message = "Invalid customer phone")
     String customerPhone,
     UUID customerKey,
