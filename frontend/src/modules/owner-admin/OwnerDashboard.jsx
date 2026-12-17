@@ -959,6 +959,7 @@ export default function OwnerDashboard() {
                   setOrderSearch('');
                   setOrderStatusFilter('ALL');
                   setOrderDateFilter('');
+                  setOrderPage(0);
                 }}
               >
                 Clear Filters
