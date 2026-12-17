@@ -39,6 +39,14 @@ public class OwnerOrderController {
                 id, user.restaurantId(), request.status());
     }
 
+    @PutMapping("/{id}/tax")
+    public OrderResponse updateTax(
+            @PathVariable UUID id,
+            @AuthenticationPrincipal AuthUser user,
+            @Valid @RequestBody UpdateOrderTaxRequest request) {
+        return orderService.updateOrderTax(id, user.restaurantId(), request.taxRate());
+    }
+
     @PutMapping("/{id}/payment-status")
     public OrderResponse updatePaymentStatus(
             @PathVariable UUID id,
