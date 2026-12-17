@@ -79,6 +79,12 @@ function buildCustomerProfiles(orders) {
   }).sort((a, b) => b.totalSpent - a.totalSpent);
 }
 export default function OwnerDashboard() {
+  const [menuCategories, setMenuCategories] = useState([]);
+  const [menuItems, setMenuItems] = useState([]);
+  const [editingCategoryId, setEditingCategoryId] = useState(null);
+  const [editingMenuItemId, setEditingMenuItemId] = useState(null);
+  const [menuBusy, setMenuBusy] = useState(false);
+  const [menuError, setMenuError] = useState('');
   const [tables, setTables] = useState(null);
   const [orders, setOrders] = useState(null);
   const [orderSearch, setOrderSearch] = useState('');
@@ -191,8 +197,61 @@ export default function OwnerDashboard() {
     }
   }
 
+  async function loadMenu() {
+    try {
+      const [categories, items] = await Promise.all([api('/owner/menu/categories'), api('/owner/menu/items')]);
+      setMenuCategories(Array.isArray(categories) ? categories : []);
+      setMenuItems(Array.isArray(items) ? items : []);
+      setMenuError('');
+    } catch (e) { setMenuError(e.message); }
+  }
+
+  async function saveMenuCategory(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const body = { name: String(data.get('categoryName') || '').trim(), description: String(data.get('categoryDescription') || '').trim(), displayOrder: Number(data.get('categoryOrder') || 0), active: true };
+    setMenuBusy(true); setMenuError('');
+    try {
+      await api(editingCategoryId ? `/owner/menu/categories/${editingCategoryId}` : '/owner/menu/categories', body, editingCategoryId ? 'PUT' : 'POST');
+      setEditingCategoryId(null); form.reset(); await loadMenu();
+    } catch (e) { setMenuError(e.message); } finally { setMenuBusy(false); }
+  }
+
+  async function saveMenuItem(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const body = { categoryId: String(data.get('categoryId') || ''), name: String(data.get('itemName') || '').trim(), description: String(data.get('itemDescription') || '').trim(), price: Number(data.get('itemPrice')), imageUrl: String(data.get('imageUrl') || '').trim(), veg: data.get('veg') === 'on', available: data.get('available') === 'on', displayOrder: Number(data.get('itemOrder') || 0) };
+    setMenuBusy(true); setMenuError('');
+    try {
+      await api(editingMenuItemId ? `/owner/menu/items/${editingMenuItemId}` : '/owner/menu/items', body, editingMenuItemId ? 'PUT' : 'POST');
+      setEditingMenuItemId(null); form.reset(); await loadMenu();
+    } catch (e) { setMenuError(e.message); } finally { setMenuBusy(false); }
+  }
+
+  async function toggleMenuItem(item) {
+    setMenuBusy(true); setMenuError('');
+    try {
+      await api(`/owner/menu/items/${item.id}`, { categoryId: item.categoryId, name: item.name, description: item.description || '', price: item.price, imageUrl: item.imageUrl || '', veg: item.veg, available: !item.available, displayOrder: item.displayOrder || 0 }, 'PUT');
+      await loadMenu();
+    } catch (e) { setMenuError(e.message); } finally { setMenuBusy(false); }
+  }
+
+  async function deleteMenuItem(id) {
+    if (!window.confirm('Delete this menu item?')) return;
+    try { await api(`/owner/menu/items/${id}`, undefined, 'DELETE'); await loadMenu(); }
+    catch (e) { setMenuError(e.message); }
+  }
+
+  async function deleteMenuCategory(id) {
+    if (!window.confirm('Delete this category? Categories used by items may not be deletable.')) return;
+    try { await api(`/owner/menu/categories/${id}`, undefined, 'DELETE'); await loadMenu(); }
+    catch (e) { setMenuError(e.message); }
+  }
+
   async function refreshDashboard() {
-    await Promise.all([loadTables(), loadOrders()]);
+    await Promise.all([loadTables(), loadOrders(), loadMenu()]);
   }
 
   useEffect(() => {
@@ -1067,6 +1126,41 @@ export default function OwnerDashboard() {
       </section>
 
       <section className="owner-section">
+        <h2>Menu Management</h2>
+        <p>Manage categories, food names, descriptions, prices and customer QR menu availability.</p>
+        {menuError && <p role="alert" className="customer-search-error">{menuError}</p>}
+        <div className="menu-admin-grid">
+          <form className="menu-admin-form" onSubmit={saveMenuCategory}>
+            <h3>{editingCategoryId ? 'Edit Category' : 'Add Category'}</h3>
+            <label>Category name<input name="categoryName" required maxLength="100" placeholder="Main Course" /></label>
+            <label>Description<input name="categoryDescription" maxLength="500" placeholder="Category description" /></label>
+            <label>Display order<input name="categoryOrder" type="number" min="0" defaultValue="0" /></label>
+            <div className="menu-admin-actions"><button type="submit" disabled={menuBusy}>{editingCategoryId ? 'Update Category' : 'Add Category'}</button>{editingCategoryId && <button type="button" onClick={() => setEditingCategoryId(null)}>Cancel</button>}</div>
+          </form>
+          <form className="menu-admin-form" onSubmit={saveMenuItem}>
+            <h3>{editingMenuItemId ? 'Edit Food Item' : 'Add Food Item'}</h3>
+            <label>Category<select name="categoryId" required defaultValue=""><option value="" disabled>Select category</option>{menuCategories.filter(c => c.active).map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
+            <label>Food name<input name="itemName" required maxLength="150" placeholder="Paneer Tikka" /></label>
+            <label>Description<textarea name="itemDescription" maxLength="1000" rows="2" placeholder="Food description" /></label>
+            <label>Price (₹)<input name="itemPrice" type="number" min="0" step="0.01" required placeholder="180.00" /></label>
+            <label>Food photo URL<input name="imageUrl" type="url" maxLength="1000" placeholder="https://..." /></label>
+            <label>Display order<input name="itemOrder" type="number" min="0" defaultValue="0" /></label>
+            <div className="menu-admin-checks"><label><input name="veg" type="checkbox" defaultChecked /> Vegetarian</label><label><input name="available" type="checkbox" defaultChecked /> Available</label></div>
+            <div className="menu-admin-actions"><button type="submit" disabled={menuBusy || menuCategories.length === 0}>{editingMenuItemId ? 'Update Item' : 'Add Item'}</button>{editingMenuItemId && <button type="button" onClick={() => setEditingMenuItemId(null)}>Cancel</button>}</div>
+            {menuCategories.length === 0 && <small>Create a category first.</small>}
+          </form>
+        </div>
+        <div className="menu-admin-lists">
+          <div><h3>Categories ({menuCategories.length})</h3>
+            {menuCategories.map(category => <article className="menu-admin-row" key={category.id}><div><strong>{category.name}</strong><small>{category.description || 'No description'}</small></div><div className="menu-admin-actions"><button type="button" onClick={() => { setEditingCategoryId(category.id); const f = document.querySelectorAll('.menu-admin-form')[0]; f.elements.categoryName.value = category.name; f.elements.categoryDescription.value = category.description || ''; f.elements.categoryOrder.value = category.displayOrder ?? 0; f.scrollIntoView({behavior:'smooth',block:'center'}); }}>Edit</button><button type="button" className="cancel-button" onClick={() => deleteMenuCategory(category.id)}>Delete</button></div></article>)}
+            {menuCategories.length === 0 && <p>No categories yet.</p>}
+          </div>
+          <div><h3>Food Items ({menuItems.length})</h3>
+            {menuItems.map(item => <article className="menu-admin-row" key={item.id}><div className="menu-admin-item-info">{item.imageUrl && <img src={item.imageUrl} alt={item.name} loading="lazy" />}<div><strong>{item.name}</strong><small>{menuCategories.find(c => c.id === item.categoryId)?.name || 'Category'} · ₹{Number(item.price || 0).toFixed(2)} · {item.veg ? 'Veg' : 'Non-veg'} · {item.available ? 'Available' : 'Unavailable'}</small><small>{item.description || 'No description'}</small></div></div><div className="menu-admin-actions"><button type="button" onClick={() => { setEditingMenuItemId(item.id); const f = document.querySelectorAll('.menu-admin-form')[1]; f.elements.categoryId.value = item.categoryId; f.elements.itemName.value = item.name; f.elements.itemDescription.value = item.description || ''; f.elements.itemPrice.value = item.price; f.elements.imageUrl.value = item.imageUrl || ''; f.elements.itemOrder.value = item.displayOrder ?? 0; f.elements.veg.checked = Boolean(item.veg); f.elements.available.checked = Boolean(item.available); f.scrollIntoView({behavior:'smooth',block:'center'}); }}>Edit</button><button type="button" disabled={menuBusy} onClick={() => toggleMenuItem(item)}>{item.available ? 'Disable' : 'Enable'}</button><button type="button" className="cancel-button" onClick={() => deleteMenuItem(item.id)}>Delete</button></div></article>)}
+            {menuItems.length === 0 && <p>No food items yet.</p>}
+          </div>
+        </div>
+
         <h2>Manage Tables</h2>
         <p>Add, edit and manage your restaurant tables.</p>
 
