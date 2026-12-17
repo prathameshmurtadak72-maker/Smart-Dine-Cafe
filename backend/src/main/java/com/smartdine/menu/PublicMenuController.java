@@ -80,6 +80,8 @@ public class PublicMenuController {
                 table.getId(),
                 table.getLabel(),
                 table.getSeats(),
+                restaurant.isWifiEnabled(),
+                restaurant.isWifiEnabled() ? restaurant.getWifiSsid() : null,
                 categories
         );
     }
@@ -90,6 +92,8 @@ public class PublicMenuController {
             UUID tableId,
             String tableLabel,
             int seats,
+            boolean wifiEnabled,
+            String wifiSsid,
             List<PublicCategory> categories
     ) {}
 
