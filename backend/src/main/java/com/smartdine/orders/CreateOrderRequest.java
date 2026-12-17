@@ -1,0 +1,27 @@
+package com.smartdine.orders;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Pattern;
+import java.util.List;
+import java.util.UUID;
+
+public record CreateOrderRequest(
+    @NotBlank String qrToken,
+    @NotEmpty @Valid List<OrderLineRequest> items,
+    @Size(max = 500) String customerNote,
+    @Size(max = 100) String customerName,
+    @Size(max = 20)
+    @Pattern(regexp = "^[0-9+() -]{7,20}$", message = "Invalid customer phone")
+    String customerPhone,
+    UUID customerKey
+) {
+    public record OrderLineRequest(
+        @NotNull UUID menuItemId,
+        @NotNull @Positive Integer quantity
+    ) {}
+}

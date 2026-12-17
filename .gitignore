@@ -1,0 +1,32 @@
+.env
+target/
+node_modules/
+dist/
+
+# Smart Dine secrets and generated files
+.env
+.env.*
+!.env.example
+**/node_modules/
+**/target/
+**/dist/
+logs/
+**/logs/
+*.log
+backups/
+**/backups/
+pgdata/
+
+# Local backups and diagnostic files
+*.bak
+*.bak.*
+*.backup
+*.backup.*
+*.history-backup
+*.before-*
+*.live-tracking-*
+.gitignore.backup-*
+startup-log.txt
+*inspection*.txt
+
+.gitignore.pre-cleanup-*

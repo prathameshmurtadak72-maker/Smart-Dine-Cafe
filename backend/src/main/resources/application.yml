@@ -1,0 +1,15 @@
+﻿spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/smartdine?options=-c%20TimeZone%3DAsia%2FKolkata
+    username: smartdine
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+app:
+  jwt-secret: ${JWT_SECRET}
+  frontend-url: http://10.65.52.212:5177
+
+

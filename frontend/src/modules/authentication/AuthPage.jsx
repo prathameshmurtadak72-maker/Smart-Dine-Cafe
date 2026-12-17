@@ -1,0 +1,142 @@
+
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { api } from '../../services/api/client.js';
+
+export default function AuthPage({ register }) {
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function submit(e) {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+
+    try {
+      const formData = new FormData(e.currentTarget);
+      const body = Object.fromEntries(formData);
+
+      const data = await api(
+        register ? '/auth/register' : '/auth/login',
+        body
+      );
+
+      if (!data?.accessToken) {
+        throw new Error('Access token was not received.');
+      }
+
+      sessionStorage.setItem('token', data.accessToken);
+      window.location.assign('/owner');
+
+    } catch (err) {
+      setError(err.message || 'Something went wrong.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <main className="narrow auth-page">
+      <div className="auth-decoration auth-decoration-one" />
+      <div className="auth-decoration auth-decoration-two" />
+
+      <section className="auth-card">
+        <div className="auth-brand">
+          <div className="auth-brand-icon">S</div>
+          <div>
+            <p className="auth-brand-name">SMART DINE</p>
+            <span className="auth-brand-tagline">
+              THE ART OF DINING
+            </span>
+          </div>
+        </div>
+
+        <div className="auth-heading">
+          <span className="auth-eyebrow">
+            {register ? 'JOIN OUR EXPERIENCE' : 'WELCOME BACK'}
+          </span>
+
+          <h1>
+            {register ? 'Create your account' : 'Welcome back.'}
+          </h1>
+
+          <p>
+            {register
+              ? 'Bring your restaurant experience to the next level.'
+              : 'Sign in to manage your restaurant with elegance.'}
+          </p>
+        </div>
+
+        <form className="auth-form" onSubmit={submit}>
+          {register && (
+            <label>
+              Restaurant name
+              <input
+                name="restaurantName"
+                type="text"
+                placeholder="Enter your restaurant name"
+                autoComplete="organization"
+                required
+              />
+            </label>
+          )}
+
+          <label>
+            Email address
+            <input
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              autoComplete="email"
+              required
+            />
+          </label>
+
+          <label>
+            Password
+            <input
+              name="password"
+              type="password"
+              placeholder="Enter your password"
+              minLength="8"
+              autoComplete={register ? 'new-password' : 'current-password'}
+              required
+            />
+          </label>
+
+          {error && (
+            <p className="auth-error" role="alert">
+              {error}
+            </p>
+          )}
+
+          <button className="auth-submit" type="submit" disabled={busy}>
+            <span>
+              {busy
+                ? 'Please wait...'
+                : register
+                  ? 'Create your account'
+                  : 'Sign in to dashboard'}
+            </span>
+            {!busy && <span className="auth-button-arrow">→</span>}
+          </button>
+        </form>
+
+        <div className="auth-switch">
+          {register
+            ? 'Already have an account?'
+            : "Don't have an account?"}
+
+          <Link to={register ? '/login' : '/register'}>
+            {register ? 'Sign in' : 'Create account'}
+          </Link>
+        </div>
+
+        <div className="auth-footer">
+          <span>✦</span>
+          Crafted for exceptional dining experiences
+        </div>
+      </section>
+    </main>
+  );
+}
