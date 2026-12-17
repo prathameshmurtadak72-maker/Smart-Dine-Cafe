@@ -1193,3 +1193,9 @@
 .customer-upi-payment p { margin:0; color:#59675d; font-size:13px; line-height:1.6; }
 .customer-upi-payment img { display:block; width:min(260px,100%); height:auto; padding:8px; border:1px solid #e5e5e5; border-radius:12px; background:#fff; }
 .customer-upi-open { display:flex; align-items:center; justify-content:center; text-decoration:none; padding:14px 18px; }
+
+.customer-order-bill { width:min(900px,100%); margin:18px auto; padding:20px 22px; border:1px solid #e5dfce; border-radius:16px; background:#fff; }
+.customer-order-bill h3 { margin:0 0 14px; color:#073b2c; }
+.customer-order-bill > div { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid #eee; color:#536257; font-size:13px; }
+.customer-order-bill .customer-order-bill-total { margin-top:5px; border:0; color:#073b2c; font-size:16px; font-weight:800; }
+.customer-order-bill p { margin:10px 0 0; color:#7c877e; font-size:11px; }
