@@ -103,6 +103,7 @@ export default function OwnerDashboard() {
   const [billingBusy, setBillingBusy] = useState(false);
   const [billingMessage, setBillingMessage] = useState('');
   const [orders, setOrders] = useState(null);
+  const [orderTaxRates, setOrderTaxRates] = useState({});
   const [orderSearch, setOrderSearch] = useState('');
   const [orderStatusFilter, setOrderStatusFilter] = useState('ALL');
   const [orderDateFilter, setOrderDateFilter] = useState('');
@@ -449,6 +450,26 @@ export default function OwnerDashboard() {
   function closeQr() {
     if (qrUrl) URL.revokeObjectURL(qrUrl);
     setQrUrl('');
+  }
+
+  async function saveOrderTax(order) {
+    const rawRate = orderTaxRates[order.id] ?? String(order.taxRate ?? 0);
+    const taxRate = Number(rawRate);
+    if (!Number.isFinite(taxRate) || taxRate < 0 || taxRate > 100) {
+      setError('GST / Tax percentage must be between 0 and 100.');
+      return;
+    }
+    setUpdatingOrder(order.id);
+    setError('');
+    try {
+      const updated = await api(`/owner/orders/${order.id}/tax`, { taxRate }, 'PUT');
+      setOrders(current => (current || []).map(item => item.id === order.id ? updated : item));
+      setOrderTaxRates(current => ({ ...current, [order.id]: String(updated.taxRate ?? 0) }));
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setUpdatingOrder(null);
+    }
   }
 
   async function confirmOrderPayment(order) {
@@ -1217,6 +1238,33 @@ export default function OwnerDashboard() {
                     </button>
                   )}
 
+                  <div className="order-tax-editor">
+                    <label>
+                      GST / Tax % for this bill
+                      <input
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        value={orderTaxRates[order.id] ?? String(order.taxRate ?? 0)}
+                        onChange={event => setOrderTaxRates(current => ({ ...current, [order.id]: event.target.value }))}
+                        disabled={order.paymentStatus === 'PAID' || order.status === 'CANCELLED' || updatingOrder === order.id}
+                      />
+                    </label>
+                    <div className="order-tax-preview">
+                      <span>Subtotal: {formatINR(order.subtotal)}</span>
+                      <span>Tax: {formatINR(order.taxAmount)}</span>
+                      <strong>Payable: {formatINR(order.totalAmount)}</strong>
+                    </div>
+                    <button
+                      type="button"
+                      className="payment-confirm-button"
+                      onClick={() => saveOrderTax(order)}
+                      disabled={order.paymentStatus === 'PAID' || order.status === 'CANCELLED' || updatingOrder === order.id}
+                    >
+                      {updatingOrder === order.id ? 'Saving...' : 'Apply GST & Update Bill'}
+                    </button>
+                  </div>
                   <div className="order-total">
                     <span>Total Amount</span>
                     <strong>{formatINR(order.totalAmount)}</strong>
@@ -1261,19 +1309,11 @@ export default function OwnerDashboard() {
       <section className="owner-section wifi-settings-section">
         <div className="section-heading">
           <div>
-            <h2>Billing, GST & UPI Settings</h2>
-            <p>Set the tax percentage confirmed by the cafe owner/accountant and the cafe UPI ID. Changes apply to new orders only.</p>
+            <h2>UPI Payment Setup</h2>
+            <p>Set the cafe UPI details used to generate exact-amount payment QR codes.</p>
           </div>
         </div>
         <form className="wifi-settings-form" onSubmit={saveBillingSettings}>
-          <label className="wifi-enabled-toggle">
-            <input type="checkbox" checked={Boolean(billingSettings.taxEnabled)} onChange={event => setBillingSettings(current => ({ ...current, taxEnabled: event.target.checked }))} />
-            Apply GST / tax to new bills
-          </label>
-          <label>
-            GST / Tax percentage (%)
-            <input type="number" min="0" max="100" step="0.01" value={billingSettings.taxRate ?? '0'} onChange={event => setBillingSettings(current => ({ ...current, taxRate: event.target.value }))} disabled={!billingSettings.taxEnabled} />
-          </label>
           <label>
             Cafe UPI ID
             <input type="text" maxLength="120" value={billingSettings.upiId || ''} onChange={event => setBillingSettings(current => ({ ...current, upiId: event.target.value }))} placeholder="cafe@upi" />
@@ -1282,8 +1322,8 @@ export default function OwnerDashboard() {
             UPI account / cafe name
             <input type="text" maxLength="100" value={billingSettings.upiPayeeName || ''} onChange={event => setBillingSettings(current => ({ ...current, upiPayeeName: event.target.value }))} placeholder="Cafe name as shown in UPI app" />
           </label>
-          <p className="wifi-settings-note">The bill shows item subtotal, configured tax amount and final payable total. Online UPI QR is generated with the exact order amount. Payment is marked PAID only after the owner verifies receipt; this QR is not a bank payment gateway.</p>
-          <button type="submit" disabled={billingBusy}>{billingBusy ? 'Saving...' : 'Save Billing Settings'}</button>
+          <p className="wifi-settings-note">Payment is marked PAID only after the owner verifies receipt. UPI QR is not an automatic bank payment gateway.</p>
+          <button type="submit" disabled={billingBusy}>{billingBusy ? 'Saving...' : 'Save UPI Details'}</button>
           {billingMessage && <p role="status" className="wifi-settings-feedback">{billingMessage}</p>}
         </form>
       </section>
