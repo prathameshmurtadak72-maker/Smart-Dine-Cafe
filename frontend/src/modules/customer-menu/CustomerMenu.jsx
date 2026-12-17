@@ -11,6 +11,7 @@ export default function CustomerMenu() {
   const [placingOrder, setPlacingOrder] = useState(false);
   const [orderMessage, setOrderMessage] = useState('');
   const [onlinePaymentOrder, setOnlinePaymentOrder] = useState(null);
+  const [placedOrder, setPlacedOrder] = useState(null);
   const [orderError, setOrderError] = useState('');
   const [tracking, setTracking] = useState(null);
   const [customerKey] = useState(() => {
@@ -294,6 +295,7 @@ export default function CustomerMenu() {
       );
       setTracking(newTracking);
       setOrderMessage(`Order #${data.orderNumber} placed successfully! Total: INR ${Number(data.totalAmount).toFixed(2)}`);
+      setPlacedOrder(data);
       setOnlinePaymentOrder(paymentMethod === 'ONLINE' ? data : null);
 
       setCart({});
@@ -692,6 +694,17 @@ export default function CustomerMenu() {
           <div className="menu-order-message" role="status">
             {orderMessage}
           </div>
+        )}
+        {placedOrder && (
+          <section className="customer-order-bill" aria-label="Order bill summary">
+            <h3>Order Bill Summary · #{placedOrder.orderNumber}</h3>
+            <div><span>Actual item price / subtotal</span><strong>₹{Number(placedOrder.subtotal || 0).toFixed(2)}</strong></div>
+            {Number(placedOrder.taxRate || 0) > 0 && (
+              <div><span>GST / Tax ({Number(placedOrder.taxRate).toFixed(2)}%)</span><strong>₹{Number(placedOrder.taxAmount || 0).toFixed(2)}</strong></div>
+            )}
+            <div className="customer-order-bill-total"><span>Final amount payable</span><strong>₹{Number(placedOrder.totalAmount || 0).toFixed(2)}</strong></div>
+            <p>These are the saved amounts for this order.</p>
+          </section>
         )}
         {onlinePaymentOrder && menu.upiId && (
           <section className="customer-upi-payment" aria-label="Pay online">
