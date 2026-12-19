@@ -16,10 +16,7 @@ public class JwtFilter extends OncePerRequestFilter {
     private final JwtService jwt;
     private final UserRepository users;
 
-    public JwtFilter(JwtService jwt, UserRepository users) {
-        this.jwt = jwt;
-        this.users = users;
-    }
+    public JwtFilter(JwtService jwt, UserRepository users) { this.jwt = jwt; this.users = users; }
 
     @Override
     protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res,
@@ -32,14 +29,12 @@ public class JwtFilter extends OncePerRequestFilter {
                 String role = claims.get("role", String.class);
                 String restaurantClaim = claims.get("restaurantId", String.class);
                 UUID restaurantId = restaurantClaim == null ? null : UUID.fromString(restaurantClaim);
-
                 User persistedUser = users.findById(userId).orElseThrow();
-                if (role == null || persistedUser.getRole() == null
+                if (!persistedUser.isActive() || role == null || persistedUser.getRole() == null
                         || !persistedUser.getRole().name().equals(role)
                         || !java.util.Objects.equals(persistedUser.getRestaurantId(), restaurantId)) {
-                    throw new IllegalArgumentException("JWT identity no longer matches the user account");
+                    throw new IllegalArgumentException("JWT identity no longer matches the active user account");
                 }
-
                 var principal = new AuthUser(userId, restaurantId);
                 SecurityContextHolder.getContext().setAuthentication(
                         new UsernamePasswordAuthenticationToken(principal, null,
