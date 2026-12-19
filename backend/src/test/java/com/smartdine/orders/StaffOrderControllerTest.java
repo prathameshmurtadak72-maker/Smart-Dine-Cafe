@@ -46,7 +46,11 @@ class StaffOrderControllerTest {
     }
 
     private OrderResponse orderResponse() {
-        return new OrderResponse(orderId, 42L, UUID.randomUUID(), "T1", "READY",
+        return orderResponse("READY", "UNPAID");
+    }
+
+    private OrderResponse orderResponse(String status, String paymentStatus) {
+        return new OrderResponse(orderId, 42L, UUID.randomUUID(), "T1", status,
                 new BigDecimal("100.00"), new BigDecimal("5.00"),
                 new BigDecimal("5.00"), new BigDecimal("105.00"),
                 "customer note", "Private Customer", "9999999999", "UPI", "UNPAID",
@@ -58,7 +62,7 @@ class StaffOrderControllerTest {
     @Test
     void managerCanProgressOrderWithinOwnRestaurant() {
         authenticate("MANAGER");
-        when(orders.updateOrderStatus(orderId, restaurantId, "ACCEPTED")).thenReturn(orderResponse());
+        when(orders.updateOrderStatus(orderId, restaurantId, "ACCEPTED")).thenReturn(orderResponse("ACCEPTED", "UNPAID"));
 
         StaffOrderResponse response = controller.updateStatus(orderId, staff,
                 new UpdateOrderStatusRequest("ACCEPTED"));
@@ -81,24 +85,24 @@ class StaffOrderControllerTest {
     @Test
     void waiterCanMarkOrderServed() {
         authenticate("WAITER");
-        when(orders.updateOrderStatus(orderId, restaurantId, "SERVED")).thenReturn(orderResponse());
+        when(orders.updateOrderStatus(orderId, restaurantId, "SERVED")).thenReturn(orderResponse("SERVED", "UNPAID"));
 
         StaffOrderResponse response = controller.updateStatus(orderId, staff,
                 new UpdateOrderStatusRequest("SERVED"));
 
-        assertEquals("READY", response.status());
+        assertEquals("SERVED", response.status());
         verify(orders).updateOrderStatus(orderId, restaurantId, "SERVED");
     }
 
     @Test
     void cashierCanConfirmPaymentOnlyThroughPaymentAction() {
         authenticate("CASHIER");
-        when(orders.updatePaymentStatus(orderId, restaurantId, "PAID")).thenReturn(orderResponse());
+        when(orders.updatePaymentStatus(orderId, restaurantId, "PAID")).thenReturn(orderResponse("READY", "PAID"));
 
         StaffOrderResponse response = controller.confirmPayment(orderId, staff,
                 new UpdatePaymentStatusRequest("PAID"));
 
-        assertEquals("UNPAID", response.paymentStatus());
+        assertEquals("PAID", response.paymentStatus());
         verify(orders).updatePaymentStatus(orderId, restaurantId, "PAID");
     }
 
