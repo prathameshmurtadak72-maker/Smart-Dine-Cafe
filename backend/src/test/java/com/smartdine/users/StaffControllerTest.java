@@ -94,6 +94,26 @@ class StaffControllerTest {
     }
 
     @Test
+    void reactivatingStaffIncrementsTokenVersionSoOldSessionsStayRevoked() {
+        UUID staffId = UUID.randomUUID();
+        User staff = new User();
+        staff.setId(staffId);
+        staff.setRestaurantId(restaurantId);
+        staff.setRole(Role.KITCHEN);
+        staff.setActive(false);
+        staff.setTokenVersion(4);
+        when(users.findByIdAndRestaurantId(staffId, restaurantId)).thenReturn(Optional.of(staff));
+        when(users.save(staff)).thenReturn(staff);
+
+        var result = controller.updateActive(owner, staffId,
+                new StaffController.UpdateStaffActiveRequest(true));
+
+        assertTrue(result.active());
+        assertEquals(5, staff.getTokenVersion());
+        verify(users).save(staff);
+    }
+
+    @Test
     void cannotManageStaffFromAnotherRestaurant() {
         UUID otherRestaurant = UUID.randomUUID();
         UUID staffId = UUID.randomUUID();
