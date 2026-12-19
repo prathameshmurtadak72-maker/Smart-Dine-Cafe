@@ -4,6 +4,7 @@ import com.smartdine.menu.MenuCategoryRepository;
 import com.smartdine.menu.MenuController;
 import com.smartdine.menu.MenuItemRepository;
 import com.smartdine.qr.QrCodeService;
+import com.smartdine.restaurants.Restaurant;
 import com.smartdine.restaurants.RestaurantBillingSettingsController;
 import com.smartdine.restaurants.RestaurantRepository;
 import com.smartdine.restaurants.RestaurantWifiSettingsController;
@@ -11,12 +12,12 @@ import com.smartdine.tables.DiningTableRepository;
 import com.smartdine.tables.TableController;
 import com.smartdine.users.Role;
 import com.smartdine.users.UserRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.Import;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -25,6 +26,9 @@ import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.Optional;
+
+import static org.mockito.Mockito.when;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -38,6 +42,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 })
 @Import(SecurityConfig.class)
 class OwnerRouteAuthorizationTest {
+    private static final UUID RESTAURANT_ID = UUID.randomUUID();
     @Autowired
     private MockMvc mvc;
 
@@ -50,8 +55,13 @@ class OwnerRouteAuthorizationTest {
     @MockBean private UserRepository users;
     @MockBean private PasswordEncoder passwords;
 
+    @BeforeEach
+    void setUp() {
+        when(restaurants.findById(RESTAURANT_ID)).thenReturn(Optional.of(new Restaurant()));
+    }
+
     private RequestPostProcessor asRole(Role role) {
-        var principal = new AuthUser(UUID.randomUUID(), UUID.randomUUID());
+        var principal = new AuthUser(UUID.randomUUID(), RESTAURANT_ID);
         var auth = new UsernamePasswordAuthenticationToken(
                 principal, null,
                 List.of(new SimpleGrantedAuthority("ROLE_" + role.name())));
