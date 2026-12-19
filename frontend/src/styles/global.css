@@ -3260,3 +3260,31 @@ img {
 
 .staff-reset-password { display: grid; gap: 6px; color: var(--text-primary,#f4eadb); font-size: 12px; }
 .staff-reset-password input { min-height: 40px; min-width: 180px; padding: 9px 12px; border: 1px solid rgba(190,151,87,.3); border-radius: 10px; background: #171714; color: var(--text-primary,#f4eadb); }
+
+
+/* Category image previews in owner menu management */
+.menu-category-admin-thumb {
+  display: block;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  margin-right: 10px;
+  border: 1px solid #e4e8df;
+  border-radius: 11px;
+  background: #f5f3e9;
+  object-fit: cover;
+}
+.menu-category-admin-placeholder {
+  display: grid;
+  place-items: center;
+  color: #a17b39;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+}
+.menu-category-toggle { min-width: 0; }
+.menu-category-title { min-width: 0; }
+@media (max-width: 640px) {
+  .menu-category-admin-thumb { flex-basis: 42px; width: 42px; height: 42px; }
+  .menu-category-bar { width: 100%; }
+  .menu-category-toggle { width: 100%; }
+}
