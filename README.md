@@ -37,7 +37,7 @@ See **[docs/IMPLEMENTATION_ROADMAP.md](docs/IMPLEMENTATION_ROADMAP.md)** for the
 
 Current focus:
 1. Complete the role-to-endpoint regression matrix and public API abuse/rate-limit review.
-2. Expand disposable-PostgreSQL testing from migration upgrade coverage to critical order/payment API workflows, then run browser/device acceptance tests.
+2. Extend disposable-PostgreSQL coverage to menu/table and payment edge cases, then run browser/device acceptance tests. Current CI already covers migration upgrades, real order/tax/payment persistence, cross-restaurant order isolation and backup/restore.
 3. Execute the PostgreSQL backup and isolated-restore scripts in the local/staging environment and record the verification result.
 4. Resolve the Render database authentication issue when credentials can be safely verified; required environment-variable keys are present, but values and connectivity have not been verified.
 5. **Deployment last:** keep production deployment paused until the above checks are closed and explicitly resume deployment.
