@@ -53,7 +53,7 @@ class StaffOrderControllerTest {
         return new OrderResponse(orderId, 42L, UUID.randomUUID(), "T1", status,
                 new BigDecimal("100.00"), new BigDecimal("5.00"),
                 new BigDecimal("5.00"), new BigDecimal("105.00"),
-                "customer note", "Private Customer", "9999999999", "UPI", "UNPAID",
+                "customer note", "Private Customer", "9999999999", "UPI", paymentStatus,
                 OffsetDateTime.now(),
                 List.of(new OrderResponse.OrderItemResponse(UUID.randomUUID(), "Tea",
                         new BigDecimal("100.00"), 1, new BigDecimal("100.00"))));
