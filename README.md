@@ -120,4 +120,4 @@ GitHub Actions includes backend and frontend build verification. Passing a build
 
 ## Architecture
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the [Shop Owner Handover Guide](docs/SHOP_HANDOVER_GUIDE.md).
