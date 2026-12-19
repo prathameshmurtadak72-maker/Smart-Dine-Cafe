@@ -1199,3 +1199,50 @@
 .customer-order-bill > div { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid #eee; color:#536257; font-size:13px; }
 .customer-order-bill .customer-order-bill-total { margin-top:5px; border:0; color:#073b2c; font-size:16px; font-weight:800; }
 .customer-order-bill p { margin:10px 0 0; color:#7c877e; font-size:11px; }
+
+
+/* Guest Wi-Fi password reveal */
+.customer-wifi-card {
+  width: min(900px, 100%);
+  margin: 0 auto 35px;
+  padding: 22px 25px;
+  border: 1px solid #e5dfce;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff, #fbfaf5);
+  box-shadow: 0 10px 28px rgba(22, 54, 39, .06);
+  text-align: center;
+}
+.customer-wifi-card > strong {
+  display: block;
+  margin: 10px 0 14px;
+  color: var(--menu-deep);
+  font-size: 19px;
+}
+.customer-wifi-reveal,
+.customer-wifi-password button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--menu-green);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.customer-wifi-reveal:disabled { opacity: .6; cursor: wait; }
+.customer-wifi-password {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.customer-wifi-password span { color: var(--menu-muted); font-size: 12px; }
+.customer-wifi-password strong {
+  padding: 8px 12px;
+  border: 1px dashed #c6a15b;
+  border-radius: 8px;
+  color: var(--menu-deep);
+  overflow-wrap: anywhere;
+}
+.customer-wifi-password button { background: #eee9dc; color: var(--menu-deep); }
+.customer-wifi-error { color: #a33b35; font-size: 12px; }
