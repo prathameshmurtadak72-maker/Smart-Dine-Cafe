@@ -36,11 +36,11 @@ The list above describes functionality present in the repository and its recent 
 See **[docs/IMPLEMENTATION_ROADMAP.md](docs/IMPLEMENTATION_ROADMAP.md)** for the milestone-by-milestone status and remaining work.
 
 Current focus:
-1. Finish source-level and security audit without resetting existing data.
-2. Strengthen automated backend and frontend/integration tests.
-3. Complete the remaining role-to-endpoint regression matrix and public API abuse/rate-limit review; assess inventory/CRM needs for the first shop.
-4. Prepare backup, operations and shop-owner handover documentation.
-5. Deploy and verify production only at the end.
+1. Complete the role-to-endpoint regression matrix and public API abuse/rate-limit review.
+2. Expand disposable-PostgreSQL testing from migration upgrade coverage to critical order/payment API workflows, then run browser/device acceptance tests.
+3. Execute the PostgreSQL backup and isolated-restore scripts in the local/staging environment and record the verification result.
+4. Resolve the Render database authentication issue when credentials can be safely verified; required environment-variable keys are present, but values and connectivity have not been verified.
+5. **Deployment last:** keep production deployment paused until the above checks are closed and explicitly resume deployment.
 
 ## Run locally
 
