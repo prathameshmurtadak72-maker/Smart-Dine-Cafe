@@ -1,0 +1,38 @@
+# Staff Access Guide
+
+## Owner setup
+1. Sign in with the restaurant owner account.
+2. Open **Staff Management** from the owner dashboard.
+3. Create a staff account with a unique email, temporary password (8–72 characters), and role.
+4. Share the credentials privately with the staff member. Do not share the owner login or owner JWT.
+5. Change a staff member's role or deactivate the account from the same page. Deactivation immediately invalidates existing JWT sessions on the next API request.
+
+## Roles
+- **RESTAURANT_OWNER**: full owner dashboard, restaurant settings, menu, tables, billing and staff administration.
+- **MANAGER**: sees active orders and can accept, start preparation, mark ready, mark served, or cancel where the order lifecycle allows.
+- **KITCHEN**: uses the Kitchen Display and can accept, start preparation, and mark orders ready.
+- **WAITER**: sees orders ready for service and can mark them served.
+- **CASHIER**: sees payment status and totals and can confirm that payment was actually received.
+
+Staff APIs are tenant-scoped to the restaurant ID in the verified JWT. Staff order responses omit customer name, phone number, and payment method. Owner-only endpoints remain restricted to the owner role.
+
+## Routes
+- Owner staff administration: `/staff`
+- Kitchen display: `/kitchen`
+- Manager, waiter and cashier workspace: `/staff-portal`
+
+## API
+- `GET /api/v1/owner/staff`
+- `POST /api/v1/owner/staff`
+- `PUT /api/v1/owner/staff/{id}/role`
+- `PUT /api/v1/owner/staff/{id}/active`
+- `GET /api/v1/kitchen/orders`
+- `PUT /api/v1/kitchen/orders/{id}/status`
+- `GET /api/v1/staff/orders`
+- `PUT /api/v1/staff/orders/{id}/status`
+- `PUT /api/v1/staff/orders/{id}/payment-status`
+
+## Operational notes
+- Payment confirmation is manual. Cashiers must confirm only after verifying receipt.
+- No staff password-change or password-reset workflow is currently included; use a secure temporary password and treat password reset as a release-readiness item.
+- Do not use the staff roles as a substitute for production acceptance testing. Test each role with separate accounts before shop handover.
