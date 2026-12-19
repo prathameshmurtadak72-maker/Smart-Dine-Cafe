@@ -47,19 +47,9 @@ public class PublicApiRateLimitFilter extends OncePerRequestFilter {
         int limit = orderCreation ? orderLimit : readLimit;
         String key = "smartdine:rate-limit:v1:" + bucket + ":" + sha256(clientAddress(request));
 
+        long count;
         try {
-            long count = limiter.increment(key, Duration.ofSeconds(windowSeconds));
-            if (count > limit) {
-                response.setStatus(429);
-                response.setHeader("Retry-After", Long.toString(windowSeconds));
-                response.setHeader("Cache-Control", "no-store");
-                response.setContentType("application/json");
-                response.setCharacterEncoding(StandardCharsets.UTF_8.name());
-                response.getWriter().write("{\"error\":\"rate_limit_exceeded\","
-                        + "\"message\":\"Too many requests. Please try again later.\"}");
-                return;
-            }
-            chain.doFilter(request, response);
+            count = limiter.increment(key, Duration.ofSeconds(windowSeconds));
         } catch (RuntimeException ex) {
             response.setStatus(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
             response.setHeader("Cache-Control", "no-store");
@@ -67,7 +57,19 @@ public class PublicApiRateLimitFilter extends OncePerRequestFilter {
             response.setCharacterEncoding(StandardCharsets.UTF_8.name());
             response.getWriter().write("{\"error\":\"public_api_temporarily_unavailable\","
                     + "\"message\":\"Public ordering is temporarily unavailable. Please retry shortly.\"}");
+            return;
         }
+        if (count > limit) {
+            response.setStatus(429);
+            response.setHeader("Retry-After", Long.toString(windowSeconds));
+            response.setHeader("Cache-Control", "no-store");
+            response.setContentType("application/json");
+            response.setCharacterEncoding(StandardCharsets.UTF_8.name());
+            response.getWriter().write("{\"error\":\"rate_limit_exceeded\","
+                    + "\"message\":\"Too many requests. Please try again later.\"}");
+            return;
+        }
+        chain.doFilter(request, response);
     }
 
     private String clientAddress(HttpServletRequest request) {
