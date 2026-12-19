@@ -8,7 +8,7 @@ Scope: source-level review of authentication, authorization, tenant scoping, sta
 
 - Passwords are BCrypt-encoded before persistence.
 - JWTs are signed and expire after one hour.
-- The JWT filter reloads the persisted user and checks current active status, role, restaurant ID and token version against the token claims. Staff deactivation and reactivation both increment tokenVersion, preventing an old token from becoming valid again after reactivation.
+- The JWT filter reloads the persisted user and checks current active status, role, restaurant ID and token version against the token claims. Staff role changes, deactivation and reactivation increment tokenVersion, preventing old tokens from becoming valid again if a staff member later returns to a previous role or is reactivated.
 - Password changes require the current password, increment the account token version and revoke previous sessions.
 - `/api/v1/owner/**` is restricted to `ROLE_RESTAURANT_OWNER`.
 - Owner-managed staff creation, listing, role changes, password resets and activation/deactivation are implemented under `/api/v1/owner/staff`. Staff accounts are bound to the authenticated owner's restaurant and owner/super-admin accounts cannot be modified through staff endpoints.
