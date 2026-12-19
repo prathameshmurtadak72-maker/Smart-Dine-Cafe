@@ -98,6 +98,33 @@ class JwtFilterTest {
     }
 
     @Test
+    void previousTokenVersionIsRevokedAfterPasswordChange() throws Exception {
+        UUID userId = UUID.randomUUID();
+        UUID restaurantId = UUID.randomUUID();
+        User tokenUser = new User();
+        tokenUser.setId(userId);
+        tokenUser.setRestaurantId(restaurantId);
+        tokenUser.setRole(Role.KITCHEN);
+        tokenUser.setTokenVersion(0);
+        User persistedUser = new User();
+        persistedUser.setId(userId);
+        persistedUser.setRestaurantId(restaurantId);
+        persistedUser.setRole(Role.KITCHEN);
+        persistedUser.setTokenVersion(1);
+        UserRepository users = mock(UserRepository.class);
+        when(users.findById(userId)).thenReturn(Optional.of(persistedUser));
+
+        String token = new JwtService(SECRET).issue(tokenUser);
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        request.addHeader("Authorization", "Bearer " + token);
+
+        new JwtFilter(new JwtService(SECRET), users).doFilter(request,
+                new MockHttpServletResponse(), (req, res) -> {});
+
+        assertNull(SecurityContextHolder.getContext().getAuthentication());
+    }
+
+    @Test
     void inactiveUserTokenDoesNotAuthenticateRequest() throws Exception {
         UUID userId = UUID.randomUUID();
         UUID restaurantId = UUID.randomUUID();
