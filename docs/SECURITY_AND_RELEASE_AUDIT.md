@@ -28,12 +28,16 @@ Scope: source-level review of authentication, authorization, tenant scoping, sta
 - Manager can progress allowed order states; waiter can mark READY orders SERVED; cashier can confirm PAID only after verifying receipt.
 - Signed-in users can change their own password at `/change-password`. A self-service email recovery flow for owner accounts is not yet included.
 
+## CI evidence
+
+Backend CI for commit `d4e9ec0` completed successfully with **111 tests, 0 failures, 0 errors and 0 skipped**. The job also verified migration upgrade, PostgreSQL order persistence/tenant isolation and isolated backup/restore. Build Verification passed for that commit.
+
 ## Remaining release risks and work
 
 1. **Public endpoint abuse controls:** QR-token based menu, Wi-Fi, tracking and history endpoints need rate limiting and abuse monitoring review. `no-store` prevents caching; it is not rate limiting.
-2. **Role authorization regression coverage:** Add/maintain a complete endpoint-role matrix proving owner access and staff allow/deny rules, including cross-restaurant IDs. Current tests cover selected staff tenant and account lifecycle cases, not every route combination.
+2. **Role authorization regression coverage:** A 15-case MVC role matrix now verifies owner-only staff/order administration, manager order access, kitchen display access, waiter service actions, cashier payment confirmation and cross-role denials. Controller tests also cover staff tenant isolation. Expand the matrix as new endpoints or roles are added; not every owner endpoint has a separate route test.
 3. **Database-backed integration tests:** GitHub Actions runs a Flyway migration-upgrade test against disposable PostgreSQL 16, starting at schema V7, inserting an existing user, applying V8/V9 and verifying the user remains active with token version zero. A real PostgreSQL SpringBoot integration test creates a restaurant/menu/table/order, verifies tax and status/payment persistence, and rejects cross-restaurant order access. The same job performs a PostgreSQL custom-format backup and restores it into a separate database, verifying order row counts. Broader API/order workflows against PostgreSQL and production-like browser/device acceptance tests remain. Do not use production for tests.
-4. **Backup and restore:** GitHub Actions now runs `pg_dump` and restores the archive into a separate disposable PostgreSQL database, then verifies user row counts. Safe Windows PowerShell scripts are also in `scripts/`, but have not yet been executed against the user's local database or a staging database. Never test restore over the live database.
+4. **Backup and restore:** GitHub Actions runs `pg_dump` and restores the archive into a separate disposable PostgreSQL database, then verifies restored order row counts. The [Windows PowerShell runbook](./DATABASE_BACKUP_RESTORE.md) is documented but has not been executed against the user's local database or a managed staging database. Never test restore over the live database.
 5. **Password recovery:** A secure forgotten-password recovery process is not implemented. Owners can deactivate a staff account; a new staff account can be provisioned with a new email, but this is not equivalent to account recovery.
 6. **Payment settlement:** UPI QR generation does not confirm bank settlement. Payment remains manually confirmed after receipt verification.
 7. **Production verification:** Confirm Render database connectivity and environment configuration without exposing secrets, then perform a live smoke test only when deployment is explicitly resumed.
