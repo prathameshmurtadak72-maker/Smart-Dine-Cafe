@@ -11,7 +11,7 @@ Scope: source-level review of authentication, authorization, tenant scoping, sta
 - The JWT filter reloads the persisted user and checks current active status, role, restaurant ID and token version against the token claims.
 - Password changes require the current password, increment the account token version and revoke previous sessions.
 - `/api/v1/owner/**` is restricted to `ROLE_RESTAURANT_OWNER`.
-- Owner-managed staff creation, listing, role changes and activation/deactivation are implemented under `/api/v1/owner/staff`. Staff accounts are bound to the authenticated owner's restaurant and owner/super-admin accounts cannot be modified through staff endpoints.
+- Owner-managed staff creation, listing, role changes, password resets and activation/deactivation are implemented under `/api/v1/owner/staff`. Staff accounts are bound to the authenticated owner's restaurant and owner/super-admin accounts cannot be modified through staff endpoints.
 - Kitchen, manager, waiter and cashier endpoints use separate role restrictions. Staff order responses omit customer name, phone number and payment method.
 - Public order creation, tracking, history and UPI payment QR responses use `Cache-Control: no-store`. Guest Wi-Fi reveal also uses `no-store`.
 - Owner Wi-Fi settings no longer return the stored password. The API returns only whether a password is configured; blank input preserves it unless the owner explicitly selects clear.
@@ -23,10 +23,10 @@ Scope: source-level review of authentication, authorization, tenant scoping, sta
 ## Implemented staff workflows
 
 - Owner can create MANAGER, KITCHEN, WAITER and CASHIER accounts with unique email and temporary password.
-- Owner can change staff roles and activate/deactivate staff accounts.
+- Owner can change staff roles, reset staff passwords and activate/deactivate staff accounts. Password resets increment token version and revoke old sessions.
 - Kitchen uses `/kitchen`; manager, waiter and cashier use `/staff-portal`.
 - Manager can progress allowed order states; waiter can mark READY orders SERVED; cashier can confirm PAID only after verifying receipt.
-- Signed-in users can change their own password at `/change-password`. A forgotten-password recovery flow is not yet included.
+- Signed-in users can change their own password at `/change-password`. A self-service email recovery flow for owner accounts is not yet included.
 
 ## Remaining release risks and work
 
