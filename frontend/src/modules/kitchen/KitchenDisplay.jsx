@@ -92,6 +92,9 @@ export default function KitchenDisplay() {
           <button type="button" onClick={() => loadOrders()} disabled={refreshing}>
             {refreshing ? 'Refreshing…' : 'Refresh'}
           </button>
+          <button type="button" onClick={() => { sessionStorage.clear(); location.assign('/login'); }}>
+            Sign out
+          </button>
         </div>
       </header>
 
