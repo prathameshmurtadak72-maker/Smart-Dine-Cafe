@@ -97,6 +97,22 @@ class AuthServiceTest {
     }
 
     @Test
+    void loginRejectsInactiveAccountEvenWithCorrectPassword() {
+        User user = new User();
+        user.setEmail("staff@example.com");
+        user.setPasswordHash("hashed-password");
+        user.setRole(Role.KITCHEN);
+        user.setActive(false);
+        when(users.findByEmail("staff@example.com")).thenReturn(Optional.of(user));
+
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
+                () -> service.login(new LoginRequest("staff@example.com", "password123")));
+
+        assertEquals(HttpStatus.UNAUTHORIZED, exception.getStatusCode());
+        verifyNoInteractions(encoder);
+    }
+
+    @Test
     void jwtRejectsTokenSignedWithDifferentSecret() {
         String token = new JwtService("another-secret-key-for-smart-dine-tests-32-bytes").issue(ownerUser());
 
