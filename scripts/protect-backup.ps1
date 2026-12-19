@@ -37,7 +37,7 @@ try {
         $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
         try { $rng.GetBytes($salt); $rng.GetBytes($iv) } finally { $rng.Dispose() }
 
-        $kdf = New-Object Security.Cryptography.Rfc2898DeriveBytes -ArgumentList @($password, $salt, $iterations)
+        $kdf = [Security.Cryptography.Rfc2898DeriveBytes]::new($password, [byte[]]$salt, [int]$iterations)
         $derived = $kdf.GetBytes(64)
         $aes = [Security.Cryptography.Aes]::Create()
         $aes.KeySize = 256
@@ -52,7 +52,7 @@ try {
         try { $cipher = $encryptor.TransformFinalBlock($plain, 0, $plain.Length) } finally { $encryptor.Dispose() }
 
         $headerStream = New-Object IO.MemoryStream
-        $writer = New-Object IO.BinaryWriter($headerStream)
+        $writer = [IO.BinaryWriter]::new($headerStream)
         try {
             $writer.Write($magic)
             $writer.Write([int]$iterations)
@@ -65,7 +65,7 @@ try {
         $authenticated = New-Object byte[] ($header.Length + $cipher.Length)
         [Buffer]::BlockCopy($header, 0, $authenticated, 0, $header.Length)
         [Buffer]::BlockCopy($cipher, 0, $authenticated, $header.Length, $cipher.Length)
-        $hmac = New-Object Security.Cryptography.HMACSHA256 -ArgumentList (,$macKey)
+        $hmac = [Security.Cryptography.HMACSHA256]::new([byte[]]$macKey)
         $tag = $hmac.ComputeHash($authenticated)
 
         $output = New-Object byte[] ($authenticated.Length + $tag.Length)
@@ -100,7 +100,7 @@ try {
         $storedTag = New-Object byte[] $tagLength
         [Buffer]::BlockCopy($inputBytes, $authenticated.Length, $storedTag, 0, $tagLength)
 
-        $kdf = New-Object Security.Cryptography.Rfc2898DeriveBytes -ArgumentList @($password, $salt, $storedIterations)
+        $kdf = [Security.Cryptography.Rfc2898DeriveBytes]::new($password, [byte[]]$salt, [int]$storedIterations)
         $derived = $kdf.GetBytes(64)
         $macKey = [byte[]]($derived[32..63])
         $hmac = New-Object Security.Cryptography.HMACSHA256 -ArgumentList (,$macKey)
