@@ -44,6 +44,7 @@ public class MenuController {
         category.setRestaurantId(user.restaurantId());
         category.setName(request.name().trim());
         category.setDescription(request.description());
+        category.setImageUrl(request.imageUrl());
         category.setDisplayOrder(request.displayOrder());
 
         if (request.active() != null) {
@@ -66,6 +67,7 @@ public class MenuController {
 
         category.setName(request.name().trim());
         category.setDescription(request.description());
+        category.setImageUrl(request.imageUrl());
         category.setDisplayOrder(request.displayOrder());
 
         if (request.active() != null) {
