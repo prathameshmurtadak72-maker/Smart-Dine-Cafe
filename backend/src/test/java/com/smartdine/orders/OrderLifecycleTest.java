@@ -3,6 +3,7 @@ package com.smartdine.orders;
 import com.smartdine.menu.MenuCategoryRepository;
 import com.smartdine.menu.MenuItemRepository;
 import com.smartdine.restaurants.RestaurantRepository;
+import com.smartdine.tables.DiningTable;
 import com.smartdine.tables.DiningTableRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -224,7 +225,7 @@ class OrderLifecycleTest {
         Order order = new Order();
         order.setId(ORDER_ID);
         order.setTableId(TABLE_ID);
-        order.setOrderNumber("SD-1001");
+        order.setOrderNumber(1001L);
         order.setStatus("PREPARING");
         when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.of(order));
 
