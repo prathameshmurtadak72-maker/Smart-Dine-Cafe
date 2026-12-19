@@ -26,7 +26,10 @@ export default function AuthPage({ register }) {
       }
 
       sessionStorage.setItem('token', data.accessToken);
-      window.location.assign('/owner');
+      const payload = data.accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const claims = JSON.parse(decodeURIComponent(Array.from(atob(payload), c =>
+        '%' + c.charCodeAt(0).toString(16).padStart(2, '0')).join('')));
+      window.location.assign(claims.role === 'KITCHEN' ? '/kitchen' : '/owner');
 
     } catch (err) {
       setError(err.message || 'Something went wrong.');
