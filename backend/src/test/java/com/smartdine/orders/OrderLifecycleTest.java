@@ -211,4 +211,49 @@ class OrderLifecycleTest {
         verify(orderRepository, never()).save(any(Order.class));
     }
 
+
+    @Test
+    void publicTrackingOnlyReturnsOrderForScannedTable() {
+        String qrToken = "valid-table-token";
+        DiningTable scannedTable = new DiningTable();
+        scannedTable.setId(TABLE_ID);
+        scannedTable.setRestaurantId(RESTAURANT_ID);
+        scannedTable.setLabel("Table 1");
+        when(tableRepository.findByQrToken(qrToken)).thenReturn(Optional.of(scannedTable));
+
+        Order order = new Order();
+        order.setId(ORDER_ID);
+        order.setTableId(TABLE_ID);
+        order.setOrderNumber("SD-1001");
+        order.setStatus("PREPARING");
+        when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.of(order));
+
+        PublicOrderTrackingResponse response =
+                orderService.getPublicOrderTracking(ORDER_ID, qrToken);
+
+        assertEquals(ORDER_ID, response.id());
+        assertEquals("Table 1", response.tableLabel());
+        assertEquals("PREPARING", response.status());
+    }
+
+    @Test
+    void publicTrackingDoesNotExposeOrderFromAnotherTable() {
+        String qrToken = "valid-table-token";
+        DiningTable scannedTable = new DiningTable();
+        scannedTable.setId(TABLE_ID);
+        when(tableRepository.findByQrToken(qrToken)).thenReturn(Optional.of(scannedTable));
+
+        Order order = new Order();
+        order.setId(ORDER_ID);
+        order.setTableId(UUID.randomUUID());
+        when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.of(order));
+
+        ResponseStatusException exception = assertThrows(
+                ResponseStatusException.class,
+                () -> orderService.getPublicOrderTracking(ORDER_ID, qrToken)
+        );
+
+        assertEquals(404, exception.getStatusCode().value());
+    }
+
 }
