@@ -24,6 +24,9 @@ public class MenuCategory {
     @Column(length = 500)
     private String description;
 
+    @Column(name = "image_url", length = 1000)
+    private String imageUrl;
+
     @Column(name = "display_order", nullable = false)
     private int displayOrder = 0;
 
