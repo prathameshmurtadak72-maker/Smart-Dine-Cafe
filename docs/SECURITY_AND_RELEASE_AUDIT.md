@@ -42,6 +42,8 @@ Backend CI for commit `5ffe62e` completed successfully with **118 tests, 0 failu
 6. **Payment settlement:** UPI QR generation does not confirm bank settlement. Payment remains manually confirmed after receipt verification.
 7. **Production verification:** Confirm Render database connectivity and environment configuration without exposing secrets, then perform a live smoke test only when deployment is explicitly resumed.
 
+A first-shop browser/device and role-based acceptance procedure is documented in [`FIRST_SHOP_ACCEPTANCE_CHECKLIST.md`](./FIRST_SHOP_ACCEPTANCE_CHECKLIST.md). It is a test procedure only; no real-device execution is claimed.
+
 ## Release checklist (deployment remains last)
 
 - [ ] Complete public endpoint rate-limit/abuse review.
