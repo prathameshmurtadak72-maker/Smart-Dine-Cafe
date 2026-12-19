@@ -25,6 +25,7 @@ Staff APIs are tenant-scoped to the restaurant ID in the verified JWT. Staff ord
 - `GET /api/v1/owner/staff`
 - `POST /api/v1/owner/staff`
 - `PUT /api/v1/owner/staff/{id}/role`
+- `PUT /api/v1/owner/staff/{id}/password`
 - `PUT /api/v1/owner/staff/{id}/active`
 - `PUT /api/v1/owner/staff/{id}/password`
 - `GET /api/v1/kitchen/orders`
