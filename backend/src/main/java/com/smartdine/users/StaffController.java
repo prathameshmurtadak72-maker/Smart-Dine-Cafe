@@ -62,6 +62,16 @@ public class StaffController {
         return StaffResponse.from(users.save(staff));
     }
 
+    @PutMapping("/{id}/password")
+    public StaffResponse resetPassword(@AuthenticationPrincipal AuthUser owner,
+                                       @PathVariable UUID id,
+                                       @Valid @RequestBody ResetStaffPasswordRequest request) {
+        User staff = findStaff(owner.restaurantId(), id);
+        staff.setPasswordHash(passwords.encode(request.newPassword()));
+        staff.setTokenVersion(staff.getTokenVersion() + 1);
+        return StaffResponse.from(users.save(staff));
+    }
+
     @PutMapping("/{id}/active")
     public StaffResponse updateActive(@AuthenticationPrincipal AuthUser owner,
                                       @PathVariable UUID id,
@@ -96,6 +106,7 @@ public class StaffController {
                                      @NotNull Role role) {}
     public record UpdateStaffRoleRequest(@NotNull Role role) {}
     public record UpdateStaffActiveRequest(boolean active) {}
+    public record ResetStaffPasswordRequest(@NotBlank @Size(min = 8, max = 72) String newPassword) {}
     public record StaffResponse(UUID id, String email, Role role, boolean active) {
         static StaffResponse from(User user) {
             return new StaffResponse(user.getId(), user.getEmail(), user.getRole(), user.isActive());
