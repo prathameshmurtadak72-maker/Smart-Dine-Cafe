@@ -14,7 +14,7 @@ This roadmap reflects the repository source and commit history reviewed on 19 De
 | 6. Billing + payment + WhatsApp | Partially implemented | Order totals, GST/tax, UPI payment QR configuration, payment status, bill printing and WhatsApp bill/thank-you actions exist. Payment gateway/webhook settlement and invoice compliance need review; UPI QR does not itself confirm payment. |
 | 7. Inventory / CRM / analytics | Partially implemented / audit required | Owner order/customer search and dashboard analytics are present in project history. Inventory stock movement, purchase/low-stock workflows and complete CRM/analytics coverage need source audit or implementation. |
 | 8. SaaS admin | Not confirmed / pending | Super-admin portal, multi-restaurant administration, subscription plans, billing and tenant lifecycle controls are not confirmed in the reviewed source. |
-| 9. Testing + deployment | In progress | GitHub Actions build verification passed for the latest reviewed commit. Broader automated tests, end-to-end checks, production database connection and live deployment verification remain. Deployment is intentionally deferred until the end. |
+| 9. Testing + deployment | In progress | The repository currently contains one backend test class (OrderLifecycleTest). The Build Verification workflow passed for the latest reviewed application commit and builds backend/frontend; its backend package step skips tests. A separate backend-ci workflow runs Maven tests when backend files change. Broader API/integration/browser tests, production database connection and live deployment verification remain. Deployment is intentionally deferred until the end. |
 
 ## Priority work order
 
