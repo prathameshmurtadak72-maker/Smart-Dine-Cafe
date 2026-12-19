@@ -30,6 +30,7 @@ public class StaffController {
     @GetMapping
     public List<StaffResponse> list(@AuthenticationPrincipal AuthUser owner) {
         return users.findAllByRestaurantIdOrderByEmail(owner.restaurantId()).stream()
+                .filter(user -> isStaffRole(user.getRole()))
                 .map(StaffResponse::from).toList();
     }
 
