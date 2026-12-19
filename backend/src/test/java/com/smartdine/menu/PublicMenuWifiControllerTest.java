@@ -49,8 +49,9 @@ class PublicMenuWifiControllerTest {
     void revealsPasswordOnlyAfterExplicitWifiEndpointRequest() {
         var response = controller.getWifiPassword("valid-table-qr");
 
-        assertEquals("Cafe Guest", response.ssid());
-        assertEquals("guest-secret", response.password());
+        assertEquals("Cafe Guest", response.getBody().ssid());
+        assertEquals("guest-secret", response.getBody().password());
+        assertTrue(response.getHeaders().getCacheControl().contains("no-store"));
     }
 
     @Test
