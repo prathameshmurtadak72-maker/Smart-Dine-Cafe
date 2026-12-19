@@ -1,7 +1,6 @@
 package com.smartdine.orders;
 
 import com.smartdine.security.AuthUser;
-import com.smartdine.users.Role;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
