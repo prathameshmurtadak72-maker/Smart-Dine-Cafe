@@ -22,7 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       RUN_DB_MIGRATION_TESTS: "true"
-      TEST_DB_URL: jdbc:postgresql://localhost:5432/smartdine_test
+      TEST_DB_URL: jdbc:postgresql://localhost:5432/smartdine_migration_test
+      APP_TEST_DB_URL: jdbc:postgresql://localhost:5432/smartdine_test
       TEST_DB_USERNAME: smartdine_test
       TEST_DB_PASSWORD: smartdine_test_password
     services:
@@ -51,6 +52,17 @@ jobs:
           cache: maven
           cache-dependency-path: backend/pom.xml
 
+      - name: Create isolated migration test database
+        env:
+          PGPASSWORD: smartdine_test_password
+        run: |
+          pg_container="$(docker ps --filter 'ancestor=postgres:16' --format '{{.ID}}' | head -n 1)"
+          if [ -z "$pg_container" ]; then
+            echo "PostgreSQL 16 service container was not found."
+            exit 1
+          fi
+          docker exec -e PGPASSWORD="$PGPASSWORD" "$pg_container" createdb -h 127.0.0.1 -U smartdine_test smartdine_migration_test
+
       - name: Run backend tests
         working-directory: backend
         run: mvn --batch-mode --no-transfer-progress test
@@ -67,10 +79,10 @@ jobs:
           docker exec -e PGPASSWORD="$PGPASSWORD" "$pg_container" pg_dump -h 127.0.0.1 -U smartdine_test -d smartdine_test -Fc -f /tmp/smartdine-ci.dump
           docker exec -e PGPASSWORD="$PGPASSWORD" "$pg_container" createdb -h 127.0.0.1 -U smartdine_test smartdine_restore_ci
           docker exec -e PGPASSWORD="$PGPASSWORD" "$pg_container" pg_restore --exit-on-error -h 127.0.0.1 -U smartdine_test -d smartdine_restore_ci --no-owner --no-acl /tmp/smartdine-ci.dump
-          original_users="$(docker exec -e PGPASSWORD="$PGPASSWORD" "$pg_container" psql -h 127.0.0.1 -U smartdine_test -d smartdine_test -Atc 'SELECT count(*) FROM users')"
-          restored_users="$(docker exec -e PGPASSWORD="$PGPASSWORD" "$pg_container" psql -h 127.0.0.1 -U smartdine_test -d smartdine_restore_ci -Atc 'SELECT count(*) FROM users')"
-          if [ "$original_users" != "$restored_users" ] || [ "$restored_users" -lt 1 ]; then
-            echo "Restored database user count did not match the original."
+          original_orders="$(docker exec -e PGPASSWORD="$PGPASSWORD" "$pg_container" psql -h 127.0.0.1 -U smartdine_test -d smartdine_test -Atc 'SELECT count(*) FROM orders')"
+          restored_orders="$(docker exec -e PGPASSWORD="$PGPASSWORD" "$pg_container" psql -h 127.0.0.1 -U smartdine_test -d smartdine_restore_ci -Atc 'SELECT count(*) FROM orders')"
+          if [ "$original_orders" != "$restored_orders" ] || [ "$restored_orders" -lt 1 ]; then
+            echo "Restored database order count did not match the original."
             exit 1
           fi
-          echo "PostgreSQL 16 backup and isolated restore passed; users restored: $restored_users"
+          echo "PostgreSQL 16 backup and isolated restore passed; orders restored: $restored_orders"
