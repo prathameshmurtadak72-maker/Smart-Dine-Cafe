@@ -28,7 +28,7 @@ public class SecurityConfig {
                 .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .authorizeHttpRequests(a -> a
                         .requestMatchers("/", "/index.html", "/assets/**", "/favicon.ico",
-                                "/login", "/register", "/owner", "/menu", "/kitchen",
+                                "/login", "/register", "/owner", "/menu", "/kitchen", "/staff", "/staff-portal", "/change-password",
                                 "/api/v1/auth/**", "/error").permitAll()
                         .requestMatchers("/api/v1/public/**").permitAll()
                         .requestMatchers("/api/v1/owner/**").hasRole("RESTAURANT_OWNER")
