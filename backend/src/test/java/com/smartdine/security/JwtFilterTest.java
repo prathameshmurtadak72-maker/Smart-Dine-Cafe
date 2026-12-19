@@ -2,6 +2,7 @@ package com.smartdine.security;
 
 import com.smartdine.users.Role;
 import com.smartdine.users.User;
+import com.smartdine.users.UserRepository;
 import jakarta.servlet.FilterChain;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -9,13 +10,14 @@ import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.security.core.context.SecurityContextHolder;
 
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 class JwtFilterTest {
-
     private static final String SECRET =
             "test-secret-key-for-smart-dine-auth-tests-32-bytes-minimum";
 
@@ -32,6 +34,8 @@ class JwtFilterTest {
         user.setId(userId);
         user.setRestaurantId(restaurantId);
         user.setRole(Role.RESTAURANT_OWNER);
+        UserRepository users = mock(UserRepository.class);
+        when(users.findById(userId)).thenReturn(Optional.of(user));
 
         String token = new JwtService(SECRET).issue(user);
         MockHttpServletRequest request = new MockHttpServletRequest();
@@ -39,7 +43,7 @@ class JwtFilterTest {
         MockHttpServletResponse response = new MockHttpServletResponse();
         AtomicBoolean continued = new AtomicBoolean();
 
-        new JwtFilter(new JwtService(SECRET)).doFilter(request, response,
+        new JwtFilter(new JwtService(SECRET), users).doFilter(request, response,
                 (req, res) -> continued.set(true));
 
         var authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -51,26 +55,63 @@ class JwtFilterTest {
     }
 
     @Test
-    void invalidBearerTokenDoesNotAuthenticateRequest() throws Exception {
+    void deletedUserTokenDoesNotAuthenticateRequest() throws Exception {
+        UUID userId = UUID.randomUUID();
+        User user = new User();
+        user.setId(userId);
+        user.setRole(Role.RESTAURANT_OWNER);
+        UserRepository users = mock(UserRepository.class);
+        when(users.findById(userId)).thenReturn(Optional.empty());
+
+        String token = new JwtService(SECRET).issue(user);
         MockHttpServletRequest request = new MockHttpServletRequest();
-        request.addHeader("Authorization", "Bearer not-a-valid-jwt");
-        MockHttpServletResponse response = new MockHttpServletResponse();
-        AtomicBoolean continued = new AtomicBoolean();
+        request.addHeader("Authorization", "Bearer " + token);
 
-        new JwtFilter(new JwtService(SECRET)).doFilter(request, response,
-                (req, res) -> continued.set(true));
+        new JwtFilter(new JwtService(SECRET), users).doFilter(request,
+                new MockHttpServletResponse(), (req, res) -> {});
 
-        assertTrue(continued.get());
         assertNull(SecurityContextHolder.getContext().getAuthentication());
     }
 
     @Test
-    void requestWithoutBearerTokenRemainsUnauthenticated() throws Exception {
+    void changedUserRoleRevokesOldToken() throws Exception {
+        UUID userId = UUID.randomUUID();
+        User tokenUser = new User();
+        tokenUser.setId(userId);
+        tokenUser.setRole(Role.RESTAURANT_OWNER);
+        User persistedUser = new User();
+        persistedUser.setId(userId);
+        persistedUser.setRole(Role.KITCHEN);
+        UserRepository users = mock(UserRepository.class);
+        when(users.findById(userId)).thenReturn(Optional.of(persistedUser));
+
+        String token = new JwtService(SECRET).issue(tokenUser);
         MockHttpServletRequest request = new MockHttpServletRequest();
-        MockHttpServletResponse response = new MockHttpServletResponse();
+        request.addHeader("Authorization", "Bearer " + token);
 
-        new JwtFilter(new JwtService(SECRET)).doFilter(request, response, (req, res) -> {});
+        new JwtFilter(new JwtService(SECRET), users).doFilter(request,
+                new MockHttpServletResponse(), (req, res) -> {});
 
+        assertNull(SecurityContextHolder.getContext().getAuthentication());
+    }
+
+    @Test
+    void invalidBearerTokenDoesNotAuthenticateRequest() throws Exception {
+        UserRepository users = mock(UserRepository.class);
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        request.addHeader("Authorization", "Bearer not-a-valid-jwt");
+
+        new JwtFilter(new JwtService(SECRET), users).doFilter(request,
+                new MockHttpServletResponse(), (req, res) -> {});
+
+        assertNull(SecurityContextHolder.getContext().getAuthentication());
+        verifyNoInteractions(users);
+    }
+
+    @Test
+    void requestWithoutBearerTokenRemainsUnauthenticated() throws Exception {
+        new JwtFilter(new JwtService(SECRET), mock(UserRepository.class)).doFilter(
+                new MockHttpServletRequest(), new MockHttpServletResponse(), (req, res) -> {});
         assertNull(SecurityContextHolder.getContext().getAuthentication());
     }
 }
