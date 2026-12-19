@@ -125,6 +125,12 @@ export default function AuthPage({ register }) {
           </button>
         </form>
 
+        {!register && (
+          <div className="auth-switch">
+            <Link to="/forgot-password">Forgot password?</Link>
+          </div>
+        )}
+
         <div className="auth-switch">
           {register
             ? 'Already have an account?'
