@@ -28,11 +28,12 @@ Staff APIs are tenant-scoped to the restaurant ID in the verified JWT. Staff ord
 - `PUT /api/v1/owner/staff/{id}/active`
 - `GET /api/v1/kitchen/orders`
 - `PUT /api/v1/kitchen/orders/{id}/status`
+- `PUT /api/v1/account/password`
 - `GET /api/v1/staff/orders`
 - `PUT /api/v1/staff/orders/{id}/status`
 - `PUT /api/v1/staff/orders/{id}/payment-status`
 
 ## Operational notes
 - Payment confirmation is manual. Cashiers must confirm only after verifying receipt.
-- No staff password-change or password-reset workflow is currently included; use a secure temporary password and treat password reset as a release-readiness item.
+- Signed-in users can change their own password from the **Change Password** page. The current password is required; use this after the owner creates a temporary staff password. A forgotten-password recovery flow is not yet included.
 - Do not use the staff roles as a substitute for production acceptance testing. Test each role with separate accounts before shop handover.
