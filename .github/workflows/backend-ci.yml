@@ -54,3 +54,16 @@ jobs:
       - name: Run backend tests
         working-directory: backend
         run: mvn --batch-mode --no-transfer-progress test
+
+      - name: Verify PostgreSQL backup and restore in disposable database
+        env:
+          PGPASSWORD: ${{ env.TEST_DB_PASSWORD }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+          pg_dump -h localhost -p 5432 -U smartdine_test -d smartdine_test -Fc -f "$RUNNER_TEMP/smartdine-ci-backup.dump"
+          createdb -h localhost -p 5432 -U smartdine_test smartdine_restore_test
+          pg_restore -h localhost -p 5432 -U smartdine_test -d smartdine_restore_test --no-owner "$RUNNER_TEMP/smartdine-ci-backup.dump"
+          restored_users=$(psql -h localhost -p 5432 -U smartdine_test -d smartdine_restore_test -Atc "select count(*) from users")
+          test "$restored_users" -ge 1
+          echo "Disposable PostgreSQL backup/restore verified; restored user rows: $restored_users"
