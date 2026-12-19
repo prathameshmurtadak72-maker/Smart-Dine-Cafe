@@ -410,9 +410,22 @@ export default function CustomerMenu() {
       )}
 
       {menu.categories?.length ? (
-        <div className="menu-categories">
+        <>
+          <nav className="menu-category-nav" aria-label="Menu categories">
+            {menu.categories.map((category, index) => (
+              <a className="menu-category-nav-card" key={category.id} href={`#menu-category-${category.id}`}>
+                {category.imageUrl ? (
+                  <img src={category.imageUrl} alt="" loading="lazy" />
+                ) : (
+                  <span className="menu-category-nav-placeholder" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                )}
+                <span>{category.name}</span>
+              </a>
+            ))}
+          </nav>
+          <div className="menu-categories">
           {menu.categories.map((category, index) => (
-            <section className="menu-category" key={category.id}>
+            <section className="menu-category" id={`menu-category-${category.id}`} key={category.id}>
               <div className="menu-category-heading">
                 <span className="menu-category-number">
                   {String(index + 1).padStart(2, '0')}
@@ -486,7 +499,8 @@ export default function CustomerMenu() {
               </div>
             </section>
           ))}
-        </div>
+          </div>
+        </>
       ) : (
         <div className="menu-empty">
           <span>✦</span>
