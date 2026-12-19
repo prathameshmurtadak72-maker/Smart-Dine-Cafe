@@ -36,4 +36,4 @@ This roadmap reflects the repository source and GitHub Actions evidence reviewed
 
 ## Security audit
 
-A source-level security and release audit is available in [`SECURITY_AND_RELEASE_AUDIT.md`](./SECURITY_AND_RELEASE_AUDIT.md). It records implemented staff provisioning/permissions, JWT revocation, role regression coverage and disposable-PostgreSQL migration/order/backup tests, alongside remaining public API rate-limit/abuse review, browser/device acceptance, managed production backup verification and deployment blockers.
+A source-level security and release audit is available in [`SECURITY_AND_RELEASE_AUDIT.md`](./SECURITY_AND_RELEASE_AUDIT.md). It records implemented staff provisioning/permissions, JWT revocation, role regression coverage and disposable-PostgreSQL migration/order/backup tests, alongside remaining Redis-backed public API rate limiting implemented (activation requires shared Redis environment configuration), browser/device acceptance, managed production backup verification and deployment blockers.
