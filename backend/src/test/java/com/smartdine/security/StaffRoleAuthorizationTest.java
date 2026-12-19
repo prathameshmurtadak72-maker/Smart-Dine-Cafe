@@ -3,6 +3,7 @@ package com.smartdine.security;
 import com.smartdine.orders.KitchenController;
 import com.smartdine.orders.OwnerOrderController;
 import com.smartdine.orders.OrderService;
+import com.smartdine.orders.OrderResponse;
 import com.smartdine.orders.StaffOrderController;
 import com.smartdine.users.Role;
 import com.smartdine.users.StaffController;
@@ -21,6 +22,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
 import java.util.List;
+import java.math.BigDecimal;
+import java.time.OffsetDateTime;
 import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -29,6 +32,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.mockito.ArgumentMatchers.eq;
 
 @WebMvcTest(controllers = {StaffOrderController.class, KitchenController.class, StaffController.class})
 @Import(SecurityConfig.class)
@@ -123,6 +127,22 @@ class StaffRoleAuthorizationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"status\":\"PAID\"}"))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void cashierCanConfirmPaymentForStaffOrder() throws Exception {
+        UUID orderId = UUID.randomUUID();
+        OrderResponse paid = new OrderResponse(orderId, 1L, UUID.randomUUID(), "T1", "READY",
+                new BigDecimal("100.00"), BigDecimal.ZERO, BigDecimal.ZERO, new BigDecimal("100.00"),
+                null, null, null, "CASH", "PAID", OffsetDateTime.now(), List.of());
+        when(orders.updatePaymentStatus(eq(orderId), eq(restaurantId), eq("PAID"))).thenReturn(paid);
+
+        mvc.perform(put("/api/v1/staff/orders/{id}/payment-status", orderId)
+                        .with(asRole(Role.CASHIER))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"PAID\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.paymentStatus").value("PAID"));
     }
 
     @Test
