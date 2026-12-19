@@ -89,6 +89,25 @@ class RestaurantWifiSettingsControllerTest {
     }
 
 
+
+    @Test
+    void blankPasswordKeepsExistingCredentialWhenUpdatingEnabledWifi() {
+        Restaurant restaurant = new Restaurant();
+        restaurant.setWifiEnabled(true);
+        restaurant.setWifiSsid("Old WiFi");
+        restaurant.setWifiPassword("existing-secret");
+        when(repository.findById(RESTAURANT_ID)).thenReturn(Optional.of(restaurant));
+        when(repository.save(restaurant)).thenReturn(restaurant);
+
+        var response = controller.updateSettings(owner,
+                new RestaurantWifiSettingsController.WifiSettingsRequest(
+                        "New Cafe WiFi", " ", true, false));
+
+        assertEquals("New Cafe WiFi", restaurant.getWifiSsid());
+        assertEquals("existing-secret", restaurant.getWifiPassword());
+        assertTrue(response.getBody().passwordConfigured());
+    }
+
     @Test
     void explicitlyClearsSavedWifiPasswordOnlyWhenRequested() {
         Restaurant restaurant = new Restaurant();
