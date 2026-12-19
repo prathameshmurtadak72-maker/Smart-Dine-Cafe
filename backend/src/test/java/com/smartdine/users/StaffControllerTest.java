@@ -93,6 +93,26 @@ class StaffControllerTest {
         verify(users).save(staff);
     }
 
+
+    @Test
+    void changingStaffRoleRevokesPreviousRoleSession() {
+        UUID staffId = UUID.randomUUID();
+        User staff = new User();
+        staff.setId(staffId);
+        staff.setRestaurantId(restaurantId);
+        staff.setRole(Role.KITCHEN);
+        staff.setTokenVersion(3);
+        when(users.findByIdAndRestaurantId(staffId, restaurantId)).thenReturn(Optional.of(staff));
+        when(users.save(staff)).thenReturn(staff);
+
+        var result = controller.updateRole(owner, staffId,
+                new StaffController.UpdateStaffRoleRequest(Role.MANAGER));
+
+        assertEquals(Role.MANAGER, result.role());
+        assertEquals(4, staff.getTokenVersion());
+        verify(users).save(staff);
+    }
+
     @Test
     void reactivatingStaffIncrementsTokenVersionSoOldSessionsStayRevoked() {
         UUID staffId = UUID.randomUUID();
