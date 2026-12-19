@@ -28,7 +28,7 @@ export default function KitchenDisplay() {
     if (!sessionStorage.getItem('token')) return;
     if (!silent) setRefreshing(true);
     try {
-      const result = await api('/owner/orders');
+      const result = await api('/kitchen/orders');
       setOrders(Array.isArray(result) ? result : []);
       setLastUpdated(new Date());
       setError('');
@@ -52,7 +52,7 @@ export default function KitchenDisplay() {
     setUpdatingId(order.id);
     setError('');
     try {
-      await api(`/owner/orders/${order.id}/status`, { status: nextStatus }, 'PUT');
+      await api(`/kitchen/orders/${order.id}/status`, { status: nextStatus }, 'PUT');
       await loadOrders(true);
     } catch (requestError) {
       setError(requestError.message || 'Could not update order status.');
