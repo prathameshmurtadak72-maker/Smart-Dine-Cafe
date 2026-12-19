@@ -36,6 +36,9 @@ export default function CustomerMenu() {
   const [historyLoading, setHistoryLoading] = useState(false);
   const [historyError, setHistoryError] = useState('');
   const [showHistory, setShowHistory] = useState(false);
+  const [wifiPassword, setWifiPassword] = useState('');
+  const [wifiLoading, setWifiLoading] = useState(false);
+  const [wifiError, setWifiError] = useState('');
 
   const customerHistorySummary = useMemo(() => {
     const orders = Array.isArray(customerHistory) ? customerHistory : [];
@@ -198,6 +201,25 @@ export default function CustomerMenu() {
 
     setOrderMessage('');
     setOrderError('');
+  }
+
+  async function revealWifiPassword() {
+    if (!tableToken || wifiLoading) return;
+    setWifiLoading(true);
+    setWifiError('');
+    try {
+      const response = await fetch(`/api/v1/public/menu/${encodeURIComponent(tableToken)}/wifi`);
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.message || data.detail || 'Wi-Fi password is unavailable. Please ask the cafe team.');
+      }
+      setWifiPassword(data.password || '');
+      if (!data.password) setWifiError('Wi-Fi password is not configured. Please ask the cafe team.');
+    } catch (err) {
+      setWifiError(err.message);
+    } finally {
+      setWifiLoading(false);
+    }
   }
 
   async function loadCustomerHistory() {
@@ -368,7 +390,22 @@ export default function CustomerMenu() {
         <section className="customer-wifi-card" aria-label="Guest Wi-Fi details">
           <span className="menu-eyebrow">COMPLIMENTARY GUEST WI-FI</span>
           <strong>{menu.wifiSsid}</strong>
-          <p>Please ask our team for the Wi-Fi password.</p>
+          {wifiPassword ? (
+            <div className="customer-wifi-password">
+              <span>Wi-Fi Password</span>
+              <strong>{wifiPassword}</strong>
+              <button type="button" onClick={() => {
+                if (navigator.clipboard?.writeText) {
+                  navigator.clipboard.writeText(wifiPassword).catch(() => {});
+                }
+              }}>Copy Password</button>
+            </div>
+          ) : (
+            <button type="button" className="customer-wifi-reveal" onClick={revealWifiPassword} disabled={wifiLoading}>
+              {wifiLoading ? 'Loading Password...' : 'Show Wi-Fi Password'}
+            </button>
+          )}
+          {wifiError && <p className="customer-wifi-error" role="alert">{wifiError}</p>}
         </section>
       )}
 
