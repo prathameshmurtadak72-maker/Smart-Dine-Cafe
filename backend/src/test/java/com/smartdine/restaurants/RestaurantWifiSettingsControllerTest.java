@@ -54,6 +54,7 @@ class RestaurantWifiSettingsControllerTest {
         assertTrue(response.getBody().enabled());
         assertEquals("Cafe WiFi", restaurant.getWifiSsid());
         assertEquals("cafe-password", restaurant.getWifiPassword());
+        assertTrue(response.getBody().passwordConfigured());
         verify(repository).save(restaurant);
     }
 
@@ -101,6 +102,7 @@ class RestaurantWifiSettingsControllerTest {
                         "Cafe WiFi", null, true, true));
 
         assertNull(restaurant.getWifiPassword());
+        assertFalse(response.getBody().passwordConfigured());
     }
 
     @Test
