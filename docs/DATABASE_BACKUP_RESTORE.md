@@ -2,6 +2,20 @@
 
 This runbook is intentionally non-destructive. It does not drop, truncate, overwrite or recreate the existing `smartdine` database. A restore test must use a separate database name. GitHub Actions also verifies PostgreSQL 16 custom-format backup and restore in an isolated CI database; that does not replace verification of the managed production database's backup retention and recovery access.
 
+## Recommended PowerShell scripts
+
+The repository includes guarded PowerShell 5.1 scripts. Run them from the project root:
+
+```powershell
+# Create and SHA-256 verify a custom-format backup under .\backups
+.\scripts\backup-postgres.ps1
+
+# Restore into a NEW database whose name starts with smartdine_restore_
+.\scripts\restore-postgres-to-new-db.ps1 -BackupFile .\backups\smartdine-YYYYMMDD-HHMMSS.dump -TargetDatabase smartdine_restore_restorecheck
+```
+
+The restore script refuses an existing target database and will not target the original `smartdine` database. Replace the example backup filename with the exact file created by the backup script. GitHub Actions parses both scripts with Windows PowerShell 5.1; run them locally only after confirming the local Docker Compose PostgreSQL service is the intended database.
+
 ## Local Docker Compose backup (Windows PowerShell 5.1)
 
 Run from the project root where `docker-compose.yml` is present:
