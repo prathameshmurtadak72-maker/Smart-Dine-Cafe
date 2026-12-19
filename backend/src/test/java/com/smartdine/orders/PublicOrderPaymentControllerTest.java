@@ -113,6 +113,17 @@ class PublicOrderPaymentControllerTest {
     }
 
     @Test
+    void rejectsPaymentForInactiveRestaurant() {
+        restaurant.setActive(false);
+
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
+                () -> controller.paymentQr(orderId, token));
+
+        assertEquals(404, exception.getStatusCode().value());
+        verify(qr, never()).generateQrCode(anyString());
+    }
+
+    @Test
     void rejectsRestaurantWithoutConfiguredUpiId() {
         restaurant.setUpiId(" ");
 
