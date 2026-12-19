@@ -34,6 +34,7 @@ class JwtFilterTest {
         user.setId(userId);
         user.setRestaurantId(restaurantId);
         user.setRole(Role.RESTAURANT_OWNER);
+        user.setActive(true);
         UserRepository users = mock(UserRepository.class);
         when(users.findById(userId)).thenReturn(Optional.of(user));
 
@@ -82,6 +83,7 @@ class JwtFilterTest {
         User persistedUser = new User();
         persistedUser.setId(userId);
         persistedUser.setRole(Role.KITCHEN);
+        persistedUser.setActive(true);
         UserRepository users = mock(UserRepository.class);
         when(users.findById(userId)).thenReturn(Optional.of(persistedUser));
 
