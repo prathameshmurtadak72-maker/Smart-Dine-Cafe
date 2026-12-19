@@ -34,7 +34,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.mockito.ArgumentMatchers.eq;
 
-@WebMvcTest(controllers = {StaffOrderController.class, KitchenController.class, StaffController.class})
+@WebMvcTest(controllers = {StaffOrderController.class, KitchenController.class, OwnerOrderController.class, StaffController.class})
 @Import(SecurityConfig.class)
 class StaffRoleAuthorizationTest {
     @Autowired
