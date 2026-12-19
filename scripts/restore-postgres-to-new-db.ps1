@@ -17,14 +17,19 @@ if (-not (Test-Path -LiteralPath $BackupFile -PathType Leaf)) {
     throw "Backup file not found: $BackupFile"
 }
 
-$container = (& docker compose ps -q db).Trim()
-if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($container)) {
+$containerOutput = & docker compose ps -q db
+if ($LASTEXITCODE -ne 0) {
+    throw "Could not locate PostgreSQL compose container."
+}
+$container = (@($containerOutput) -join '').Trim()
+if ([string]::IsNullOrWhiteSpace($container)) {
     throw "PostgreSQL compose container is not running. Start the existing db service first."
 }
 
 $existsQuery = "SELECT 1 FROM pg_database WHERE datname = '$TargetDatabase';"
-$existing = (& docker compose exec -T db psql -U $DbUser -d postgres -Atc $existsQuery).Trim()
+$existingOutput = & docker compose exec -T db psql -U $DbUser -d postgres -Atc $existsQuery
 if ($LASTEXITCODE -ne 0) { throw "Could not verify target database state." }
+$existing = (@($existingOutput) -join '').Trim()
 if ($existing -eq "1") {
     throw "Safety stop: target database already exists. Choose a new restore database name; nothing was changed."
 }
@@ -42,8 +47,12 @@ try {
     & docker compose exec -T db pg_restore --exit-on-error -U $DbUser -d $TargetDatabase --no-owner --no-acl $insidePath
     if ($LASTEXITCODE -ne 0) { throw "Restore failed. The original smartdine database was not targeted; inspect the separate restore database." }
 
-    $tableCount = (& docker compose exec -T db psql -U $DbUser -d $TargetDatabase -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public';").Trim()
-    if ($LASTEXITCODE -ne 0 -or [int]$tableCount -le 0) {
+    $tableCountOutput = & docker compose exec -T db psql -U $DbUser -d $TargetDatabase -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public';"
+    if ($LASTEXITCODE -ne 0) {
+        throw "Restore completed but table-count query failed. Original database remains untouched."
+    }
+    $tableCount = (@($tableCountOutput) -join '').Trim()
+    if ([string]::IsNullOrWhiteSpace($tableCount) -or [int]$tableCount -le 0) {
         throw "Restore completed but table verification failed. Original database remains untouched."
     }
     Write-Host "Restore verified. Database: $TargetDatabase; public tables: $tableCount"
