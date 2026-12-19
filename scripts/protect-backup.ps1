@@ -105,12 +105,10 @@ try {
         $macKey = [byte[]]($derived[32..63])
         $hmac = New-Object Security.Cryptography.HMACSHA256 -ArgumentList (,$macKey)
         $actualTag = $hmac.ComputeHash($authenticated)
-        if (-not [Security.Cryptography.CryptographicOperations]::FixedTimeEquals($storedTag, $actualTag)) {
-            # Constant-time fallback for older .NET Framework
-            $difference = 0
-            for ($i = 0; $i -lt $tagLength; $i++) { $difference = $difference -bor ($storedTag[$i] -bxor $actualTag[$i]) }
-            if ($difference -ne 0) { throw "Authentication failed: wrong password or damaged backup." }
-        }
+        # Constant-time tag comparison compatible with Windows PowerShell 5.1 / .NET Framework.
+        $difference = 0
+        for ($i = 0; $i -lt $tagLength; $i++) { $difference = $difference -bor ($storedTag[$i] -bxor $actualTag[$i]) }
+        if ($difference -ne 0) { throw "Authentication failed: wrong password or damaged backup." }
 
         $cipher = New-Object byte[] $cipherLength
         [Buffer]::BlockCopy($inputBytes, $headerLength, $cipher, 0, $cipherLength)
