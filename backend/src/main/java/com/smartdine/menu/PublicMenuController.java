@@ -71,6 +71,7 @@ public class PublicMenuController {
                             category.getId(),
                             category.getName(),
                             category.getDescription(),
+                            category.getImageUrl(),
                             items
                     );
                 })
@@ -138,6 +139,7 @@ public class PublicMenuController {
             UUID id,
             String name,
             String description,
+            String imageUrl,
             List<PublicMenuItem> items
     ) {}
 
