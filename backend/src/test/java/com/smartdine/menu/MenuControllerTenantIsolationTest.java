@@ -38,7 +38,7 @@ class MenuControllerTenantIsolationTest {
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         MenuCategory result = controller.createCategory(
-                owner, new CategoryRequest("  Drinks  ", "Cold and hot drinks", 2, true));
+                owner, new CategoryRequest("  Drinks  ", "Cold and hot drinks", null, 2, true));
 
         assertEquals(RESTAURANT_ID, result.getRestaurantId());
         assertEquals("Drinks", result.getName());
@@ -53,7 +53,7 @@ class MenuControllerTenantIsolationTest {
         ResponseStatusException exception = assertThrows(
                 ResponseStatusException.class,
                 () -> controller.updateCategory(CATEGORY_ID, owner,
-                        new CategoryRequest("Changed", null, 0, true)));
+                        new CategoryRequest("Changed", null, null, 0, true)));
 
         assertEquals(404, exception.getStatusCode().value());
         verify(categories, never()).save(any(MenuCategory.class));
