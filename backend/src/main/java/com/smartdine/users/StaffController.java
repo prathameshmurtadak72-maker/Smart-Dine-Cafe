@@ -58,7 +58,10 @@ public class StaffController {
                                     @Valid @RequestBody UpdateStaffRoleRequest request) {
         requireStaffRole(request.role());
         User staff = findStaff(owner.restaurantId(), id);
-        staff.setRole(request.role());
+        if (staff.getRole() != request.role()) {
+            staff.setRole(request.role());
+            staff.setTokenVersion(staff.getTokenVersion() + 1);
+        }
         return StaffResponse.from(users.save(staff));
     }
 
