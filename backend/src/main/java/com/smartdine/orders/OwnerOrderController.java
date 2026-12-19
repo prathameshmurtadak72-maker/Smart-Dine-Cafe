@@ -3,6 +3,7 @@ package com.smartdine.orders;
 import com.smartdine.security.AuthUser;
 import jakarta.validation.Valid;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
@@ -39,6 +40,7 @@ public class OwnerOrderController {
                 id, user.restaurantId(), request.status());
     }
 
+    @PreAuthorize("hasRole('RESTAURANT_OWNER')")
     @PutMapping("/{id}/tax")
     public OrderResponse updateTax(
             @PathVariable UUID id,
@@ -47,6 +49,7 @@ public class OwnerOrderController {
         return orderService.updateOrderTax(id, user.restaurantId(), request.taxRate());
     }
 
+    @PreAuthorize("hasRole('RESTAURANT_OWNER')")
     @PutMapping("/{id}/payment-status")
     public OrderResponse updatePaymentStatus(
             @PathVariable UUID id,
@@ -55,6 +58,7 @@ public class OwnerOrderController {
         return orderService.updatePaymentStatus(id, user.restaurantId(), request.status());
     }
 
+    @PreAuthorize("hasRole('RESTAURANT_OWNER')")
     @GetMapping("/customers")
     public List<OrderResponse> searchCustomers(
             @AuthenticationPrincipal AuthUser user,
