@@ -75,6 +75,7 @@ class AuthServiceTest {
         user.setEmail("owner@example.com");
         user.setPasswordHash("hashed-password");
         user.setRole(Role.RESTAURANT_OWNER);
+        user.setActive(true);
         when(users.findByEmail("owner@example.com")).thenReturn(Optional.of(user));
         when(encoder.matches("password123", "hashed-password")).thenReturn(true);
 
