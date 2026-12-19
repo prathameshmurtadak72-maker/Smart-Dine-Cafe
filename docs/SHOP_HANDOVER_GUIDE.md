@@ -63,8 +63,10 @@ This guide covers the features currently present in the application. Complete th
 
 ## 8. Backup and support
 
-- Take a verified PostgreSQL backup before production schema changes or operational maintenance.
-- Test restore on a separate database before relying on the backup.
+- Take a PostgreSQL custom-format backup with `powershell -ExecutionPolicy Bypass -File .\scripts\backup-postgres.ps1`.
+- Test a restore only into a new isolated database, for example: `powershell -ExecutionPolicy Bypass -File .\scripts\restore-postgres-to-new-db.ps1 -BackupFile .\backups\smartdine-YYYYMMDD-HHMMSS.dump -TargetDatabase smartdine_restore_check1`.
+- The restore script refuses to use a target database unless its name starts with `smartdine_restore_`, and it refuses to overwrite an existing target.
+- Verify the backup hash and restored table count. These scripts have been added but must be run in the target environment before claiming backup/restore has been tested.
 - Never reset, truncate or recreate the production database as a troubleshooting shortcut.
 - Record the deployment URL, owner contact, backup schedule and recovery contact in the shop's private operations record. Do not place passwords or API keys in this document.
 
