@@ -75,6 +75,7 @@ export default function StaffPortal() {
     <main className="owner-dashboard">
       <header className="owner-header">
         <div><h1>{title}</h1><p>Restaurant staff workspace · {role}</p></div>
+        <Link to="/change-password" className="owner-kitchen-link">Change Password</Link>
         <button type="button" onClick={() => { sessionStorage.clear(); location.assign('/login'); }}>Sign out</button>
       </header>
       {error && <p role="alert">{error}</p>}
