@@ -3,7 +3,6 @@ package com.smartdine.security;
 import com.smartdine.users.UserRepository;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -26,13 +25,11 @@ public class SecurityConfig {
     }
 
     @Bean
-    @ConditionalOnBean(StringRedisTemplate.class)
-    PublicApiRateLimitService publicApiRateLimitService(StringRedisTemplate redis) {
-        return new PublicApiRateLimitService(redis);
+    PublicApiRateLimitService publicApiRateLimitService(ObjectProvider<StringRedisTemplate> redisProvider) {
+        return new PublicApiRateLimitService(redisProvider.getIfAvailable());
     }
 
     @Bean
-    @ConditionalOnBean(PublicApiRateLimitService.class)
     PublicApiRateLimitFilter publicApiRateLimitFilter(
             PublicApiRateLimitService limiter,
             @Value("${app.rate-limit.enabled:false}") boolean enabled,
@@ -46,8 +43,8 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain chain(HttpSecurity http, JwtService jwt, UserRepository users,
-                              ObjectProvider<PublicApiRateLimitFilter> rateLimitFilterProvider) throws Exception {
-        http.csrf(c -> c.disable())
+                              PublicApiRateLimitFilter rateLimitFilter) throws Exception {
+        return http.csrf(c -> c.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .authorizeHttpRequests(a -> a
@@ -59,10 +56,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/kitchen/**").hasAnyRole("RESTAURANT_OWNER", "KITCHEN")
                         .requestMatchers("/api/v1/staff/**").hasAnyRole("MANAGER", "WAITER", "CASHIER")
                         .anyRequest().authenticated())
-                .addFilterBefore(new JwtFilter(jwt, users), UsernamePasswordAuthenticationFilter.class);
-
-        rateLimitFilterProvider.ifAvailable(
-                filter -> http.addFilterBefore(filter, JwtFilter.class));
-        return http.build();
+                .addFilterBefore(new JwtFilter(jwt, users), UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(rateLimitFilter, JwtFilter.class)
+                .build();
     }
 }
