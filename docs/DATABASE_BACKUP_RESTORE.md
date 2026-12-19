@@ -48,6 +48,49 @@ The restore script:
 
 Do not delete the test database automatically. Inspect it and decide separately when it is safe to remove.
 
+## Encrypted daily off-site backup (Windows PowerShell 5.1)
+
+The daily task also creates an authenticated encrypted `.sdbak` copy using AES-256-CBC, PBKDF2-derived keys and HMAC-SHA256 authentication. It verifies that the encrypted file decrypts byte-for-byte to the original PostgreSQL dump, then copies the encrypted file and its SHA-256 sidecar to:
+
+`%OneDrive%\SmartDine-Encrypted-Backups`
+
+The password is read from the current Windows user's DPAPI-protected file at `%LOCALAPPDATA%\SmartDineBackup\7z-password.dpapi`. It is not passed as a command-line argument. The scheduled task runs only for this Windows user while logged in; Docker Desktop and OneDrive must be running. A local copy appearing in the OneDrive folder does not prove cloud upload has completed—confirm OneDrive says **Up to date**.
+
+### Recover an encrypted backup
+
+1. On the recovery Windows user profile, create the DPAPI password file again using the same archive password in a hidden prompt. Never send the password to anyone or put it in a script or command line:
+
+```powershell
+$dir = Join-Path $env:LOCALAPPDATA 'SmartDineBackup'
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+$secure = Read-Host 'Enter the backup encryption password' -AsSecureString
+if ($secure.Length -lt 12) { throw 'Password is too short.' }
+$protected = ConvertFrom-SecureString -SecureString $secure
+Set-Content -LiteralPath (Join-Path $dir '7z-password.dpapi') -Value $protected -Encoding ASCII
+$check = ConvertTo-SecureString -String ((Get-Content (Join-Path $dir '7z-password.dpapi') -Raw).Trim())
+if ($check.Length -ne $secure.Length) { throw 'DPAPI verification failed.' }
+Write-Host 'DPAPI password file verified.'
+```
+
+2. Verify the encrypted archive SHA-256 sidecar, then decrypt it (replace the paths with the exact archive you are recovering):
+
+```powershell
+$archive = '.\backups\encrypted\smartdine-YYYYMMDD-HHMMSS.sdbak'
+$dump = '.\backups\recovered-smartdine.dump'
+$expected = ((Get-Content ($archive + '.sha256') -Raw).Trim() -split '\s+')[0]
+$actual = (Get-FileHash -Algorithm SHA256 $archive).Hash
+if ($actual -ne $expected) { throw 'Encrypted archive checksum mismatch.' }
+.\scripts\protect-backup.ps1 -Mode Decrypt -InputFile $archive -OutputFile $dump
+```
+
+3. Restore only into a NEW database using the existing guarded restore script. Choose a fresh target name:
+
+```powershell
+.\scripts\restore-postgres-to-new-db.ps1 -BackupFile .\backups\recovered-smartdine.dump -TargetDatabase smartdine_restore_recoverycheck
+```
+
+The original `smartdine` database is never a restore target. The `.sdbak` format is specific to `scripts/protect-backup.ps1`; keep that script with the encrypted backup. DPAPI files are tied to a Windows user profile, so a new recovery profile must create its own DPAPI file using the same password.
+
 ## Production database
 
 - Use the managed database provider's native backup/snapshot feature and retention controls.
