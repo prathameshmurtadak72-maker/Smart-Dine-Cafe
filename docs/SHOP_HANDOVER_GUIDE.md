@@ -29,7 +29,7 @@ This guide covers the features currently present in the application. Complete th
 
 1. Customer scans the table QR, browses available menu items and places an order.
 2. Owner Dashboard receives the order and can manage the order status.
-3. Owner can open Staff Management and create separate MANAGER, KITCHEN, WAITER and CASHIER accounts with unique email addresses and temporary passwords. Owner can later change roles, reset a staff password or deactivate an account. Owner can also reset a staff member's password or deactivate their account; both actions revoke existing sessions.
+3. Owner can open Staff Management and create separate MANAGER, KITCHEN, WAITER and CASHIER accounts with unique email addresses and temporary passwords. Owner can later change roles, reset a staff password or deactivate an account; these changes revoke existing sessions.
 4. Staff members sign in with their own credentials. KITCHEN opens /kitchen, while MANAGER, WAITER and CASHIER open /staff-portal.
 5. Kitchen Display refreshes the order queue every five seconds and supports Accept Order, Start Preparing and Mark Ready.
 6. Manager can progress orders through permitted lifecycle steps. Waiter can mark READY orders as SERVED. Cashier can confirm payment only after verifying receipt.
