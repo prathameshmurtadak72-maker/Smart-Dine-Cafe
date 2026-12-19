@@ -73,7 +73,7 @@ class StaffControllerTest {
     }
 
     @Test
-    void changingStaffRoleIncrementsTokenVersion() {
+    void keepingSameStaffRoleDoesNotIncrementTokenVersion() {
         UUID staffId = UUID.randomUUID();
         User staff = new User();
         staff.setId(staffId);
@@ -84,10 +84,10 @@ class StaffControllerTest {
         when(users.save(staff)).thenReturn(staff);
 
         var result = controller.updateRole(owner, staffId,
-                new StaffController.UpdateStaffRoleRequest(Role.WAITER));
+                new StaffController.UpdateStaffRoleRequest(Role.KITCHEN));
 
-        assertEquals(Role.WAITER, result.role());
-        assertEquals(4, staff.getTokenVersion());
+        assertEquals(Role.KITCHEN, result.role());
+        assertEquals(3, staff.getTokenVersion());
         verify(users).save(staff);
     }
 
