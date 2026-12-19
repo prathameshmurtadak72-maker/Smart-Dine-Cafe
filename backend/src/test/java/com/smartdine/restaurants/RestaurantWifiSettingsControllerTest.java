@@ -97,12 +97,13 @@ class RestaurantWifiSettingsControllerTest {
         when(repository.findById(RESTAURANT_ID)).thenReturn(Optional.of(restaurant));
         when(repository.save(restaurant)).thenReturn(restaurant);
 
-        controller.updateSettings(owner,
+        var response = controller.updateSettings(owner,
                 new RestaurantWifiSettingsController.WifiSettingsRequest(
                         "Cafe WiFi", null, true, true));
 
         assertNull(restaurant.getWifiPassword());
         assertFalse(response.getBody().passwordConfigured());
+        assertTrue(response.getHeaders().getCacheControl().contains("no-store"));
     }
 
     @Test
