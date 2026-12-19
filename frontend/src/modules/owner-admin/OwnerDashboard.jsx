@@ -265,7 +265,7 @@ export default function OwnerDashboard() {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    const body = { name: String(data.get('categoryName') || '').trim(), description: String(data.get('categoryDescription') || '').trim(), displayOrder: Number(data.get('categoryOrder') || 0), active: true };
+    const body = { name: String(data.get('categoryName') || '').trim(), description: String(data.get('categoryDescription') || '').trim(), imageUrl: String(data.get('categoryImageUrl') || '').trim(), displayOrder: Number(data.get('categoryOrder') || 0), active: true };
     setMenuBusy(true); setMenuError('');
     try {
       await api(editingCategoryId ? `/owner/menu/categories/${editingCategoryId}` : '/owner/menu/categories', body, editingCategoryId ? 'PUT' : 'POST');
@@ -310,9 +310,12 @@ export default function OwnerDashboard() {
       if (!response.ok || !result.secure_url) {
         throw new Error(result.error?.message || 'Cloudinary upload failed.');
       }
-      const imageField = form?.elements?.imageUrl;
+      const fieldName = event.target.dataset.targetField || 'imageUrl';
+      const imageField = form?.elements?.[fieldName];
       if (imageField) imageField.value = result.secure_url;
-      setImageUploadMessage('Photo uploaded. Save the food item to publish it on the customer menu.');
+      setImageUploadMessage(fieldName === 'categoryImageUrl'
+        ? 'Category photo uploaded. Save the category to publish it on the customer menu.'
+        : 'Photo uploaded. Save the food item to publish it on the customer menu.');
     } catch (error) {
       setMenuError(error.message || 'Food photo upload failed.');
     } finally {
@@ -1449,6 +1452,9 @@ export default function OwnerDashboard() {
             <h3>{editingCategoryId ? 'Edit Category' : 'Add Category'}</h3>
             <label>Category name<input name="categoryName" required maxLength="100" placeholder="Main Course" /></label>
             <label>Description<input name="categoryDescription" maxLength="500" placeholder="Category description" /></label>
+            <label>Category photo URL<input name="categoryImageUrl" type="url" maxLength="1000" placeholder="https://..." /></label>
+            <label>Upload category photo<input name="categoryPhoto" type="file" accept="image/jpeg,image/png,image/webp" data-target-field="categoryImageUrl" onChange={uploadMenuImage} disabled={imageUploading} /></label>
+            <small className="menu-upload-hint">{imageUploading ? 'Uploading photo securely...' : imageUploadMessage || 'JPG, PNG or WEBP · maximum 5 MB'}</small>
             <label>Display order<input name="categoryOrder" type="number" min="0" defaultValue="0" /></label>
             <div className="menu-admin-actions"><button type="submit" disabled={menuBusy}>{editingCategoryId ? 'Update Category' : 'Add Category'}</button>{editingCategoryId && <button type="button" onClick={() => setEditingCategoryId(null)}>Cancel</button>}</div>
           </form>
@@ -1494,13 +1500,14 @@ export default function OwnerDashboard() {
                         onClick={() => setExpandedMenuCategoryId(current => current === category.id ? null : category.id)}
                       >
                         <span className="menu-category-chevron" aria-hidden="true">⌄</span>
+                        {category.imageUrl ? <img className="menu-category-admin-thumb" src={category.imageUrl} alt="" loading="lazy" /> : <span className="menu-category-admin-thumb menu-category-admin-placeholder">SD</span>}
                         <span className="menu-category-title">
                           <strong>{category.name}</strong>
                           <small>{category.description || 'Explore this category'} · {categoryItems.length} {categoryItems.length === 1 ? 'item' : 'items'}</small>
                         </span>
                       </button>
                       <div className="menu-admin-actions menu-category-actions">
-                        <button type="button" onClick={() => { setEditingCategoryId(category.id); const f = document.querySelectorAll('.menu-admin-form')[0]; f.elements.categoryName.value = category.name; f.elements.categoryDescription.value = category.description || ''; f.elements.categoryOrder.value = category.displayOrder ?? 0; f.scrollIntoView({behavior:'smooth',block:'center'}); }}>Edit</button>
+                        <button type="button" onClick={() => { setEditingCategoryId(category.id); const f = document.querySelectorAll('.menu-admin-form')[0]; f.elements.categoryName.value = category.name; f.elements.categoryDescription.value = category.description || ''; f.elements.categoryImageUrl.value = category.imageUrl || ''; f.elements.categoryOrder.value = category.displayOrder ?? 0; f.scrollIntoView({behavior:'smooth',block:'center'}); }}>Edit</button>
                         <button type="button" className="cancel-button" onClick={() => deleteMenuCategory(category.id)}>Delete</button>
                       </div>
                     </div>
