@@ -1,7 +1,9 @@
 package com.smartdine.orders;
 
 import jakarta.validation.Valid;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
@@ -18,22 +20,23 @@ public class PublicOrderController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public OrderResponse createOrder(
-            @Valid @RequestBody CreateOrderRequest request) {
+    public OrderResponse createOrder(@Valid @RequestBody CreateOrderRequest request) {
         return orderService.createOrder(request);
     }
 
     @GetMapping("/{id}/tracking")
-    public PublicOrderTrackingResponse trackOrder(
-            @PathVariable UUID id,
-            @RequestParam String qrToken) {
-        return orderService.getPublicOrderTracking(id, qrToken);
+    public ResponseEntity<PublicOrderTrackingResponse> trackOrder(
+            @PathVariable UUID id, @RequestParam String qrToken) {
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noStore())
+                .body(orderService.getPublicOrderTracking(id, qrToken));
     }
 
     @GetMapping("/history")
-    public List<PublicCustomerOrderHistoryResponse> customerHistory(
-            @RequestParam String qrToken,
-            @RequestParam UUID customerKey) {
-        return orderService.getCustomerHistory(qrToken, customerKey);
+    public ResponseEntity<List<PublicCustomerOrderHistoryResponse>> customerHistory(
+            @RequestParam String qrToken, @RequestParam UUID customerKey) {
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noStore())
+                .body(orderService.getCustomerHistory(qrToken, customerKey));
     }
 }
