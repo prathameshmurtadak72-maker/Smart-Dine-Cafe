@@ -4,6 +4,7 @@ import OwnerDashboard from './modules/owner-admin/OwnerDashboard.jsx';
 import CustomerMenu from './modules/customer-menu/CustomerMenu.jsx';
 import KitchenDisplay from './modules/kitchen/KitchenDisplay.jsx';
 import StaffManagement from './modules/owner-admin/StaffManagement.jsx';
+import StaffPortal from './modules/owner-admin/StaffPortal.jsx';
 
 function tokenRole() {
   try {
@@ -39,6 +40,11 @@ export default function App() {
       <Route path="/staff" element={
         <ProtectedRoute roles={['RESTAURANT_OWNER']}>
           <StaffManagement />
+        </ProtectedRoute>
+      } />
+      <Route path="/staff-portal" element={
+        <ProtectedRoute roles={['MANAGER', 'WAITER', 'CASHIER']}>
+          <StaffPortal />
         </ProtectedRoute>
       } />
       <Route path="/menu" element={<CustomerMenu />} />
