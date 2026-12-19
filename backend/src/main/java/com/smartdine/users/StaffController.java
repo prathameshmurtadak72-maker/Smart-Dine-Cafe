@@ -37,6 +37,7 @@ public class StaffController {
     @ResponseStatus(HttpStatus.CREATED)
     public StaffResponse create(@AuthenticationPrincipal AuthUser owner,
                                 @Valid @RequestBody CreateStaffRequest request) {
+        requireStaffRole(request.role());
         String email = request.email().trim().toLowerCase(Locale.ROOT);
         if (users.existsByEmail(email)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already registered");
@@ -54,6 +55,7 @@ public class StaffController {
     public StaffResponse updateRole(@AuthenticationPrincipal AuthUser owner,
                                     @PathVariable UUID id,
                                     @Valid @RequestBody UpdateStaffRoleRequest request) {
+        requireStaffRole(request.role());
         User staff = findStaff(owner.restaurantId(), id);
         staff.setRole(request.role());
         return StaffResponse.from(users.save(staff));
@@ -81,22 +83,17 @@ public class StaffController {
         return role == Role.MANAGER || role == Role.KITCHEN || role == Role.WAITER || role == Role.CASHIER;
     }
 
+    private static void requireStaffRole(Role role) {
+        if (!isStaffRole(role)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Only MANAGER, KITCHEN, WAITER or CASHIER roles can be assigned");
+        }
+    }
+
     public record CreateStaffRequest(@NotBlank @Email @Size(max = 160) String email,
                                      @NotBlank @Size(min = 8, max = 72) String password,
-                                     @NotNull Role role) {
-        public CreateStaffRequest {
-            if (role != null && !isStaffRole(role)) {
-                throw new IllegalArgumentException("Only MANAGER, KITCHEN, WAITER or CASHIER roles can be assigned");
-            }
-        }
-    }
-    public record UpdateStaffRoleRequest(@NotNull Role role) {
-        public UpdateStaffRoleRequest {
-            if (role != null && !isStaffRole(role)) {
-                throw new IllegalArgumentException("Only MANAGER, KITCHEN, WAITER or CASHIER roles can be assigned");
-            }
-        }
-    }
+                                     @NotNull Role role) {}
+    public record UpdateStaffRoleRequest(@NotNull Role role) {}
     public record UpdateStaffActiveRequest(boolean active) {}
     public record StaffResponse(UUID id, String email, Role role, boolean active) {
         static StaffResponse from(User user) {
