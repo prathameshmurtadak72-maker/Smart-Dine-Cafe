@@ -60,6 +60,12 @@ class StaffRoleAuthorizationTest {
         when(orders.getOwnerOrders(any(UUID.class))).thenReturn(List.of());
     }
 
+    private OrderResponse orderResponse(UUID orderId, String status, String paymentStatus) {
+        return new OrderResponse(orderId, 1L, UUID.randomUUID(), "T1", status,
+                new BigDecimal("100.00"), BigDecimal.ZERO, BigDecimal.ZERO, new BigDecimal("100.00"),
+                null, null, null, "CASH", paymentStatus, OffsetDateTime.now(), List.of());
+    }
+
     private RequestPostProcessor asRole(Role role) {
         var principal = new AuthUser(UUID.randomUUID(), restaurantId);
         var authentication = new UsernamePasswordAuthenticationToken(
@@ -118,6 +124,48 @@ class StaffRoleAuthorizationTest {
     void waiterCannotAccessKitchenApi() throws Exception {
         mvc.perform(get("/api/v1/kitchen/orders").with(asRole(Role.WAITER)))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void managerCanAcceptAnOrder() throws Exception {
+        UUID orderId = UUID.randomUUID();
+        when(orders.updateOrderStatus(eq(orderId), eq(restaurantId), eq("ACCEPTED")))
+                .thenReturn(orderResponse(orderId, "ACCEPTED", "UNPAID"));
+
+        mvc.perform(put("/api/v1/staff/orders/{id}/status", orderId)
+                        .with(asRole(Role.MANAGER))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"ACCEPTED\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("ACCEPTED"));
+    }
+
+    @Test
+    void kitchenCanMarkAnOrderReady() throws Exception {
+        UUID orderId = UUID.randomUUID();
+        when(orders.updateOrderStatus(eq(orderId), eq(restaurantId), eq("READY")))
+                .thenReturn(orderResponse(orderId, "READY", "UNPAID"));
+
+        mvc.perform(put("/api/v1/kitchen/orders/{id}/status", orderId)
+                        .with(asRole(Role.KITCHEN))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"READY\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("READY"));
+    }
+
+    @Test
+    void waiterCanMarkReadyOrderServed() throws Exception {
+        UUID orderId = UUID.randomUUID();
+        when(orders.updateOrderStatus(eq(orderId), eq(restaurantId), eq("SERVED")))
+                .thenReturn(orderResponse(orderId, "SERVED", "UNPAID"));
+
+        mvc.perform(put("/api/v1/staff/orders/{id}/status", orderId)
+                        .with(asRole(Role.WAITER))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"SERVED\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("SERVED"));
     }
 
     @Test
