@@ -1246,3 +1246,95 @@
 }
 .customer-wifi-password button { background: #eee9dc; color: var(--menu-deep); }
 .customer-wifi-error { color: #a33b35; font-size: 12px; }
+
+
+/* Horizontal category navigation — responsive customer menu */
+.menu-category-nav {
+  position: sticky;
+  top: 10px;
+  z-index: 5;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: min(1080px, 100%);
+  margin: 0 auto 30px;
+  padding: 10px 2px 14px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c6a15b #edf1e9;
+  scroll-snap-type: x proximity;
+}
+.menu-category-nav-card {
+  display: flex;
+  flex: 0 0 118px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 9px 8px 10px;
+  border: 1px solid #e6e9df;
+  border-radius: 15px;
+  background: rgba(255,255,255,.96);
+  color: #073b2c;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 5px 16px rgba(22,54,39,.05);
+  scroll-snap-align: start;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.menu-category-nav-card:hover,
+.menu-category-nav-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: #c6a15b;
+  box-shadow: 0 9px 20px rgba(22,54,39,.09);
+  outline: none;
+}
+.menu-category-nav-card img,
+.menu-category-nav-placeholder {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 62px;
+  border-radius: 11px;
+  background: #f5f3e9;
+  color: #a17b39;
+  object-fit: cover;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+}
+.menu-category-nav-card > span:last-child {
+  max-width: 100%;
+  overflow: hidden;
+  color: #073b2c;
+  font-size: 12px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.menu-category { scroll-margin-top: 120px; }
+
+@media (max-width: 700px) {
+  .customer-menu { padding: 0 14px 48px; }
+  .menu-category-nav {
+    top: 4px;
+    gap: 9px;
+    margin-bottom: 22px;
+    padding: 8px 1px 12px;
+    background: rgba(248,249,245,.94);
+    backdrop-filter: blur(12px);
+  }
+  .menu-category-nav-card { flex-basis: 98px; padding: 7px 6px 9px; }
+  .menu-category-nav-card img,
+  .menu-category-nav-placeholder { width: 64px; height: 54px; }
+  .menu-category-nav-card > span:last-child { font-size: 11px; }
+  .menu-category { margin-bottom: 34px; }
+  .menu-items { grid-template-columns: 1fr; gap: 12px; }
+  .menu-item { padding: 17px 15px; gap: 10px; }
+  .menu-item-title-row h4 { font-size: 16px; }
+  .menu-item-price { padding-left: 4px; }
+  .menu-item-price strong { font-size: 17px; }
+}
+@media (min-width: 701px) and (max-width: 1050px) {
+  .menu-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
