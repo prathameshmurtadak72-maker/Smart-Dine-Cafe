@@ -77,7 +77,10 @@ public class StaffController {
                                       @PathVariable UUID id,
                                       @Valid @RequestBody UpdateStaffActiveRequest request) {
         User staff = findStaff(owner.restaurantId(), id);
-        staff.setActive(request.active());
+        if (staff.isActive() != request.active()) {
+            staff.setActive(request.active());
+            staff.setTokenVersion(staff.getTokenVersion() + 1);
+        }
         return StaffResponse.from(users.save(staff));
     }
 
