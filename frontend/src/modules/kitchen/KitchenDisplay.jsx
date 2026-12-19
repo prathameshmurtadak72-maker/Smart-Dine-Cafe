@@ -9,6 +9,16 @@ const NEXT_KITCHEN_STATUS = {
 };
 const ACTIVE_STATUSES = new Set(['PLACED', 'ACCEPTED', 'PREPARING', 'READY']);
 
+function currentRole() {
+  try {
+    const token = sessionStorage.getItem('token');
+    if (!token) return null;
+    const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    return JSON.parse(decodeURIComponent(Array.from(atob(payload), c =>
+      '%' + c.charCodeAt(0).toString(16).padStart(2, '0')).join(''))).role || null;
+  } catch { return null; }
+}
+
 function formatTime(value) {
   if (!value) return 'Time unavailable';
   const date = new Date(value);
@@ -23,6 +33,7 @@ export default function KitchenDisplay() {
   const [updatingId, setUpdatingId] = useState(null);
   const [error, setError] = useState('');
   const [lastUpdated, setLastUpdated] = useState(null);
+  const role = currentRole();
 
   const loadOrders = useCallback(async (silent = false) => {
     if (!sessionStorage.getItem('token')) return;
@@ -77,7 +88,7 @@ export default function KitchenDisplay() {
         </div>
         <div className="kitchen-header-actions">
           <Link to="/change-password" className="kitchen-back-link">Change Password</Link>
-          <Link to="/owner" className="kitchen-back-link">Owner Dashboard</Link>
+          {role === 'RESTAURANT_OWNER' && <Link to="/owner" className="kitchen-back-link">Owner Dashboard</Link>}
           <button type="button" onClick={() => loadOrders()} disabled={refreshing}>
             {refreshing ? 'Refreshing…' : 'Refresh'}
           </button>
