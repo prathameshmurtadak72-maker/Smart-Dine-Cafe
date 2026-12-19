@@ -98,6 +98,28 @@ class JwtFilterTest {
     }
 
     @Test
+    void inactiveUserTokenDoesNotAuthenticateRequest() throws Exception {
+        UUID userId = UUID.randomUUID();
+        UUID restaurantId = UUID.randomUUID();
+        User user = new User();
+        user.setId(userId);
+        user.setRestaurantId(restaurantId);
+        user.setRole(Role.KITCHEN);
+        user.setActive(false);
+        UserRepository users = mock(UserRepository.class);
+        when(users.findById(userId)).thenReturn(Optional.of(user));
+
+        String token = new JwtService(SECRET).issue(user);
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        request.addHeader("Authorization", "Bearer " + token);
+
+        new JwtFilter(new JwtService(SECRET), users).doFilter(request,
+                new MockHttpServletResponse(), (req, res) -> {});
+
+        assertNull(SecurityContextHolder.getContext().getAuthentication());
+    }
+
+    @Test
     void invalidBearerTokenDoesNotAuthenticateRequest() throws Exception {
         UserRepository users = mock(UserRepository.class);
         MockHttpServletRequest request = new MockHttpServletRequest();
