@@ -46,7 +46,7 @@ Backend CI for commit `53db57b` completed successfully with **112 tests, 0 failu
 
 - [ ] Complete public endpoint rate-limit/abuse review.
 - [ ] Expand the role-to-endpoint authorization matrix to all owner APIs and cross-tenant identifier cases.
-- [ ] Run disposable-PostgreSQL migration and integration tests.
+- [x] Run disposable-PostgreSQL migration, order persistence/tenant-isolation and backup/restore integration tests in CI.
 - [x] Verify PostgreSQL backup and restore in an isolated CI database.
 - [ ] Verify managed production database backup retention and restore access in a separate staging instance.
 - [ ] Verify environment configuration and database connectivity without displaying secrets.
