@@ -1,0 +1,70 @@
+# Smart Dine Cafe — Shop Owner Handover Guide
+
+This guide covers the features currently present in the application. Complete the production deployment and live smoke test before giving a shop owner the public URL or printing production QR codes.
+
+## 1. Owner account and sign-in
+
+1. Open the deployed Smart Dine Cafe website.
+2. Create the restaurant owner account from the registration page, or sign in with the owner account already provisioned.
+3. Keep the owner email and password private. Do not share the owner login with customers.
+
+## 2. Configure the cafe
+
+1. Open the Owner Dashboard.
+2. Set the cafe's menu categories and menu items, including names, descriptions, prices, veg/non-veg labels and availability.
+3. Add tables with clear labels and correct seating capacity.
+4. Configure GST/tax only using the rate confirmed by the cafe/accountant.
+5. Enter the cafe's UPI ID and payee name if online UPI QR payments will be offered.
+6. If guest Wi-Fi is offered, enable Wi-Fi and enter the cafe's own SSID and password. Never use a developer's or another person's Wi-Fi credentials.
+
+## 3. Table QR codes
+
+1. Create the cafe's tables in the Owner Dashboard.
+2. Download the QR code for each table.
+3. Print and attach each QR code to its matching table.
+4. Scan every printed QR using a customer phone and verify that it opens the correct table menu.
+5. Print production QR codes only after the final public URL is verified. Changing the public domain later can make previously printed QR codes point to the old URL.
+
+## 4. Customer ordering and kitchen
+
+1. Customer scans the table QR, browses available menu items and places an order.
+2. Owner Dashboard receives the order and can manage the order status.
+3. Kitchen Display is available at /kitchen after owner sign-in. It refreshes the order queue every five seconds.
+4. Kitchen Display supports the transitions Accept Order, Start Preparing and Mark Ready.
+5. The owner dashboard remains responsible for the remaining order actions, including marking ready orders as served, payment confirmation and billing.
+6. The current Kitchen Display uses the owner session; separate staff accounts and role-specific kitchen/waiter permissions are not yet provided.
+
+## 5. Billing and payments
+
+1. Confirm the order items and totals before taking payment.
+2. For UPI orders, customers can scan the generated exact-amount UPI QR in a supported UPI app.
+3. UPI QR generation does not confirm settlement automatically. Verify payment in the cafe's UPI/bank app before using the dashboard's manual payment confirmation.
+4. Cash payments must also be confirmed by the cafe staff through the owner workflow.
+5. Print the bill or use the WhatsApp bill action when the customer's phone number is available.
+
+## 6. Guest Wi-Fi
+
+1. Owner configures the current SSID and password in Wi-Fi settings.
+2. Customer scans a table QR and taps Show Wi-Fi Password in the customer menu.
+3. The customer can copy the password and join the network in the phone's Wi-Fi settings.
+4. Anyone with access to a valid table QR can request the displayed guest Wi-Fi credentials. Use a guest network, not a private administration network.
+
+## 7. Daily operation checklist
+
+- Keep the Owner Dashboard open on the order-management device.
+- Keep Kitchen Display open on the kitchen device and ensure it is signed in with an owner session.
+- Review new orders and update their status promptly.
+- Confirm payment only after checking the cash/UPI receipt.
+- Keep menu availability and prices current.
+- Do not share owner credentials or expose database/API secrets.
+
+## 8. Backup and support
+
+- Take a verified PostgreSQL backup before production schema changes or operational maintenance.
+- Test restore on a separate database before relying on the backup.
+- Never reset, truncate or recreate the production database as a troubleshooting shortcut.
+- Record the deployment URL, owner contact, backup schedule and recovery contact in the shop's private operations record. Do not place passwords or API keys in this document.
+
+## Handover readiness
+
+This guide is not proof that the production deployment is complete. Before handover, verify the live website, customer QR ordering, owner order management, kitchen screen, bill printing, payment confirmation, guest Wi-Fi reveal and database backup/restore against the deployed environment.
