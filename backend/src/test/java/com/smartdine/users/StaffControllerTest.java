@@ -1,0 +1,80 @@
+package com.smartdine.users;
+
+import com.smartdine.security.AuthUser;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.server.ResponseStatusException;
+import java.util.Optional;
+import java.util.UUID;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+class StaffControllerTest {
+    private UserRepository users;
+    private PasswordEncoder passwords;
+    private StaffController controller;
+    private UUID restaurantId;
+    private AuthUser owner;
+
+    @BeforeEach
+    void setUp() {
+        users = mock(UserRepository.class);
+        passwords = mock(PasswordEncoder.class);
+        controller = new StaffController(users, passwords);
+        restaurantId = UUID.randomUUID();
+        owner = new AuthUser(UUID.randomUUID(), restaurantId);
+    }
+
+    @Test
+    void createStaffBindsAccountToOwnersRestaurantAndHashesPassword() {
+        when(users.existsByEmail("chef@example.com")).thenReturn(false);
+        when(passwords.encode("strong-pass-123")).thenReturn("hashed");
+        when(users.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        var result = controller.create(owner,
+                new StaffController.CreateStaffRequest("Chef@Example.com", "strong-pass-123", Role.KITCHEN));
+
+        assertEquals("chef@example.com", result.email());
+        assertEquals(Role.KITCHEN, result.role());
+        assertTrue(result.active());
+        var captor = org.mockito.ArgumentCaptor.forClass(User.class);
+        verify(users).save(captor.capture());
+        assertEquals(restaurantId, captor.getValue().getRestaurantId());
+        assertEquals("hashed", captor.getValue().getPasswordHash());
+    }
+
+    @Test
+    void createStaffRejectsDuplicateEmail() {
+        when(users.existsByEmail("chef@example.com")).thenReturn(true);
+        var error = assertThrows(ResponseStatusException.class, () -> controller.create(owner,
+                new StaffController.CreateStaffRequest("chef@example.com", "strong-pass-123", Role.KITCHEN)));
+        assertEquals(HttpStatus.CONFLICT, error.getStatusCode());
+        verify(users, never()).save(any(User.class));
+    }
+
+    @Test
+    void cannotManageStaffFromAnotherRestaurant() {
+        UUID otherRestaurant = UUID.randomUUID();
+        UUID staffId = UUID.randomUUID();
+        when(users.findByIdAndRestaurantId(staffId, restaurantId)).thenReturn(Optional.empty());
+        var error = assertThrows(ResponseStatusException.class, () -> controller.updateActive(
+                owner, staffId, new StaffController.UpdateStaffActiveRequest(false)));
+        assertEquals(HttpStatus.NOT_FOUND, error.getStatusCode());
+    }
+
+    @Test
+    void ownerAccountCannotBeChangedThroughStaffEndpoint() {
+        UUID ownerId = UUID.randomUUID();
+        User ownerAccount = new User();
+        ownerAccount.setId(ownerId);
+        ownerAccount.setRestaurantId(restaurantId);
+        ownerAccount.setRole(Role.RESTAURANT_OWNER);
+        when(users.findByIdAndRestaurantId(ownerId, restaurantId)).thenReturn(Optional.of(ownerAccount));
+        var error = assertThrows(ResponseStatusException.class, () -> controller.updateActive(
+                owner, ownerId, new StaffController.UpdateStaffActiveRequest(false)));
+        assertEquals(HttpStatus.FORBIDDEN, error.getStatusCode());
+    }
+}
