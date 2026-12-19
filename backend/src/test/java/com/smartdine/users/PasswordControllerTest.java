@@ -43,6 +43,7 @@ class PasswordControllerTest {
 
         assertEquals("Password updated. Sign in again on your other devices.", result.message());
         assertEquals("new-hash", user.getPasswordHash());
+        assertEquals(1, user.getTokenVersion());
         verify(users).save(user);
     }
 
