@@ -76,6 +76,7 @@ export default function KitchenDisplay() {
           <p>Live order queue · refreshes automatically every 5 seconds</p>
         </div>
         <div className="kitchen-header-actions">
+          <Link to="/change-password" className="kitchen-back-link">Change Password</Link>
           <Link to="/owner" className="kitchen-back-link">Owner Dashboard</Link>
           <button type="button" onClick={() => loadOrders()} disabled={refreshing}>
             {refreshing ? 'Refreshing…' : 'Refresh'}
