@@ -18,8 +18,27 @@ permissions:
 
 jobs:
   backend-tests:
-    name: Backend unit tests
+    name: Backend tests and PostgreSQL migration integration
     runs-on: ubuntu-latest
+    env:
+      RUN_DB_MIGRATION_TESTS: "true"
+      TEST_DB_URL: jdbc:postgresql://localhost:5432/smartdine_test
+      TEST_DB_USERNAME: smartdine_test
+      TEST_DB_PASSWORD: smartdine_test_password
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: smartdine_test
+          POSTGRES_USER: smartdine_test
+          POSTGRES_PASSWORD: smartdine_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U smartdine_test -d smartdine_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
