@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
+import { tokenRole } from './utils/tokenRole.js';
 import AuthPage from './modules/authentication/AuthPage.jsx';
 import OwnerDashboard from './modules/owner-admin/OwnerDashboard.jsx';
 import CustomerMenu from './modules/customer-menu/CustomerMenu.jsx';
@@ -6,18 +7,6 @@ import KitchenDisplay from './modules/kitchen/KitchenDisplay.jsx';
 import StaffManagement from './modules/owner-admin/StaffManagement.jsx';
 import StaffPortal from './modules/owner-admin/StaffPortal.jsx';
 import ChangePassword from './modules/authentication/ChangePassword.jsx';
-
-function tokenRole() {
-  try {
-    const token = sessionStorage.getItem('token');
-    if (!token) return null;
-    const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-    return JSON.parse(decodeURIComponent(Array.from(atob(payload), c =>
-      '%' + c.charCodeAt(0).toString(16).padStart(2, '0')).join(''))).role || null;
-  } catch {
-    return null;
-  }
-}
 
 function ProtectedRoute({ roles, children }) {
   const role = tokenRole();
