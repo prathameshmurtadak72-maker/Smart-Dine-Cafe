@@ -24,6 +24,9 @@ Write-Host "Creating PostgreSQL custom-format backup inside the existing db cont
 & docker compose exec -T db pg_dump -U $DbUser -d $Database -Fc -f $insidePath
 if ($LASTEXITCODE -ne 0) { throw "pg_dump failed. No local backup was reported as complete." }
 
+& docker compose exec -T db pg_restore --list $insidePath | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "Backup archive verification failed." }
+
 & docker cp ($container + ":" + $insidePath) $localPath
 if ($LASTEXITCODE -ne 0) { throw "Could not copy the backup from the container." }
 
