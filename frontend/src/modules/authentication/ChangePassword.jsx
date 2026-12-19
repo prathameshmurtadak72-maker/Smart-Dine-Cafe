@@ -21,8 +21,12 @@ export default function ChangePassword() {
     setBusy(true); setError(''); setMessage('');
     try {
       const result = await api('/account/password', { currentPassword, newPassword }, 'PUT');
-      setMessage(result.message || 'Password updated successfully.');
+      setMessage(result.message || 'Password updated successfully. Please sign in again.');
       form.reset();
+      window.setTimeout(() => {
+        sessionStorage.clear();
+        location.assign('/login');
+      }, 1200);
     } catch (e) { setError(e.message || 'Could not update password.'); }
     finally { setBusy(false); }
   }
