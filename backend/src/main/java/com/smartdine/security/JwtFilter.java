@@ -29,10 +29,13 @@ public class JwtFilter extends OncePerRequestFilter {
                 String role = claims.get("role", String.class);
                 String restaurantClaim = claims.get("restaurantId", String.class);
                 UUID restaurantId = restaurantClaim == null ? null : UUID.fromString(restaurantClaim);
+                Integer tokenVersionClaim = claims.get("tokenVersion", Integer.class);
+                int tokenVersion = tokenVersionClaim == null ? 0 : tokenVersionClaim;
                 User persistedUser = users.findById(userId).orElseThrow();
                 if (!persistedUser.isActive() || role == null || persistedUser.getRole() == null
                         || !persistedUser.getRole().name().equals(role)
-                        || !java.util.Objects.equals(persistedUser.getRestaurantId(), restaurantId)) {
+                        || !java.util.Objects.equals(persistedUser.getRestaurantId(), restaurantId)
+                        || persistedUser.getTokenVersion() != tokenVersion) {
                     throw new IllegalArgumentException("JWT identity no longer matches the active user account");
                 }
                 var principal = new AuthUser(userId, restaurantId);
