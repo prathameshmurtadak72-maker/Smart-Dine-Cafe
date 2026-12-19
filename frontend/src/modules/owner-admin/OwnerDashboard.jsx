@@ -701,6 +701,7 @@ export default function OwnerDashboard() {
           <p>Restaurant Owner Dashboard</p>
         </div>
 
+        <a href="/kitchen" className="owner-kitchen-link">Kitchen Display</a>
         <button
           type="button"
           onClick={() => {
