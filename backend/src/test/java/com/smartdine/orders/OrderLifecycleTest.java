@@ -139,6 +139,17 @@ class OrderLifecycleTest {
     }
 
     @Test
+    void repeatedPaymentConfirmationIsSafeAndRemainsPaid() {
+        prepareOrder("SERVED", "PAID");
+
+        OrderResponse response = orderService.updatePaymentStatus(
+                ORDER_ID, RESTAURANT_ID, "PAID");
+
+        assertEquals("PAID", response.paymentStatus());
+        verify(orderRepository).save(any(Order.class));
+    }
+
+    @Test
     void preventsPaymentConfirmationForCancelledOrder() {
         prepareOrder("CANCELLED", "UNPAID");
 
