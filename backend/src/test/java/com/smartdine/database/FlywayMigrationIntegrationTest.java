@@ -57,6 +57,16 @@ class FlywayMigrationIntegrationTest {
 
         try (var connection = DriverManager.getConnection(url, username, password);
              var query = connection.prepareStatement(
+                     "select count(*) from restaurants where id = ?")) {
+            query.setObject(1, restaurantId);
+            try (var result = query.executeQuery()) {
+                assertTrue(result.next());
+                assertEquals(1, result.getInt(1), "Existing restaurant must remain after schema upgrade");
+            }
+        }
+
+        try (var connection = DriverManager.getConnection(url, username, password);
+             var query = connection.prepareStatement(
                      "select active, token_version from users where id = ?")) {
             query.setObject(1, userId);
             try (var result = query.executeQuery()) {
