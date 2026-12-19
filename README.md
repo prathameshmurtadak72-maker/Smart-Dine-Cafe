@@ -33,14 +33,14 @@ The list above describes functionality present in the repository and its recent 
 
 ## Current roadmap
 
-See **[docs/IMPLEMENTATION_ROADMAP.md](docs/IMPLEMENTATION_ROADMAP.md)** for the milestone-by-milestone status and remaining work.
+See **[docs/IMPLEMENTATION_ROADMAP.md](docs/IMPLEMENTATION_ROADMAP.md)** for the milestone-by-milestone status, [docs/SECURITY_AND_RELEASE_AUDIT.md](docs/SECURITY_AND_RELEASE_AUDIT.md) for security findings, and [docs/FIRST_SHOP_ACCEPTANCE_CHECKLIST.md](docs/FIRST_SHOP_ACCEPTANCE_CHECKLIST.md) for the real-device/shop acceptance procedure.
 
 Current focus:
-1. Complete the role-to-endpoint regression matrix and public API abuse/rate-limit review.
-2. Extend disposable-PostgreSQL coverage to menu/table and payment edge cases, then run browser/device acceptance tests. Current CI already covers migration upgrades, real order/tax/payment persistence, cross-restaurant order isolation and backup/restore.
-3. Execute the PostgreSQL backup and isolated-restore scripts in the local/staging environment and record the verification result.
-4. Resolve the Render database authentication issue when credentials can be safely verified; required environment-variable keys are present, but values and connectivity have not been verified.
-5. **Deployment last:** keep production deployment paused until the above checks are closed and explicitly resume deployment.
+1. Keep expanding endpoint authorization and public API abuse/rate-limit coverage as infrastructure choices are finalized.
+2. Run the browser/device and role-based first-shop acceptance checklist in [docs/FIRST_SHOP_ACCEPTANCE_CHECKLIST.md](docs/FIRST_SHOP_ACCEPTANCE_CHECKLIST.md); these real-device checks have not been executed by CI.
+3. Execute the PostgreSQL backup and isolated-restore scripts in the local/staging environment and verify managed-provider backup retention/recovery separately.
+4. Resolve the Render database authentication issue only when credentials can be safely verified; required environment-variable keys exist, but production connectivity is not verified.
+5. **Deployment last:** keep production deployment paused until the above checks are closed and deployment is explicitly resumed.
 
 ## Run locally
 
