@@ -4,6 +4,8 @@ import com.smartdine.security.AuthUser;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Size;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -21,13 +23,13 @@ public class RestaurantWifiSettingsController {
     }
 
     @GetMapping
-    public WifiSettingsResponse getSettings(@AuthenticationPrincipal AuthUser user) {
+    public ResponseEntity<WifiSettingsResponse> getSettings(@AuthenticationPrincipal AuthUser user) {
         Restaurant restaurant = findRestaurant(user.restaurantId());
-        return toResponse(restaurant);
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(toResponse(restaurant));
     }
 
     @PutMapping
-    public WifiSettingsResponse updateSettings(
+    public ResponseEntity<WifiSettingsResponse> updateSettings(
             @AuthenticationPrincipal AuthUser user,
             @Valid @RequestBody WifiSettingsRequest request) {
         Restaurant restaurant = findRestaurant(user.restaurantId());
@@ -44,7 +46,7 @@ public class RestaurantWifiSettingsController {
         restaurant.setWifiSsid(ssid.isBlank() ? null : ssid);
         restaurant.setWifiPassword(password.isBlank() ? null : password);
 
-        return toResponse(restaurants.save(restaurant));
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(toResponse(restaurants.save(restaurant)));
     }
 
     private Restaurant findRestaurant(UUID restaurantId) {
