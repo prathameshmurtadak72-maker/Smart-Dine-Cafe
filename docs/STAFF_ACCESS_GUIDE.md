@@ -35,5 +35,5 @@ Staff APIs are tenant-scoped to the restaurant ID in the verified JWT. Staff ord
 
 ## Operational notes
 - Payment confirmation is manual. Cashiers must confirm only after verifying receipt.
-- Signed-in users can change their own password from the **Change Password** page. The current password is required; use this after the owner creates a temporary staff password. A forgotten-password recovery flow is not yet included.
+- Signed-in users can change their own password from the **Change Password** page. The current password is required; use this after the owner creates a temporary staff password. Password changes increment the account token version and revoke all existing sessions. A forgotten-password recovery flow is not yet included.
 - Do not use the staff roles as a substitute for production acceptance testing. Test each role with separate accounts before shop handover.
