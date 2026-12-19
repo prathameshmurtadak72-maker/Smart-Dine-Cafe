@@ -20,7 +20,7 @@ QR-based cafe ordering and owner-management application. Customers scan a table 
 - Customer menu, cart and order placement
 - Owner order dashboard, status transitions, search/filtering and customer history
 - Dedicated kitchen staff display at `/kitchen` with automatic 5-second refresh and accept / prepare / ready actions
-- Owner-managed MANAGER, KITCHEN, WAITER and CASHIER accounts, role-specific order actions and tenant-scoped staff APIs
+- Owner-managed MANAGER, KITCHEN, WAITER and CASHIER accounts, role-specific order actions, staff password resets and tenant-scoped staff APIs
 - Signed-in password changes with JWT session revocation; staff activation/deactivation
 - Order billing, tax/GST calculation, bill printing and payment-status management
 - UPI payment QR configuration
