@@ -29,6 +29,23 @@ class StaffControllerTest {
     }
 
     @Test
+    void staffListExcludesOwnerAccounts() {
+        User ownerAccount = new User();
+        ownerAccount.setEmail("owner@example.com");
+        ownerAccount.setRole(Role.RESTAURANT_OWNER);
+        User kitchenAccount = new User();
+        kitchenAccount.setEmail("kitchen@example.com");
+        kitchenAccount.setRole(Role.KITCHEN);
+        when(users.findAllByRestaurantIdOrderByEmail(restaurantId))
+                .thenReturn(java.util.List.of(ownerAccount, kitchenAccount));
+
+        var result = controller.list(owner);
+
+        assertEquals(1, result.size());
+        assertEquals("kitchen@example.com", result.get(0).email());
+    }
+
+    @Test
     void createStaffBindsAccountToOwnersRestaurantAndHashesPassword() {
         when(users.existsByEmail("chef@example.com")).thenReturn(false);
         when(passwords.encode("strong-pass-123")).thenReturn("hashed");
