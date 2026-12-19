@@ -43,3 +43,31 @@ jobs:
       - name: Build frontend
         run: npm run build
         working-directory: frontend
+
+  powershell:
+    name: Windows PowerShell 5.1 Script Syntax
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Parse PowerShell backup and restore scripts
+        shell: powershell
+        run: |
+          $files = @(
+            'scripts/backup-postgres.ps1',
+            'scripts/restore-postgres-to-new-db.ps1'
+          )
+          foreach ($file in $files) {
+            $tokens = $null
+            $parseErrors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              (Resolve-Path $file).Path,
+              [ref]$tokens,
+              [ref]$parseErrors
+            ) | Out-Null
+            if ($parseErrors.Count -gt 0) {
+              $parseErrors | Format-List
+              throw "PowerShell syntax validation failed: $file"
+            }
+            Write-Host "PowerShell syntax OK: $file"
+          }
