@@ -1422,7 +1422,7 @@ export default function OwnerDashboard() {
               placeholder="Enter network password"
             />
           </label>
-          <p className="wifi-settings-note">The saved password stays in the owner dashboard and is not sent to the public menu.</p>
+          <p className="wifi-settings-note">Guests can reveal this password from the QR menu when Wi-Fi is enabled. Only enter the cafe's guest network credentials.</p>
           <button type="submit" disabled={wifiBusy}>
             {wifiBusy ? 'Saving...' : 'Save Wi-Fi Settings'}
           </button>
