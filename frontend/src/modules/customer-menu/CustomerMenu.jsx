@@ -442,6 +442,18 @@ export default function CustomerMenu() {
 
                   return (
                     <article className="menu-item" key={item.id}>
+                      {item.imageUrl && (
+                        <div className="menu-item-image">
+                          <img
+                            src={item.imageUrl}
+                            alt={item.name}
+                            loading="lazy"
+                            onError={event => {
+                              event.currentTarget.style.display = 'none';
+                            }}
+                          />
+                        </div>
+                      )}
                       <div className="menu-item-details">
                         <div className="menu-item-title-row">
                           <span
@@ -460,6 +472,11 @@ export default function CustomerMenu() {
                         <span className="menu-food-type">
                           {item.veg ? 'VEGETARIAN' : 'NON-VEGETARIAN'}
                         </span>
+
+                        <div className="menu-item-price">
+                          <span>PRICE</span>
+                          <strong>₹{Number(item.price).toFixed(2)}</strong>
+                        </div>
 
                         <div className="menu-item-actions">
                           {quantity === 0 ? (
@@ -489,10 +506,6 @@ export default function CustomerMenu() {
                         </div>
                       </div>
 
-                      <div className="menu-item-price">
-                        <span>PRICE</span>
-                        <strong>₹{Number(item.price).toFixed(2)}</strong>
-                      </div>
                     </article>
                   );
                 })}
