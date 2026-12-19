@@ -20,7 +20,36 @@ try {
     $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $latest.FullName).Hash
     if ($expected -ne $actual) { throw "Latest backup checksum mismatch." }
 
+    # Encrypt with AES-256-CBC + HMAC-SHA256 using a DPAPI-protected password.
+    # The password is never placed in a process command line or task arguments.
+    $encryptedDir = Join-Path $root "backups\encrypted"
+    New-Item -ItemType Directory -Force -Path $encryptedDir | Out-Null
+    $encryptedName = [IO.Path]::GetFileNameWithoutExtension($latest.Name) + ".sdbak"
+    $encryptedLocal = Join-Path $encryptedDir $encryptedName
+    & (Join-Path $PSScriptRoot "protect-backup.ps1") -Mode Encrypt -InputFile $latest.FullName -OutputFile $encryptedLocal
+    if ($LASTEXITCODE -ne 0) { throw "Encrypted backup creation failed." }
+
+    $encryptedHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $encryptedLocal).Hash
+    Set-Content -LiteralPath ($encryptedLocal + ".sha256") -Value ($encryptedHash + "  " + $encryptedName) -Encoding ASCII
+
+    if ([string]::IsNullOrWhiteSpace($env:OneDrive)) {
+        throw "OneDrive environment path is unavailable for this Windows user."
+    }
+    $cloudDir = Join-Path $env:OneDrive "SmartDine-Encrypted-Backups"
+    New-Item -ItemType Directory -Force -Path $cloudDir | Out-Null
+    $cloudArchive = Join-Path $cloudDir $encryptedName
+    if (Test-Path -LiteralPath $cloudArchive) {
+        throw "Cloud backup already exists; refusing to overwrite: $cloudArchive"
+    }
+    Copy-Item -LiteralPath $encryptedLocal -Destination $cloudArchive
+    Copy-Item -LiteralPath ($encryptedLocal + ".sha256") -Destination ($cloudArchive + ".sha256")
+
+    $cloudHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $cloudArchive).Hash
+    if ($cloudHash -ne $encryptedHash) { throw "OneDrive copy checksum mismatch." }
+
     "[$(Get-Date -Format o)] SUCCESS: $($latest.FullName) SHA256=$actual" | Add-Content -LiteralPath $log
+    "[$(Get-Date -Format o)] ENCRYPTED: $encryptedLocal SHA256=$encryptedHash" | Add-Content -LiteralPath $log
+    "[$(Get-Date -Format o)] OFFSITE COPY VERIFIED LOCALLY: $cloudArchive" | Add-Content -LiteralPath $log
 } catch {
     "[$(Get-Date -Format o)] FAILED: $($_.Exception.Message)" | Add-Content -LiteralPath $log
     throw
