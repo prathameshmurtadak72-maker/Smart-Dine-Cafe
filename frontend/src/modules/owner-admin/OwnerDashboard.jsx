@@ -702,6 +702,7 @@ export default function OwnerDashboard() {
         </div>
 
         <a href="/staff" className="owner-kitchen-link">Staff Management</a>
+        <a href="/change-password" className="owner-kitchen-link">Change Password</a>
         <a href="/kitchen" className="owner-kitchen-link">Kitchen Display</a>
         <button
           type="button"
