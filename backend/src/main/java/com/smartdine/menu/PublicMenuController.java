@@ -6,6 +6,8 @@ import com.smartdine.tables.DiningTable;
 import com.smartdine.tables.DiningTableRepository;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -91,7 +93,7 @@ public class PublicMenuController {
     }
 
     @GetMapping("/{qrToken}/wifi")
-    public WifiPasswordResponse getWifiPassword(@PathVariable String qrToken) {
+    public ResponseEntity<WifiPasswordResponse> getWifiPassword(@PathVariable String qrToken) {
         DiningTable table = tableRepo.findByQrToken(qrToken)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Invalid table QR code"));
@@ -110,7 +112,9 @@ public class PublicMenuController {
                     HttpStatus.NOT_FOUND, "Guest Wi-Fi details are not available.");
         }
 
-        return new WifiPasswordResponse(restaurant.getWifiSsid(), restaurant.getWifiPassword());
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noStore())
+                .body(new WifiPasswordResponse(restaurant.getWifiSsid(), restaurant.getWifiPassword()));
     }
 
     public record WifiPasswordResponse(String ssid, String password) {}
