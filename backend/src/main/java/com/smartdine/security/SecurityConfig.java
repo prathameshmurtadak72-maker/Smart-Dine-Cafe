@@ -31,8 +31,8 @@ public class SecurityConfig {
                                 "/login", "/register", "/owner", "/menu", "/kitchen",
                                 "/api/v1/auth/**", "/error").permitAll()
                         .requestMatchers("/api/v1/public/**").permitAll()
-                        .requestMatchers("/api/v1/owner/orders/**").hasAnyRole("RESTAURANT_OWNER", "KITCHEN")
                         .requestMatchers("/api/v1/owner/**").hasRole("RESTAURANT_OWNER")
+                        .requestMatchers("/api/v1/kitchen/**").hasAnyRole("RESTAURANT_OWNER", "KITCHEN")
                         .anyRequest().authenticated())
                 .addFilterBefore(new JwtFilter(jwt, users), UsernamePasswordAuthenticationFilter.class)
                 .build();
