@@ -19,10 +19,13 @@ QR-based cafe ordering and owner-management application. Customers scan a table 
 - Menu category and item management, including availability controls
 - Customer menu, cart and order placement
 - Owner order dashboard, status transitions, search/filtering and customer history
-- Dedicated owner-session kitchen display at `/kitchen` with automatic 5-second refresh and accept / prepare / ready actions
+- Dedicated kitchen staff display at `/kitchen` with automatic 5-second refresh and accept / prepare / ready actions
+- Owner-managed MANAGER, KITCHEN, WAITER and CASHIER accounts, role-specific order actions and tenant-scoped staff APIs
+- Signed-in password changes with JWT session revocation; staff activation/deactivation
 - Order billing, tax/GST calculation, bill printing and payment-status management
 - UPI payment QR configuration
-- Guest Wi-Fi settings and public menu Wi-Fi information
+- Guest Wi-Fi settings and public menu Wi-Fi information; owner settings do not return the stored Wi-Fi password
+- Non-cacheable public order, payment QR and guest Wi-Fi credential responses
 - WhatsApp bill and payment thank-you message actions
 - Dashboard/order analytics and CSV export
 
@@ -35,7 +38,7 @@ See **[docs/IMPLEMENTATION_ROADMAP.md](docs/IMPLEMENTATION_ROADMAP.md)** for the
 Current focus:
 1. Finish source-level and security audit without resetting existing data.
 2. Strengthen automated backend and frontend/integration tests.
-3. Complete kitchen/waiter staff-account permissions and assess inventory/CRM needs for the first shop.
+3. Complete the remaining role-to-endpoint regression matrix and public API abuse/rate-limit review; assess inventory/CRM needs for the first shop.
 4. Prepare backup, operations and shop-owner handover documentation.
 5. Deploy and verify production only at the end.
 
