@@ -1,6 +1,6 @@
 # PostgreSQL Backup and Restore Runbook
 
-This runbook is intentionally non-destructive. It does not drop, truncate, overwrite or recreate the existing `smartdine` database. A restore test must use a separate database name.
+This runbook is intentionally non-destructive. It does not drop, truncate, overwrite or recreate the existing `smartdine` database. A restore test must use a separate database name. GitHub Actions also verifies PostgreSQL 16 custom-format backup and restore in an isolated CI database; that does not replace verification of the managed production database's backup retention and recovery access.
 
 ## Local Docker Compose backup (Windows PowerShell 5.1)
 
