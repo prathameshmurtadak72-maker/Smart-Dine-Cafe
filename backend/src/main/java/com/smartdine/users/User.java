@@ -21,4 +21,6 @@ public class User {
     private Role role;
     @Column(nullable = false)
     private boolean active = true;
+    @Column(name = "token_version", nullable = false)
+    private int tokenVersion = 0;
 }
