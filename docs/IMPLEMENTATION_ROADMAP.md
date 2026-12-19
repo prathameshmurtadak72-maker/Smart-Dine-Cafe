@@ -20,7 +20,7 @@ This roadmap reflects the repository source and GitHub Actions evidence reviewed
 
 1. Complete a source-level audit of modules, endpoints, migrations, frontend routes and tests without changing existing data.
 2. Close remaining security and correctness gaps: complete the role-to-endpoint authorization matrix, public API rate-limit/abuse review, tenant isolation, input validation, order/payment state transitions, privacy and error handling.
-3. Add or improve automated backend tests for critical workflows and regression cases.
+3. Add or improve automated backend tests for critical workflows and regression cases. A disposable-PostgreSQL migration upgrade test is now included in Backend CI.
 4. Add frontend/API integration and end-to-end checks for customer ordering and owner order management.
 5. Complete first-shop acceptance tests for owner, kitchen, manager, waiter and cashier workflows; audit inventory/CRM/analytics and implement only the required shop operations. SaaS subscription administration is not a blocker for a single-shop handover unless explicitly brought into scope.
 6. Update operational documentation, environment-variable examples, backup/restore and shop-owner handover instructions.
