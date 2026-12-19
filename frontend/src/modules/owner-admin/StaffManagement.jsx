@@ -10,6 +10,8 @@ export default function StaffManagement() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [resetUserId, setResetUserId] = useState(null);
+  const [resetPasswordValue, setResetPasswordValue] = useState('');
 
   const loadStaff = useCallback(async () => {
     setLoading(true);
@@ -61,21 +63,26 @@ export default function StaffManagement() {
     } finally { setBusy(false); }
   }
 
-  async function resetPassword(user) {
-    const newPassword = window.prompt(`Enter a new temporary password for ${user.email} (minimum 8 characters):`);
-    if (newPassword === null) return;
-    if (newPassword.length < 8 || newPassword.length > 72) {
+  async function submitPasswordReset(user) {
+    if (resetPasswordValue.length < 8 || resetPasswordValue.length > 72) {
       setError('Temporary password must be between 8 and 72 characters.');
       return;
     }
     if (!window.confirm(`Reset password for ${user.email}? Their existing sessions will be revoked.`)) return;
     setBusy(true); setError(''); setMessage('');
     try {
-      await api(`/owner/staff/${user.id}/password`, { newPassword }, 'PUT');
+      await api(`/owner/staff/${user.id}/password`, { newPassword: resetPasswordValue }, 'PUT');
       setMessage('Staff password reset. Share the new temporary password securely.');
+      setResetUserId(null);
+      setResetPasswordValue('');
     } catch (e) {
       setError(e.message || 'Could not reset staff password.');
     } finally { setBusy(false); }
+  }
+
+  function cancelPasswordReset() {
+    setResetUserId(null);
+    setResetPasswordValue('');
   }
 
   async function toggleActive(user) {
@@ -151,7 +158,19 @@ export default function StaffManagement() {
                   </select>
                 </label>
                 <div className="staff-actions">
-                  <button type="button" disabled={busy || !user.active} onClick={() => resetPassword(user)}>Reset Password</button>
+                  {resetUserId === user.id ? (
+                    <>
+                      <label className="staff-reset-password">New temporary password
+                        <input type="password" minLength="8" maxLength="72" autoComplete="new-password"
+                          value={resetPasswordValue} onChange={event => setResetPasswordValue(event.target.value)} />
+                      </label>
+                      <button type="button" disabled={busy} onClick={() => submitPasswordReset(user)}>Save Password</button>
+                      <button type="button" disabled={busy} onClick={cancelPasswordReset}>Cancel</button>
+                    </>
+                  ) : (
+                    <button type="button" disabled={busy || !user.active}
+                      onClick={() => { setResetUserId(user.id); setResetPasswordValue(''); }}>Reset Password</button>
+                  )}
                   <button type="button" disabled={busy} onClick={() => toggleActive(user)}>
                     {user.active ? 'Deactivate' : 'Activate'}
                   </button>
