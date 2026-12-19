@@ -42,59 +42,22 @@ Current focus:
 4. Resolve the Render database authentication issue only when credentials can be safely verified; required environment-variable keys exist, but production connectivity is not verified.
 5. **Deployment last:** keep production deployment paused until the above checks are closed and deployment is explicitly resumed.
 
-## Run locally
+## Run locally (Windows)
 
-### Prerequisites
+**Complete installation links, environment setup, PowerShell 5.1 steps, troubleshooting, and safe start/stop instructions:** [Windows Local Setup Guide](docs/LOCAL_SETUP_WINDOWS.md).
 
-- Java 17 or later
-- Maven 3.9+
-- Node.js 20+
-- Docker Desktop / Docker Engine
+Quick start from the existing project folder:
 
-### 1. Configure environment
-
-Create a local .env file from the example and fill in local values. Never commit .env or real credentials.
-
-**PowerShell:**
 ```powershell
-Copy-Item .env.example .env
+git pull --ff-only origin main
+.\scripts\run-local.ps1
 ```
 
-**macOS/Linux:**
-```bash
-cp .env.example .env
-```
+The launcher uses the existing local PostgreSQL Docker volume, starts the database service without resetting it, then opens separate backend and frontend PowerShell windows. Configure `.env` first as described in the guide. Never overwrite the existing local `DB_PASSWORD` with a new value; it must match the current database volume.
 
-The backend reads DB_URL, DB_USERNAME, DB_PASSWORD, JWT_SECRET and FRONTEND_URL from the process environment. Docker Compose reads DB_PASSWORD for PostgreSQL. Export/load the values from your local .env before starting the backend.
-
-### 2. Start PostgreSQL
-
-```bash
-docker compose up -d db
-```
-
-### 3. Start the backend
-
-From the repository root, load the environment variables, then run:
-
-```bash
-cd backend
-mvn spring-boot:run
-```
-
-The backend listens on port 8080 by default.
-
-### 4. Start the frontend
-
-In a separate terminal:
-
-```bash
-cd frontend
-npm ci
-npm run dev
-```
-
-Vite is configured for port 5177. Open http://localhost:5177.
+Local URLs:
+- Frontend: http://localhost:5177
+- Backend: http://localhost:8080
 
 ## Build verification
 
