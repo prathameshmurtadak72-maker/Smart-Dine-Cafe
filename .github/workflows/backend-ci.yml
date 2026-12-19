@@ -51,9 +51,31 @@ jobs:
           cache: maven
           cache-dependency-path: backend/pom.xml
 
+      - name: Install PostgreSQL client tools
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
       - name: Run backend tests
         working-directory: backend
         run: mvn --batch-mode --no-transfer-progress test
+
+      - name: Verify PostgreSQL backup and isolated restore
+        env:
+          PGPASSWORD: smartdine_test_password
+        run: |
+          pg_dump -h localhost -U smartdine_test -d smartdine_test -Fc -f "$RUNNER_TEMP/smartdine-ci.dump"
+          createdb -h localhost -U smartdine_test smartdine_restore_ci
+          pg_restore --exit-on-error -h localhost -U smartdine_test -d smartdine_restore_ci --no-owner --no-acl "$RUNNER_TEMP/smartdine-ci.dump"
+          original_users=$(psql -h localhost -U smartdine_test -d smartdine_test -Atc "SELECT count(*) FROM users")
+          restored_users=$(psql -h localhost -U smartdine_test -d smartdine_restore_ci -Atc "SELECT count(*) FROM users")
+          if [ "$original_users" != "$restored_users" ]; then
+            echo "User row count differs after isolated restore."
+            exit 1
+          fi
+          if [ "$restored_users" -lt 1 ]; then
+            echo "Restored database does not contain the expected migration test user."
+            exit 1
+          fi
+          echo "PostgreSQL backup and isolated restore passed; users restored: $restored_users"
 
       - name: Verify PostgreSQL backup and restore in disposable database
         env:
