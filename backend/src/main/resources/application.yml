@@ -8,7 +8,18 @@ spring:
       ddl-auto: validate
     open-in-view: false
 
+spring:
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379}
+
 app:
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:false}
+    order-limit: ${RATE_LIMIT_ORDER_LIMIT:10}
+    read-limit: ${RATE_LIMIT_READ_LIMIT:60}
+    window-seconds: ${RATE_LIMIT_WINDOW_SECONDS:60}
+    trust-forwarded-for: ${RATE_LIMIT_TRUST_FORWARDED_FOR:false}
   jwt-secret: ${JWT_SECRET}
   frontend-url: ${FRONTEND_URL:http://localhost:5177}
 
