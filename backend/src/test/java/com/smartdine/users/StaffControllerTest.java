@@ -73,6 +73,27 @@ class StaffControllerTest {
     }
 
     @Test
+    void ownerPasswordResetHashesNewPasswordAndRevokesExistingSessions() {
+        UUID staffId = UUID.randomUUID();
+        User staff = new User();
+        staff.setId(staffId);
+        staff.setRestaurantId(restaurantId);
+        staff.setRole(Role.KITCHEN);
+        staff.setTokenVersion(2);
+        when(users.findByIdAndRestaurantId(staffId, restaurantId)).thenReturn(Optional.of(staff));
+        when(passwords.encode("temporary-new-pass")).thenReturn("new-hash");
+        when(users.save(staff)).thenReturn(staff);
+
+        var result = controller.resetPassword(owner, staffId,
+                new StaffController.ResetStaffPasswordRequest("temporary-new-pass"));
+
+        assertEquals("new-hash", staff.getPasswordHash());
+        assertEquals(3, staff.getTokenVersion());
+        assertEquals(Role.KITCHEN, result.role());
+        verify(users).save(staff);
+    }
+
+    @Test
     void cannotManageStaffFromAnotherRestaurant() {
         UUID otherRestaurant = UUID.randomUUID();
         UUID staffId = UUID.randomUUID();
