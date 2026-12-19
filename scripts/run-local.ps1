@@ -45,7 +45,21 @@ if ([string]::IsNullOrWhiteSpace($env:JWT_SECRET) -or $env:JWT_SECRET -match '^Y
 # Explicit local settings: do not accidentally connect to a hosted DB from this launcher.
 $env:DB_URL = 'jdbc:postgresql://localhost:5432/smartdine?options=-c%20TimeZone%3DAsia%2FKolkata'
 $env:DB_USERNAME = 'smartdine'
-$env:FRONTEND_URL = 'http://localhost:5177'
+# QR codes must use the PC's LAN address so phones on the same Wi-Fi can open them.
+$defaultRoute = Get-NetRoute -DestinationPrefix '0.0.0.0/0' -ErrorAction SilentlyContinue |
+    Sort-Object RouteMetric, InterfaceMetric |
+    Select-Object -First 1
+$lanAddress = $null
+if ($defaultRoute) {
+    $lanAddress = Get-NetIPAddress -InterfaceIndex $defaultRoute.InterfaceIndex -AddressFamily IPv4 -ErrorAction SilentlyContinue |
+        Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' } |
+        Select-Object -First 1 -ExpandProperty IPAddress
+}
+if ([string]::IsNullOrWhiteSpace($lanAddress)) {
+    throw 'Could not detect this PC LAN IPv4 address. Connect the PC to Wi-Fi/Ethernet and rerun.'
+}
+$env:FRONTEND_URL = ('http://' + $lanAddress + ':5177')
+Write-Host ('Phone QR URL base: ' + $env:FRONTEND_URL) -ForegroundColor Green
 
 # Refuse to spawn duplicate application instances.
 foreach ($port in @(8080, 5177)) {
