@@ -36,7 +36,7 @@ class RestaurantWifiSettingsControllerTest {
 
         assertTrue(response.getBody().enabled());
         assertEquals("Cafe WiFi", response.getBody().ssid());
-        assertEquals("secret-pass", response.getBody().password());
+        assertTrue(response.getBody().passwordConfigured());
         assertTrue(response.getHeaders().getCacheControl().contains("no-store"));
         verify(repository).findById(RESTAURANT_ID);
     }
@@ -49,7 +49,7 @@ class RestaurantWifiSettingsControllerTest {
 
         var response = controller.updateSettings(owner,
                 new RestaurantWifiSettingsController.WifiSettingsRequest(
-                        " Cafe WiFi ", " cafe-password ", true));
+                        " Cafe WiFi ", " cafe-password ", true, false));
 
         assertTrue(response.getBody().enabled());
         assertEquals("Cafe WiFi", restaurant.getWifiSsid());
@@ -63,14 +63,14 @@ class RestaurantWifiSettingsControllerTest {
 
         ResponseStatusException exception = assertThrows(ResponseStatusException.class,
                 () -> controller.updateSettings(owner,
-                        new RestaurantWifiSettingsController.WifiSettingsRequest(" ", "password", true)));
+                        new RestaurantWifiSettingsController.WifiSettingsRequest(" ", "password", true, false)));
 
         assertEquals(400, exception.getStatusCode().value());
         verify(repository, never()).save(any());
     }
 
     @Test
-    void allowsDisablingWifiAndClearsBlankCredentials() {
+    void allowsDisablingWifiAndPreservesSavedPasswordWhenFieldIsBlank() {
         Restaurant restaurant = new Restaurant();
         restaurant.setWifiEnabled(true);
         restaurant.setWifiSsid("Old WiFi");
@@ -79,12 +79,28 @@ class RestaurantWifiSettingsControllerTest {
         when(repository.save(restaurant)).thenReturn(restaurant);
 
         var response = controller.updateSettings(owner,
-                new RestaurantWifiSettingsController.WifiSettingsRequest(" ", " ", false));
+                new RestaurantWifiSettingsController.WifiSettingsRequest(" ", " ", false, false));
 
         assertFalse(response.getBody().enabled());
         assertNull(restaurant.getWifiSsid());
-        assertNull(restaurant.getWifiPassword());
+        assertEquals("old-password", restaurant.getWifiPassword());
         verify(repository).save(restaurant);
+    }
+
+
+    @Test
+    void explicitlyClearsSavedWifiPasswordOnlyWhenRequested() {
+        Restaurant restaurant = new Restaurant();
+        restaurant.setWifiSsid("Cafe WiFi");
+        restaurant.setWifiPassword("old-password");
+        when(repository.findById(RESTAURANT_ID)).thenReturn(Optional.of(restaurant));
+        when(repository.save(restaurant)).thenReturn(restaurant);
+
+        controller.updateSettings(owner,
+                new RestaurantWifiSettingsController.WifiSettingsRequest(
+                        "Cafe WiFi", null, true, true));
+
+        assertNull(restaurant.getWifiPassword());
     }
 
     @Test
