@@ -39,7 +39,7 @@ try {
     & docker compose exec -T db createdb -U $DbUser $TargetDatabase
     if ($LASTEXITCODE -ne 0) { throw "Could not create the separate restore database." }
 
-    & docker compose exec -T db pg_restore -U $DbUser -d $TargetDatabase --no-owner --no-acl $insidePath
+    & docker compose exec -T db pg_restore --exit-on-error -U $DbUser -d $TargetDatabase --no-owner --no-acl $insidePath
     if ($LASTEXITCODE -ne 0) { throw "Restore failed. The original smartdine database was not targeted; inspect the separate restore database." }
 
     $tableCount = (& docker compose exec -T db psql -U $DbUser -d $TargetDatabase -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public';").Trim()
