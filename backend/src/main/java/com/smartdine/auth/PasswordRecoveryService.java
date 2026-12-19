@@ -41,12 +41,13 @@ public class PasswordRecoveryService {
             PasswordEncoder passwords, ObjectProvider<JavaMailSender> mailProvider,
             @Value("${app.password-reset.enabled:false}") boolean enabled,
             @Value("${app.frontend-url:http://localhost:5177}") String frontendUrl,
-            @Value("${app.mail-from:no-reply@smartdine.local}") String fromAddress) {
+            @Value("${app.mail-from:no-reply@smartdine.local}") String fromAddress,
+            @Value("${spring.mail.host:}") String mailHost) {
         this.jdbc = jdbc;
         this.users = users;
         this.passwords = passwords;
         this.mail = mailProvider.getIfAvailable();
-        this.enabled = enabled;
+        this.enabled = enabled && mailHost != null && !mailHost.isBlank() && this.mail != null;
         this.frontendUrl = frontendUrl.replaceAll("/+$", "");
         this.fromAddress = fromAddress;
     }
@@ -56,7 +57,6 @@ public class PasswordRecoveryService {
         if (!enabled || mail == null) return;
         users.findByEmail(email.trim().toLowerCase(Locale.ROOT))
                 .filter(User::isActive)
-                .filter(user -> user.getRole() != null && user.getRole().name().equals("RESTAURANT_OWNER"))
                 .ifPresent(user -> {
                     String token = newToken();
                     String hash = sha256(token);
