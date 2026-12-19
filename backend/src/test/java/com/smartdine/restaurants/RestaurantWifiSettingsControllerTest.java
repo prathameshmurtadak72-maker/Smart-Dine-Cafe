@@ -1,0 +1,98 @@
+package com.smartdine.restaurants;
+
+import com.smartdine.security.AuthUser;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.Optional;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+class RestaurantWifiSettingsControllerTest {
+    private static final UUID RESTAURANT_ID = UUID.randomUUID();
+    private RestaurantRepository repository;
+    private RestaurantWifiSettingsController controller;
+    private AuthUser owner;
+
+    @BeforeEach
+    void setUp() {
+        repository = mock(RestaurantRepository.class);
+        controller = new RestaurantWifiSettingsController(repository);
+        owner = new AuthUser(UUID.randomUUID(), RESTAURANT_ID);
+    }
+
+    @Test
+    void readsWifiSettingsOnlyForAuthenticatedOwnersRestaurant() {
+        Restaurant restaurant = new Restaurant();
+        restaurant.setWifiEnabled(true);
+        restaurant.setWifiSsid("Cafe WiFi");
+        restaurant.setWifiPassword("secret-pass");
+        when(repository.findById(RESTAURANT_ID)).thenReturn(Optional.of(restaurant));
+
+        var response = controller.getSettings(owner);
+
+        assertTrue(response.enabled());
+        assertEquals("Cafe WiFi", response.ssid());
+        assertEquals("secret-pass", response.password());
+        verify(repository).findById(RESTAURANT_ID);
+    }
+
+    @Test
+    void updatesAndTrimsWifiSettingsForOwnersRestaurant() {
+        Restaurant restaurant = new Restaurant();
+        when(repository.findById(RESTAURANT_ID)).thenReturn(Optional.of(restaurant));
+        when(repository.save(restaurant)).thenReturn(restaurant);
+
+        var response = controller.updateSettings(owner,
+                new RestaurantWifiSettingsController.WifiSettingsRequest(
+                        " Cafe WiFi ", " cafe-password ", true));
+
+        assertTrue(response.enabled());
+        assertEquals("Cafe WiFi", restaurant.getWifiSsid());
+        assertEquals("cafe-password", restaurant.getWifiPassword());
+        verify(repository).save(restaurant);
+    }
+
+    @Test
+    void rejectsEnabledWifiWithoutNetworkName() {
+        when(repository.findById(RESTAURANT_ID)).thenReturn(Optional.of(new Restaurant()));
+
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
+                () -> controller.updateSettings(owner,
+                        new RestaurantWifiSettingsController.WifiSettingsRequest(" ", "password", true)));
+
+        assertEquals(400, exception.getStatusCode().value());
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    void allowsDisablingWifiAndClearsBlankCredentials() {
+        Restaurant restaurant = new Restaurant();
+        restaurant.setWifiEnabled(true);
+        restaurant.setWifiSsid("Old WiFi");
+        restaurant.setWifiPassword("old-password");
+        when(repository.findById(RESTAURANT_ID)).thenReturn(Optional.of(restaurant));
+        when(repository.save(restaurant)).thenReturn(restaurant);
+
+        var response = controller.updateSettings(owner,
+                new RestaurantWifiSettingsController.WifiSettingsRequest(" ", " ", false));
+
+        assertFalse(response.enabled());
+        assertNull(restaurant.getWifiSsid());
+        assertNull(restaurant.getWifiPassword());
+        verify(repository).save(restaurant);
+    }
+
+    @Test
+    void returnsNotFoundWhenOwnersRestaurantDoesNotExist() {
+        when(repository.findById(RESTAURANT_ID)).thenReturn(Optional.empty());
+
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
+                () -> controller.getSettings(owner));
+
+        assertEquals(404, exception.getStatusCode().value());
+    }
+}
