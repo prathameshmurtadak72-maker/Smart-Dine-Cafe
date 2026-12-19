@@ -123,4 +123,6 @@ GitHub Actions includes backend and frontend build verification. Passing a build
 
 ## Architecture
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the [Shop Owner Handover Guide](docs/SHOP_HANDOVER_GUIDE.md).
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), the [Staff Access Guide](docs/STAFF_ACCESS_GUIDE.md), and the [Shop Owner Handover Guide](docs/SHOP_HANDOVER_GUIDE.md).
+
+Safe PostgreSQL backup and isolated restore scripts are available in `scripts/backup-postgres.ps1` and `scripts/restore-postgres-to-new-db.ps1`. The restore script only accepts a new target database named with the `smartdine_restore_` prefix and never targets the original database.
