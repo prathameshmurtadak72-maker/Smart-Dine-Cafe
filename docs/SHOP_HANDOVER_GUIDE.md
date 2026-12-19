@@ -46,7 +46,7 @@ This guide covers the features currently present in the application. Complete th
 
 ## 6. Guest Wi-Fi
 
-1. Owner configures the current SSID and password in Wi-Fi settings.
+1. Owner configures the current SSID and password in Wi-Fi settings. The settings response does not send the saved password back to the browser; leaving the password field blank keeps the existing password, and the explicit remove option clears it.
 2. Customer scans a table QR and taps Show Wi-Fi Password in the customer menu.
 3. The customer can copy the password and join the network in the phone's Wi-Fi settings.
 4. Anyone with access to a valid table QR can request the displayed guest Wi-Fi credentials. Use a guest network, not a private administration network.
