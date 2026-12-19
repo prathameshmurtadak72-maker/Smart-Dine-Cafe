@@ -10,6 +10,9 @@ public record CategoryRequest(
     @Size(max = 500)
     String description,
 
+    @Size(max = 1000)
+    String imageUrl,
+
     @Min(0)
     int displayOrder,
 
