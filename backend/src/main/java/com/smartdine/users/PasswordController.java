@@ -36,6 +36,7 @@ public class PasswordController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "New password must be different");
         }
         user.setPasswordHash(passwords.encode(request.newPassword()));
+        user.setTokenVersion(user.getTokenVersion() + 1);
         users.save(user);
         return new MessageResponse("Password updated. Sign in again on your other devices.");
     }
