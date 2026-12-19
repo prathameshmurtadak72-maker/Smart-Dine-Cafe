@@ -44,7 +44,11 @@ public class RestaurantWifiSettingsController {
 
         restaurant.setWifiEnabled(request.enabled());
         restaurant.setWifiSsid(ssid.isBlank() ? null : ssid);
-        restaurant.setWifiPassword(password.isBlank() ? null : password);
+        if (request.clearPassword()) {
+            restaurant.setWifiPassword(null);
+        } else if (!password.isBlank()) {
+            restaurant.setWifiPassword(password);
+        }
 
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(toResponse(restaurants.save(restaurant)));
     }
@@ -62,19 +66,20 @@ public class RestaurantWifiSettingsController {
         return new WifiSettingsResponse(
                 restaurant.isWifiEnabled(),
                 restaurant.getWifiSsid(),
-                restaurant.getWifiPassword()
+                restaurant.getWifiPassword() != null && !restaurant.getWifiPassword().isBlank()
         );
     }
 
     public record WifiSettingsRequest(
             @Size(max = 80) String ssid,
             @Size(max = 128) String password,
-            boolean enabled
+            boolean enabled,
+            boolean clearPassword
     ) {}
 
     public record WifiSettingsResponse(
             boolean enabled,
             String ssid,
-            String password
+            boolean passwordConfigured
     ) {}
 }
