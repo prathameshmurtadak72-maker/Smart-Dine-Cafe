@@ -96,7 +96,7 @@ export default function OwnerDashboard() {
   const [imageUploadMessage, setImageUploadMessage] = useState('');
   const [menuError, setMenuError] = useState('');
   const [tables, setTables] = useState(null);
-  const [wifiSettings, setWifiSettings] = useState({ enabled: false, ssid: '', password: '' });
+  const [wifiSettings, setWifiSettings] = useState({ enabled: false, ssid: '', password: '', passwordConfigured: false, clearPassword: false });
   const [wifiBusy, setWifiBusy] = useState(false);
   const [wifiError, setWifiError] = useState('');
   const [billingSettings, setBillingSettings] = useState({ taxEnabled: false, taxRate: '0', upiId: '', upiPayeeName: '' });
@@ -190,7 +190,7 @@ export default function OwnerDashboard() {
     setWifiBusy(true);
     setWifiError('');
     try {
-      const saved = await api('/owner/settings/wifi', wifiSettings, 'PUT');
+      const saved = await api('/owner/settings/wifi', { ...wifiSettings, password: wifiSettings.password || null }, 'PUT');
       setWifiSettings(saved);
       setWifiError('Wi-Fi settings saved successfully.');
     } catch (e) {
@@ -1421,11 +1421,18 @@ export default function OwnerDashboard() {
               maxLength="128"
               autoComplete="new-password"
               value={wifiSettings.password || ''}
-              onChange={event => setWifiSettings(current => ({ ...current, password: event.target.value }))}
-              placeholder="Enter network password"
+              onChange={event => setWifiSettings(current => ({ ...current, password: event.target.value, clearPassword: false }))}
+              placeholder={wifiSettings.passwordConfigured ? "Saved password (leave blank to keep)" : "Enter network password"}
             />
           </label>
-          <p className="wifi-settings-note">Guests can reveal this password from the QR menu when Wi-Fi is enabled. Only enter the cafe's guest network credentials.</p>
+          {wifiSettings.passwordConfigured && (
+            <label className="wifi-enabled-toggle">
+              <input type="checkbox" checked={Boolean(wifiSettings.clearPassword)}
+                onChange={event => setWifiSettings(current => ({ ...current, clearPassword: event.target.checked, password: '' }))} />
+              Remove the saved Wi-Fi password
+            </label>
+          )}
+          <p className="wifi-settings-note">Guests can reveal this password from the QR menu when Wi-Fi is enabled. Leave the password field blank to keep the saved password.</p>
           <button type="submit" disabled={wifiBusy}>
             {wifiBusy ? 'Saving...' : 'Save Wi-Fi Settings'}
           </button>
