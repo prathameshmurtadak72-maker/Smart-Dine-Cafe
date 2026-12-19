@@ -34,7 +34,7 @@ Backend CI for commit `5ffe62e` completed successfully with **118 tests, 0 failu
 
 ## Remaining release risks and work
 
-1. **Public endpoint abuse controls:** QR-token based menu, Wi-Fi, tracking and history endpoints need rate limiting and abuse monitoring review. `no-store` prevents caching; it is not rate limiting.
+1. **Public endpoint abuse controls:** A Redis-backed fixed-window limiter is now implemented in the security filter chain for `/api/v1/public/**`: order creation defaults to 10 requests per client per 60 seconds; other public reads default to 60 per client per 60 seconds. Redis uses an atomic Lua increment/expiry operation. Requests over quota receive HTTP 429 with `Retry-After`; when rate limiting is enabled but Redis is unavailable, public requests fail closed with HTTP 503. The feature is deliberately disabled by default and is not active until `RATE_LIMIT_ENABLED=true` and a shared `REDIS_URL` are configured. Forwarded client IP support is opt-in and should only be enabled behind a proxy that overwrites `X-Forwarded-For`. CI tests cover allow, limit, Redis failure and bypass behavior. Production Redis connectivity and abuse monitoring still need verification.
 2. **Role authorization regression coverage:** A 15-case MVC role matrix verifies owner-only staff/order administration, manager order access, kitchen display access, waiter service actions, cashier payment confirmation and cross-role denials. An additional owner-route MVC test verifies owner access to menu, table, billing and Wi-Fi settings, and denies all four staff roles plus SUPER_ADMIN on those owner routes. Controller tests also cover staff tenant isolation. Expand the matrix as new endpoints or roles are added; not every owner endpoint has a separate route test.
 3. **Database-backed integration tests:** GitHub Actions runs a Flyway migration-upgrade test against disposable PostgreSQL 16, starting at schema V7, inserting an existing user, applying V8/V9 and verifying the user remains active with token version zero. A real PostgreSQL SpringBoot integration test creates a restaurant/menu/table/order, verifies tax and status/payment persistence, and rejects cross-restaurant order access. The same job performs a PostgreSQL custom-format backup and restores it into a separate database, verifying order row counts. Broader API/order workflows against PostgreSQL and production-like browser/device acceptance tests remain. Do not use production for tests.
 4. **Backup and restore:** GitHub Actions runs `pg_dump` and restores the archive into a separate disposable PostgreSQL database, then verifies restored order row counts. The [Windows PowerShell runbook](./DATABASE_BACKUP_RESTORE.md) and guarded scripts are syntax-validated in Windows PowerShell 5.1 CI, but have not been executed against the user's local database or a managed staging database. Never test restore over the live database.
@@ -46,7 +46,8 @@ A first-shop browser/device and role-based acceptance procedure is documented in
 
 ## Release checklist (deployment remains last)
 
-- [ ] Complete public endpoint rate-limit/abuse review.
+- [x] Add configurable Redis-backed public API rate limiting and automated filter tests.
+- [ ] Configure the shared Redis URL and enable the limiter in the hosting environment; verify real client IP handling and production behavior.
 - [ ] Expand the role-to-endpoint authorization matrix to all owner APIs and cross-tenant identifier cases.
 - [x] Run disposable-PostgreSQL migration, order persistence/tenant-isolation and backup/restore integration tests in CI.
 - [x] Verify PostgreSQL backup and restore in an isolated CI database.
