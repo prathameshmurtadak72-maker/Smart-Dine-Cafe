@@ -7,6 +7,8 @@ import KitchenDisplay from './modules/kitchen/KitchenDisplay.jsx';
 import StaffManagement from './modules/owner-admin/StaffManagement.jsx';
 import StaffPortal from './modules/owner-admin/StaffPortal.jsx';
 import ChangePassword from './modules/authentication/ChangePassword.jsx';
+import ForgotPassword from './modules/authentication/ForgotPassword.jsx';
+import ResetPassword from './modules/authentication/ResetPassword.jsx';
 
 function ProtectedRoute({ roles, children }) {
   const role = tokenRole();
@@ -22,6 +24,8 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<AuthPage key="login" />} />
       <Route path="/register" element={<AuthPage key="register" register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/owner" element={
         <ProtectedRoute roles={['RESTAURANT_OWNER']}>
           <OwnerDashboard />
