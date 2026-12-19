@@ -46,6 +46,9 @@ public class PublicOrderPaymentController {
         }
         Restaurant restaurant = restaurants.findById(order.getRestaurantId()).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "Restaurant not found."));
+        if (!restaurant.isActive()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Payment QR not found.");
+        }
         if (restaurant.getUpiId() == null || restaurant.getUpiId().isBlank()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Restaurant has not configured UPI payments.");
         }
