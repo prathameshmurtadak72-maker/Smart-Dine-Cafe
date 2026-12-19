@@ -4,6 +4,8 @@ import com.smartdine.orders.KitchenController;
 import com.smartdine.orders.OrderService;
 import com.smartdine.orders.StaffOrderController;
 import com.smartdine.users.Role;
+import com.smartdine.users.StaffController;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import com.smartdine.users.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -27,7 +29,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(controllers = {StaffOrderController.class, KitchenController.class})
+@WebMvcTest(controllers = {StaffOrderController.class, KitchenController.class, StaffController.class})
 @Import(SecurityConfig.class)
 class StaffRoleAuthorizationTest {
     @Autowired
@@ -42,6 +44,9 @@ class StaffRoleAuthorizationTest {
     @MockBean
     private UserRepository users;
 
+    @MockBean
+    private PasswordEncoder passwords;
+
     private UUID restaurantId;
 
     @BeforeEach
@@ -55,6 +60,20 @@ class StaffRoleAuthorizationTest {
         var authentication = new UsernamePasswordAuthenticationToken(
                 principal, null, List.of(new SimpleGrantedAuthority("ROLE_" + role.name())));
         return authentication(authentication);
+    }
+
+
+    @Test
+    void restaurantOwnerCanAccessStaffAdministration() throws Exception {
+        mvc.perform(get("/api/v1/owner/staff").with(asRole(Role.RESTAURANT_OWNER)))
+                .andExpect(status().isOk())
+                .andExpect(content().json("[]"));
+    }
+
+    @Test
+    void kitchenStaffCannotAccessOwnerStaffAdministration() throws Exception {
+        mvc.perform(get("/api/v1/owner/staff").with(asRole(Role.KITCHEN)))
+                .andExpect(status().isForbidden());
     }
 
     @Test
