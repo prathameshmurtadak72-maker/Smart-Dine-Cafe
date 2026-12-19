@@ -7,8 +7,6 @@ spring:
     hibernate:
       ddl-auto: validate
     open-in-view: false
-
-spring:
   data:
     redis:
       url: ${REDIS_URL:redis://localhost:6379}
@@ -22,5 +20,3 @@ app:
     trust-forwarded-for: ${RATE_LIMIT_TRUST_FORWARDED_FOR:false}
   jwt-secret: ${JWT_SECRET}
   frontend-url: ${FRONTEND_URL:http://localhost:5177}
-
-
