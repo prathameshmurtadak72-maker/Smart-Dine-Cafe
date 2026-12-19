@@ -100,7 +100,7 @@ The original `smartdine` database is never a restore target. The `.sdbak` format
 
 ## Verification status
 
-- The PowerShell scripts are committed and their syntax is checked on a Windows PowerShell 5.1 GitHub Actions runner. They have **not yet been executed** against the user's local Docker database or a separate staging database.
+- The PostgreSQL backup and guarded restore scripts have been executed locally against Docker PostgreSQL 16. The user verified all 8 restored table counts matched the original database (53 records total); the original `smartdine` database was not modified. The new AES encryption/OneDrive automation still requires its first local end-to-end run after syncing `main`.
 - GitHub Actions tests Flyway schema upgrade from V7 to V9 against disposable PostgreSQL 16 and verifies an existing user survives. It then runs `pg_dump` / `pg_restore` into a separate disposable database and checks that order rows survive. This verifies PostgreSQL's archive/restore workflow in CI, but does not execute the Windows PowerShell scripts against the user's local database.
 - This document is a runbook, not evidence that a backup or restore has already been performed.
 
