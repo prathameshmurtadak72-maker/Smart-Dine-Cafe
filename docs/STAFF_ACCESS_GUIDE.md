@@ -5,7 +5,7 @@
 2. Open **Staff Management** from the owner dashboard.
 3. Create a staff account with a unique email, temporary password (8–72 characters), and role.
 4. Share the credentials privately with the staff member. Do not share the owner login or owner JWT.
-5. Change a staff member's role or deactivate the account from the same page. Deactivation immediately invalidates existing JWT sessions on the next API request.
+5. Change a staff member's role, reset their password or activate/deactivate the account from the same page. Role changes, password resets and activation-state changes increment the token version, so old JWT sessions stay revoked even if the account later returns to a previous role or is reactivated.
 
 ## Roles
 - **RESTAURANT_OWNER**: full owner dashboard, restaurant settings, menu, tables, billing and staff administration.
