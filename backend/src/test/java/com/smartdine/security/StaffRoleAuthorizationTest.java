@@ -1,6 +1,7 @@
 package com.smartdine.security;
 
 import com.smartdine.orders.KitchenController;
+import com.smartdine.orders.OwnerOrderController;
 import com.smartdine.orders.OrderService;
 import com.smartdine.orders.StaffOrderController;
 import com.smartdine.users.Role;
@@ -73,6 +74,19 @@ class StaffRoleAuthorizationTest {
     @Test
     void kitchenStaffCannotAccessOwnerStaffAdministration() throws Exception {
         mvc.perform(get("/api/v1/owner/staff").with(asRole(Role.KITCHEN)))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void ownerCanAccessOwnerOrderApi() throws Exception {
+        mvc.perform(get("/api/v1/owner/orders").with(asRole(Role.RESTAURANT_OWNER)))
+                .andExpect(status().isOk())
+                .andExpect(content().json("[]"));
+    }
+
+    @Test
+    void managerCannotAccessOwnerOrderApi() throws Exception {
+        mvc.perform(get("/api/v1/owner/orders").with(asRole(Role.MANAGER)))
                 .andExpect(status().isForbidden());
     }
 
