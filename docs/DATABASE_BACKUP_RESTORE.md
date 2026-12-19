@@ -44,5 +44,5 @@ Do not delete the test database automatically. Inspect it and decide separately 
 ## Verification status
 
 - The PowerShell scripts are committed and covered by source review, but have **not yet been executed** against the user's local Docker database or a separate staging database.
-- GitHub Actions tests Flyway schema upgrade from V7 to V9 against disposable PostgreSQL 16 and then runs `pg_dump` / `pg_restore` into a separate disposable database, checking that user rows survive. This verifies PostgreSQL's archive/restore workflow in CI, but does not execute the Windows PowerShell scripts against the user's local database.
+- GitHub Actions tests Flyway schema upgrade from V7 to V9 against disposable PostgreSQL 16 and verifies an existing user survives. It then runs `pg_dump` / `pg_restore` into a separate disposable database and checks that order rows survive. This verifies PostgreSQL's archive/restore workflow in CI, but does not execute the Windows PowerShell scripts against the user's local database.
 - This document is a runbook, not evidence that a backup or restore has already been performed.
