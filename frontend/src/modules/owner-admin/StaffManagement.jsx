@@ -61,6 +61,23 @@ export default function StaffManagement() {
     } finally { setBusy(false); }
   }
 
+  async function resetPassword(user) {
+    const newPassword = window.prompt(`Enter a new temporary password for ${user.email} (minimum 8 characters):`);
+    if (newPassword === null) return;
+    if (newPassword.length < 8 || newPassword.length > 72) {
+      setError('Temporary password must be between 8 and 72 characters.');
+      return;
+    }
+    if (!window.confirm(`Reset password for ${user.email}? Their existing sessions will be revoked.`)) return;
+    setBusy(true); setError(''); setMessage('');
+    try {
+      await api(`/owner/staff/${user.id}/password`, { newPassword }, 'PUT');
+      setMessage('Staff password reset. Share the new temporary password securely.');
+    } catch (e) {
+      setError(e.message || 'Could not reset staff password.');
+    } finally { setBusy(false); }
+  }
+
   async function toggleActive(user) {
     const next = !user.active;
     if (!window.confirm(next
@@ -133,9 +150,12 @@ export default function StaffManagement() {
                     {ROLES.map(role => <option value={role} key={role}>{role}</option>)}
                   </select>
                 </label>
-                <button type="button" disabled={busy} onClick={() => toggleActive(user)}>
-                  {user.active ? 'Deactivate' : 'Activate'}
-                </button>
+                <div className="staff-actions">
+                  <button type="button" disabled={busy || !user.active} onClick={() => resetPassword(user)}>Reset Password</button>
+                  <button type="button" disabled={busy} onClick={() => toggleActive(user)}>
+                    {user.active ? 'Deactivate' : 'Activate'}
+                  </button>
+                </div>
               </article>
             ))}
           </div>
