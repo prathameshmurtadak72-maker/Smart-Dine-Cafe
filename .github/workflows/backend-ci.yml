@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   backend-tests:
-    name: Backend tests and PostgreSQL migration integration
+    name: Backend tests and PostgreSQL migration/backup integration
     runs-on: ubuntu-latest
     env:
       RUN_DB_MIGRATION_TESTS: "true"
@@ -51,9 +51,6 @@ jobs:
           cache: maven
           cache-dependency-path: backend/pom.xml
 
-      - name: Install PostgreSQL client tools
-        run: sudo apt-get update && sudo apt-get install -y postgresql-client
-
       - name: Run backend tests
         working-directory: backend
         run: mvn --batch-mode --no-transfer-progress test
@@ -62,30 +59,18 @@ jobs:
         env:
           PGPASSWORD: smartdine_test_password
         run: |
-          pg_dump -h localhost -U smartdine_test -d smartdine_test -Fc -f "$RUNNER_TEMP/smartdine-ci.dump"
-          createdb -h localhost -U smartdine_test smartdine_restore_ci
-          pg_restore --exit-on-error -h localhost -U smartdine_test -d smartdine_restore_ci --no-owner --no-acl "$RUNNER_TEMP/smartdine-ci.dump"
-          original_users=$(psql -h localhost -U smartdine_test -d smartdine_test -Atc "SELECT count(*) FROM users")
-          restored_users=$(psql -h localhost -U smartdine_test -d smartdine_restore_ci -Atc "SELECT count(*) FROM users")
-          if [ "$original_users" != "$restored_users" ]; then
-            echo "User row count differs after isolated restore."
+          pg_container="$(docker ps --filter 'ancestor=postgres:16' --format '{{.ID}}' | head -n 1)"
+          if [ -z "$pg_container" ]; then
+            echo "PostgreSQL 16 service container was not found."
             exit 1
           fi
-          if [ "$restored_users" -lt 1 ]; then
-            echo "Restored database does not contain the expected migration test user."
+          docker exec -e PGPASSWORD="$PGPASSWORD" "$pg_container" pg_dump -h 127.0.0.1 -U smartdine_test -d smartdine_test -Fc -f /tmp/smartdine-ci.dump
+          docker exec -e PGPASSWORD="$PGPASSWORD" "$pg_container" createdb -h 127.0.0.1 -U smartdine_test smartdine_restore_ci
+          docker exec -e PGPASSWORD="$PGPASSWORD" "$pg_container" pg_restore --exit-on-error -h 127.0.0.1 -U smartdine_test -d smartdine_restore_ci --no-owner --no-acl /tmp/smartdine-ci.dump
+          original_users="$(docker exec -e PGPASSWORD="$PGPASSWORD" "$pg_container" psql -h 127.0.0.1 -U smartdine_test -d smartdine_test -Atc 'SELECT count(*) FROM users')"
+          restored_users="$(docker exec -e PGPASSWORD="$PGPASSWORD" "$pg_container" psql -h 127.0.0.1 -U smartdine_test -d smartdine_restore_ci -Atc 'SELECT count(*) FROM users')"
+          if [ "$original_users" != "$restored_users" ] || [ "$restored_users" -lt 1 ]; then
+            echo "Restored database user count did not match the original."
             exit 1
           fi
-          echo "PostgreSQL backup and isolated restore passed; users restored: $restored_users"
-
-      - name: Verify PostgreSQL backup and restore in disposable database
-        env:
-          PGPASSWORD: ${{ env.TEST_DB_PASSWORD }}
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y postgresql-client
-          pg_dump -h localhost -p 5432 -U smartdine_test -d smartdine_test -Fc -f "$RUNNER_TEMP/smartdine-ci-backup.dump"
-          createdb -h localhost -p 5432 -U smartdine_test smartdine_restore_test
-          pg_restore -h localhost -p 5432 -U smartdine_test -d smartdine_restore_test --no-owner "$RUNNER_TEMP/smartdine-ci-backup.dump"
-          restored_users=$(psql -h localhost -p 5432 -U smartdine_test -d smartdine_restore_test -Atc "select count(*) from users")
-          test "$restored_users" -ge 1
-          echo "Disposable PostgreSQL backup/restore verified; restored user rows: $restored_users"
+          echo "PostgreSQL 16 backup and isolated restore passed; users restored: $restored_users"
