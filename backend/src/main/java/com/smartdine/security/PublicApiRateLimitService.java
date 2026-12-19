@@ -19,6 +19,9 @@ public class PublicApiRateLimitService {
     }
 
     public long increment(String key, Duration window) {
+        if (redis == null) {
+            throw new IllegalStateException("Redis client is not available.");
+        }
         Long count = redis.execute(INCREMENT_SCRIPT, List.of(key),
                 Long.toString(window.toMillis()));
         if (count == null || count < 1) {
