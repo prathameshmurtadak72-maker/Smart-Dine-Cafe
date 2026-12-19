@@ -150,4 +150,65 @@ class OrderLifecycleTest {
         assertEquals(400, exception.getStatusCode().value());
         verify(orderRepository, never()).save(any(Order.class));
     }
+
+
+    @Test
+    void ownerCannotReadOrderFromAnotherRestaurant() {
+        UUID otherRestaurantId = UUID.randomUUID();
+
+        ResponseStatusException exception = assertThrows(
+                ResponseStatusException.class,
+                () -> orderService.getOwnerOrder(ORDER_ID, otherRestaurantId)
+        );
+
+        assertEquals(404, exception.getStatusCode().value());
+        verify(orderRepository).findByIdAndRestaurantId(ORDER_ID, otherRestaurantId);
+        verify(orderRepository, never()).findById(ORDER_ID);
+    }
+
+    @Test
+    void ownerCannotChangeStatusOfAnotherRestaurantsOrder() {
+        UUID otherRestaurantId = UUID.randomUUID();
+
+        ResponseStatusException exception = assertThrows(
+                ResponseStatusException.class,
+                () -> orderService.updateOrderStatus(
+                        ORDER_ID, otherRestaurantId, "ACCEPTED")
+        );
+
+        assertEquals(404, exception.getStatusCode().value());
+        verify(orderRepository).findByIdAndRestaurantId(ORDER_ID, otherRestaurantId);
+        verify(orderRepository, never()).save(any(Order.class));
+    }
+
+    @Test
+    void ownerCannotChangeTaxOfAnotherRestaurantsOrder() {
+        UUID otherRestaurantId = UUID.randomUUID();
+
+        ResponseStatusException exception = assertThrows(
+                ResponseStatusException.class,
+                () -> orderService.updateOrderTax(
+                        ORDER_ID, otherRestaurantId, new java.math.BigDecimal("5.00"))
+        );
+
+        assertEquals(404, exception.getStatusCode().value());
+        verify(orderRepository).findByIdAndRestaurantId(ORDER_ID, otherRestaurantId);
+        verify(orderRepository, never()).save(any(Order.class));
+    }
+
+    @Test
+    void ownerCannotConfirmPaymentForAnotherRestaurantsOrder() {
+        UUID otherRestaurantId = UUID.randomUUID();
+
+        ResponseStatusException exception = assertThrows(
+                ResponseStatusException.class,
+                () -> orderService.updatePaymentStatus(
+                        ORDER_ID, otherRestaurantId, "PAID")
+        );
+
+        assertEquals(404, exception.getStatusCode().value());
+        verify(orderRepository).findByIdAndRestaurantId(ORDER_ID, otherRestaurantId);
+        verify(orderRepository, never()).save(any(Order.class));
+    }
+
 }
