@@ -33,3 +33,7 @@ This roadmap reflects the repository source and GitHub Actions evidence reviewed
 - Do not mark a feature production-ready solely because its source code exists.
 - Do not reset, truncate or recreate an existing database as a troubleshooting shortcut.
 - Keep deployment until the final phase, as requested.
+
+## Security audit
+
+A source-level security and release audit is available in [`SECURITY_AND_RELEASE_AUDIT.md`](./SECURITY_AND_RELEASE_AUDIT.md). It records verified controls and the concrete blockers around staff provisioning/permissions, JWT revocation, public-data privacy review, database-backed integration testing and non-destructive backup/restore. These items remain open; they are not marked complete by documentation alone.
