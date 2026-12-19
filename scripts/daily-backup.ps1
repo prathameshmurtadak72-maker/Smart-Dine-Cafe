@@ -29,6 +29,18 @@ try {
     & (Join-Path $PSScriptRoot "protect-backup.ps1") -Mode Encrypt -InputFile $latest.FullName -OutputFile $encryptedLocal
     if ($LASTEXITCODE -ne 0) { throw "Encrypted backup creation failed." }
 
+    # Prove the encrypted archive can be authenticated and restored before copying it off-site.
+    $verificationFile = Join-Path $encryptedDir ($encryptedName + ".verify.dump")
+    try {
+        & (Join-Path $PSScriptRoot "protect-backup.ps1") -Mode Decrypt -InputFile $encryptedLocal -OutputFile $verificationFile
+        if ($LASTEXITCODE -ne 0) { throw "Encrypted backup recovery verification failed." }
+        $verificationHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $verificationFile).Hash
+        if ($verificationHash -ne $actual) { throw "Encrypted backup recovery checksum does not match the original dump." }
+    }
+    finally {
+        if (Test-Path -LiteralPath $verificationFile) { Remove-Item -LiteralPath $verificationFile -Force }
+    }
+
     $encryptedHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $encryptedLocal).Hash
     Set-Content -LiteralPath ($encryptedLocal + ".sha256") -Value ($encryptedHash + "  " + $encryptedName) -Encoding ASCII
 
