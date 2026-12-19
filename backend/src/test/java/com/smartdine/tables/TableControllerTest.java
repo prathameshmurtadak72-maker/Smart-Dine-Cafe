@@ -175,4 +175,47 @@ class TableControllerTest {
 
         assertEquals(404, exception.getStatusCode().value());
     }
+
+    @Test
+    void updatesOnlyAuthenticatedOwnersTable() {
+        DiningTable ownedTable = table(RESTAURANT_ID);
+        when(repository.findByIdAndRestaurantId(TABLE_ID, RESTAURANT_ID))
+                .thenReturn(Optional.of(ownedTable));
+
+        DiningTable result = controller.update(
+                TABLE_ID, owner, new TableRequest("  Patio  ", 8));
+
+        assertEquals("Patio", result.getLabel());
+        assertEquals(8, result.getSeats());
+        assertEquals(RESTAURANT_ID, result.getRestaurantId());
+        verify(repository).save(ownedTable);
+    }
+
+    @Test
+    void cannotRegenerateQrForAnotherRestaurantsTable() {
+        when(repository.findByIdAndRestaurantId(TABLE_ID, RESTAURANT_ID))
+                .thenReturn(Optional.empty());
+
+        ResponseStatusException exception = assertThrows(
+                ResponseStatusException.class,
+                () -> controller.regenerateTableQr(TABLE_ID, owner));
+
+        assertEquals(404, exception.getStatusCode().value());
+        verify(repository, never()).save(any(DiningTable.class));
+        verifyNoInteractions(qrCodeService);
+    }
+
+    @Test
+    void cannotGenerateQrForAnotherRestaurantsTable() {
+        when(repository.findByIdAndRestaurantId(TABLE_ID, RESTAURANT_ID))
+                .thenReturn(Optional.empty());
+
+        ResponseStatusException exception = assertThrows(
+                ResponseStatusException.class,
+                () -> controller.getTableQr(TABLE_ID, owner));
+
+        assertEquals(404, exception.getStatusCode().value());
+        verifyNoInteractions(qrCodeService);
+    }
+
 }
