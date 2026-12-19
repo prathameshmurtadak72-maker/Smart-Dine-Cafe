@@ -34,9 +34,10 @@ class RestaurantWifiSettingsControllerTest {
 
         var response = controller.getSettings(owner);
 
-        assertTrue(response.enabled());
-        assertEquals("Cafe WiFi", response.ssid());
-        assertEquals("secret-pass", response.password());
+        assertTrue(response.getBody().enabled());
+        assertEquals("Cafe WiFi", response.getBody().ssid());
+        assertEquals("secret-pass", response.getBody().password());
+        assertTrue(response.getHeaders().getCacheControl().contains("no-store"));
         verify(repository).findById(RESTAURANT_ID);
     }
 
@@ -50,7 +51,7 @@ class RestaurantWifiSettingsControllerTest {
                 new RestaurantWifiSettingsController.WifiSettingsRequest(
                         " Cafe WiFi ", " cafe-password ", true));
 
-        assertTrue(response.enabled());
+        assertTrue(response.getBody().enabled());
         assertEquals("Cafe WiFi", restaurant.getWifiSsid());
         assertEquals("cafe-password", restaurant.getWifiPassword());
         verify(repository).save(restaurant);
@@ -80,7 +81,7 @@ class RestaurantWifiSettingsControllerTest {
         var response = controller.updateSettings(owner,
                 new RestaurantWifiSettingsController.WifiSettingsRequest(" ", " ", false));
 
-        assertFalse(response.enabled());
+        assertFalse(response.getBody().enabled());
         assertNull(restaurant.getWifiSsid());
         assertNull(restaurant.getWifiPassword());
         verify(repository).save(restaurant);
