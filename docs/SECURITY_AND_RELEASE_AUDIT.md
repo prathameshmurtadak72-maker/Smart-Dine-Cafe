@@ -43,7 +43,8 @@ Scope: source-level review of authentication, authorization, tenant scoping, sta
 - [ ] Complete public endpoint rate-limit/abuse review.
 - [ ] Complete the role-to-endpoint authorization matrix and cross-tenant regression tests.
 - [ ] Run disposable-PostgreSQL migration and integration tests.
-- [ ] Test backup and restore into a separate database.
+- [x] Verify PostgreSQL backup and restore in an isolated CI database.
+- [ ] Verify managed production database backup retention and restore access in a separate staging instance.
 - [ ] Verify environment configuration and database connectivity without displaying secrets.
 - [ ] Deploy only after the above checks; then test customer QR ordering, owner management, kitchen, staff roles, payment confirmation and guest Wi-Fi on the live site.
 
