@@ -92,8 +92,17 @@ class OrderServicePostgresIntegrationTest {
         assertEquals(1, created.items().size());
         assertEquals("Test Sandwich", created.items().get(0).itemName());
 
+        OrderResponse accepted = orderService.updateOrderStatus(
+                created.id(), restaurant.getId(), "ACCEPTED");
+        assertEquals("ACCEPTED", accepted.status());
+
+        OrderResponse paid = orderService.updatePaymentStatus(
+                created.id(), restaurant.getId(), "PAID");
+        assertEquals("PAID", paid.paymentStatus());
+
         Order persisted = orders.findByIdAndRestaurantId(created.id(), restaurant.getId()).orElseThrow();
-        assertEquals("UNPAID", persisted.getPaymentStatus());
+        assertEquals("PAID", persisted.getPaymentStatus());
+        assertEquals("ACCEPTED", persisted.getStatus());
         assertEquals(restaurant.getId(), persisted.getRestaurantId());
 
         ResponseStatusException crossTenant = assertThrows(ResponseStatusException.class,
