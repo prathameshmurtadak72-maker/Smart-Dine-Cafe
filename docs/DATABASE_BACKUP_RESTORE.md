@@ -4,60 +4,33 @@ This runbook is intentionally non-destructive. It does not drop, truncate, overw
 
 ## Local Docker Compose backup (Windows PowerShell 5.1)
 
-Run from the project root where `docker-compose.yml` is present.
+Run from the project root where `docker-compose.yml` is present:
 
 ```powershell
-$ErrorActionPreference = 'Stop'
-$container = (docker compose ps -q db).Trim()
-if (-not $container) { throw 'PostgreSQL container is not running. No backup was created.' }
-
-$backupDir = Join-Path (Get-Location) 'backups'
-New-Item -ItemType Directory -Force -Path $backupDir | Out-Null
-$backupFile = Join-Path $backupDir ("smartdine-" + (Get-Date -Format 'yyyyMMdd-HHmmss') + ".dump")
-
-docker exec $container pg_dump -U smartdine -d smartdine -Fc -f /tmp/smartdine-backup.dump
-if ($LASTEXITCODE -ne 0) { throw 'pg_dump failed. Existing database was not changed.' }
-
-docker cp ($container + ':/tmp/smartdine-backup.dump') $backupFile
-if ($LASTEXITCODE -ne 0) { throw 'Could not copy backup archive to the host.' }
-
-docker exec $container pg_restore --list /tmp/smartdine-backup.dump | Out-Null
-if ($LASTEXITCODE -ne 0) { throw 'Backup archive verification failed.' }
-
-docker exec $container rm -f /tmp/smartdine-backup.dump | Out-Null
-Get-Item $backupFile | Select-Object FullName, Length, LastWriteTime
+powershell -ExecutionPolicy Bypass -File .\scripts\backup-postgres.ps1
 ```
 
-Keep the backup outside Git. The repository ignores `backups/`.
+The script:
+- checks that the existing Docker Compose `db` service is running;
+- creates a PostgreSQL custom-format backup inside the container;
+- copies the archive into the ignored local `backups\` folder;
+- prints the SHA-256 hash;
+- does not modify database records.
 
 ## Restore test into a separate local database
 
-This creates a new database named `smartdine_restore_test`. It refuses to continue if that database already exists. It never targets the original `smartdine` database.
+Use the exact backup path produced by the previous step and a new target database name:
 
 ```powershell
-$ErrorActionPreference = 'Stop'
-$backupFile = (Resolve-Path '.\backups\YOUR_BACKUP_FILE.dump').Path
-$container = (docker compose ps -q db).Trim()
-if (-not $container) { throw 'PostgreSQL container is not running.' }
-
-$exists = docker exec $container psql -U smartdine -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname = 'smartdine_restore_test'"
-if ($exists.Trim() -eq '1') { throw 'smartdine_restore_test already exists. Choose a new test database name; do not drop it.' }
-
-docker exec $container createdb -U smartdine smartdine_restore_test
-if ($LASTEXITCODE -ne 0) { throw 'Could not create the separate restore-test database.' }
-
-docker cp $backupFile ($container + ':/tmp/smartdine-restore-test.dump')
-if ($LASTEXITCODE -ne 0) { throw 'Could not copy backup archive into PostgreSQL container.' }
-
-docker exec $container pg_restore -U smartdine -d smartdine_restore_test --no-owner /tmp/smartdine-restore-test.dump
-if ($LASTEXITCODE -ne 0) { throw 'Restore into the separate test database failed. Original smartdine database was not targeted.' }
-
-docker exec $container psql -U smartdine -d smartdine_restore_test -c "\dt"
-if ($LASTEXITCODE -ne 0) { throw 'Could not inspect restored tables.' }
-
-docker exec $container rm -f /tmp/smartdine-restore-test.dump | Out-Null
-Write-Host 'Restore test completed in smartdine_restore_test. The original smartdine database was not modified.'
+powershell -ExecutionPolicy Bypass -File .\scripts\restore-postgres-to-new-db.ps1 -BackupFile .\backups\smartdine-YYYYMMDD-HHMMSS.dump -TargetDatabase smartdine_restore_test1
 ```
+
+The restore script:
+- only accepts target names beginning with `smartdine_restore_`;
+- checks that the target database does not already exist and refuses to overwrite it;
+- creates a separate database and restores the archive there;
+- verifies that public tables exist;
+- never targets the original `smartdine` database.
 
 Do not delete the test database automatically. Inspect it and decide separately when it is safe to remove.
 
@@ -67,4 +40,9 @@ Do not delete the test database automatically. Inspect it and decide separately 
 - Verify backup completion and retention in the provider dashboard without printing or sharing database credentials.
 - Test restore only into a separate staging database/instance, never over the production database.
 - Before applying Flyway migrations or changing production data, confirm a recent backup and a tested recovery path.
+
+## Verification status
+
+- The PowerShell scripts are committed and covered by source review, but have **not yet been executed** against the user's local Docker database or a separate staging database.
+- GitHub Actions now tests Flyway schema upgrade from V7 to V9 against a disposable PostgreSQL 16 service and verifies that a pre-existing user remains intact. This is migration testing, not a backup-restore test.
 - This document is a runbook, not evidence that a backup or restore has already been performed.
