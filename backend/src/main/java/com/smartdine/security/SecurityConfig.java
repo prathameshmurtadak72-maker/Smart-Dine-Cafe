@@ -33,6 +33,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/public/**").permitAll()
                         .requestMatchers("/api/v1/owner/**").hasRole("RESTAURANT_OWNER")
                         .requestMatchers("/api/v1/kitchen/**").hasAnyRole("RESTAURANT_OWNER", "KITCHEN")
+                        .requestMatchers("/api/v1/staff/**").hasAnyRole("MANAGER", "WAITER", "CASHIER")
                         .anyRequest().authenticated())
                 .addFilterBefore(new JwtFilter(jwt, users), UsernamePasswordAuthenticationFilter.class)
                 .build();
