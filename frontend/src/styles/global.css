@@ -3257,3 +3257,6 @@ img {
 .staff-list-item button:disabled, .staff-actions button:disabled { opacity: .55; cursor: not-allowed; }
 .staff-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 640px) { .staff-list-item { align-items: stretch; flex-direction: column; } .staff-list-item select, .staff-list-item button, .staff-actions button { width: 100%; } }
+
+.staff-reset-password { display: grid; gap: 6px; color: var(--text-primary,#f4eadb); font-size: 12px; }
+.staff-reset-password input { min-height: 40px; min-width: 180px; padding: 9px 12px; border: 1px solid rgba(190,151,87,.3); border-radius: 10px; background: #171714; color: var(--text-primary,#f4eadb); }
