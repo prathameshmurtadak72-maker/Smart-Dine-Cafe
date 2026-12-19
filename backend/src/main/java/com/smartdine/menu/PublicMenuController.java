@@ -90,6 +90,31 @@ public class PublicMenuController {
         );
     }
 
+    @GetMapping("/{qrToken}/wifi")
+    public WifiPasswordResponse getWifiPassword(@PathVariable String qrToken) {
+        DiningTable table = tableRepo.findByQrToken(qrToken)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Invalid table QR code"));
+
+        Restaurant restaurant = restaurantRepo.findById(table.getRestaurantId())
+                .filter(Restaurant::isActive)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Restaurant is unavailable"));
+
+        if (!restaurant.isWifiEnabled()
+                || restaurant.getWifiSsid() == null
+                || restaurant.getWifiSsid().isBlank()
+                || restaurant.getWifiPassword() == null
+                || restaurant.getWifiPassword().isBlank()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Guest Wi-Fi details are not available.");
+        }
+
+        return new WifiPasswordResponse(restaurant.getWifiSsid(), restaurant.getWifiPassword());
+    }
+
+    public record WifiPasswordResponse(String ssid, String password) {}
+
     public record PublicMenuResponse(
             UUID restaurantId,
             String restaurantName,
