@@ -4111,3 +4111,22 @@ body:has(.owner-dashboard) {
     background-position: 50% 50% !important;
   }
 }
+
+/* Orders Dashboard heading — solid premium yellow */
+#orders > .section-heading > div > h2 {
+  background: none !important;
+  background-image: none !important;
+  color: #ffd54f !important;
+  -webkit-text-fill-color: #ffd54f !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  text-shadow: 0 0 8px rgba(255, 213, 79, .28), 0 0 20px rgba(255, 193, 7, .18) !important;
+  animation: ordersDashboardYellowGlow 2.4s ease-in-out infinite alternate !important;
+}
+@keyframes ordersDashboardYellowGlow {
+  from { text-shadow: 0 0 6px rgba(255, 213, 79, .18), 0 0 14px rgba(255, 193, 7, .12); }
+  to { text-shadow: 0 0 12px rgba(255, 213, 79, .42), 0 0 26px rgba(255, 193, 7, .28); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #orders > .section-heading > div > h2 { animation: none !important; }
+}
