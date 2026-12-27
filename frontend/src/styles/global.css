@@ -3668,3 +3668,26 @@ body:has(.owner-dashboard) {
   background-attachment: fixed;
 }
 
+/* Staff management — high-contrast readable form copy */
+.owner-dashboard:has(.wifi-settings-form) .owner-section > h2,
+.owner-dashboard:has(.wifi-settings-form) .section-heading h2 {
+  color: #111713;
+}
+.owner-dashboard:has(.wifi-settings-form) .owner-section > p,
+.owner-dashboard:has(.wifi-settings-form) .section-heading p,
+.owner-dashboard:has(.wifi-settings-form) .wifi-settings-note {
+  color: #202720;
+}
+.owner-dashboard:has(.wifi-settings-form) .wifi-settings-form > label,
+.owner-dashboard:has(.wifi-settings-form) .staff-list-item label,
+.owner-dashboard:has(.wifi-settings-form) .staff-reset-password {
+  color: #111713;
+}
+.owner-dashboard:has(.wifi-settings-form) .owner-section input,
+.owner-dashboard:has(.wifi-settings-form) .owner-section select {
+  color: #111713;
+}
+.owner-dashboard:has(.wifi-settings-form) .staff-list-item p {
+  color: #303830;
+}
+
