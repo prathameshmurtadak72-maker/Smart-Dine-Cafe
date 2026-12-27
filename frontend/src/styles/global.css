@@ -3488,3 +3488,84 @@ img {
     filter: none !important;
   }
 }
+
+
+/* Stable single-panel owner navigation: keep all JSX mounted, switch visibility with CSS. */
+.owner-sidebar-link {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.owner-sidebar-link.is-active {
+  border-color: rgba(231, 210, 162, .34);
+  background: linear-gradient(110deg, rgba(198,161,91,.23), rgba(255,255,255,.07)) !important;
+  color: #fff0ce;
+  box-shadow: inset 3px 0 0 #d8b878, 0 5px 22px rgba(198,161,91,.09) !important;
+}
+.owner-content {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+.owner-content::before,
+.owner-content::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(78px);
+  opacity: .2;
+  animation: ownerGlowFloat 12s ease-in-out infinite alternate;
+}
+.owner-content::before {
+  top: 14%;
+  right: 7%;
+  background: radial-gradient(circle, rgba(207,169,101,.62), transparent 70%);
+}
+.owner-content::after {
+  bottom: 5%;
+  left: 30%;
+  background: radial-gradient(circle, rgba(28,150,111,.5), transparent 70%);
+  animation-delay: -6s;
+}
+.owner-content > .owner-section { display: none; }
+.owner-view-overview > .orders-dashboard-section { display: block; }
+.owner-view-overview .customer-search-section { display: none; }
+.owner-view-customers > .orders-dashboard-section { display: block; }
+.owner-view-customers .orders-dashboard-section > :not(.customer-search-section) { display: none !important; }
+.owner-view-customers .customer-search-section { display: block; }
+.owner-view-menu > #menu { display: block; }
+.owner-view-tables > .owner-tables-section { display: block; }
+.owner-view-billing > #billing-upi { display: block; }
+.owner-view-wifi > #guest-wifi { display: block; }
+.owner-content > .owner-section:not(.orders-dashboard-section) {
+  animation: ownerPanelReveal .58s cubic-bezier(.2,.75,.25,1) both;
+}
+.owner-view-customers .customer-search-section {
+  animation: ownerPanelReveal .58s cubic-bezier(.2,.75,.25,1) both;
+}
+.owner-view-overview .orders-dashboard-section {
+  animation: ownerPanelReveal .58s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes ownerPanelReveal {
+  from { opacity: 0; transform: translateY(18px) scale(.988); filter: blur(7px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes ownerGlowFloat {
+  from { transform: translate3d(-16px,-12px,0) scale(.88); }
+  to { transform: translate3d(24px,20px,0) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .owner-content::before, .owner-content::after,
+  .owner-content > .owner-section, .owner-view-customers .customer-search-section {
+    animation: none !important;
+    filter: none !important;
+  }
+}
