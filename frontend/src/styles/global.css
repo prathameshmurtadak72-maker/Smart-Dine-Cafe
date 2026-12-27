@@ -3569,3 +3569,91 @@ img {
     filter: none !important;
   }
 }
+
+
+/* Change password page — dedicated high-contrast responsive form */
+.change-password-page .change-password-section {
+  padding: clamp(22px, 3vw, 36px);
+  background: rgba(255, 255, 255, .97);
+}
+.change-password-page .change-password-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(180px, .85fr));
+  align-items: end;
+  gap: 18px;
+  max-width: 1120px;
+  margin: 0;
+}
+.change-password-page .change-password-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  color: #263c31 !important;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.change-password-page .change-password-form input,
+.change-password-page .change-password-form input[type="password"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 13px 15px;
+  border: 1px solid #cbd6cd !important;
+  border-radius: 12px;
+  background: #fff !important;
+  color: #1e3027 !important;
+  caret-color: #126b4e;
+  box-shadow: 0 2px 7px rgba(24, 55, 39, .045);
+  font-size: 14px;
+}
+.change-password-page .change-password-form input:hover {
+  border-color: #8eaa98 !important;
+}
+.change-password-page .change-password-form input:focus {
+  border-color: #126b4e !important;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(18, 107, 78, .12);
+}
+.change-password-page .change-password-form button[type="submit"] {
+  justify-self: start;
+  min-height: 50px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: linear-gradient(115deg, #0b4936, #167858);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(18, 107, 78, .16);
+}
+.change-password-page .change-password-form button[type="submit"]:hover:not(:disabled) {
+  background: linear-gradient(115deg, #083d2d, #126b4e);
+  transform: translateY(-1px);
+}
+.change-password-page .owner-kitchen-link {
+  position: relative;
+  z-index: 2;
+  border-color: rgba(255, 255, 255, .4);
+  background: rgba(255, 255, 255, .13);
+  color: #fff7e7;
+}
+.change-password-page .owner-kitchen-link:hover {
+  background: rgba(255, 255, 255, .23);
+  color: #fff;
+}
+.change-password-page [role="alert"],
+.change-password-page [role="status"] {
+  max-width: 760px;
+  margin: 18px 0 0;
+}
+@media (max-width: 760px) {
+  .change-password-page .change-password-form {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .change-password-page .change-password-form button[type="submit"] {
+    width: 100%;
+  }
+}
