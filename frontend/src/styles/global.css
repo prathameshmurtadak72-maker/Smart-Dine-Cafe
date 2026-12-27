@@ -3691,3 +3691,13 @@ body:has(.owner-dashboard) {
   color: #303830;
 }
 
+/* Native select menu options — force readable contrast */
+.owner-dashboard select option {
+  color: #171a17;
+  background-color: #ffffff;
+}
+.owner-dashboard select optgroup {
+  color: #171a17;
+  background-color: #ffffff;
+}
+
