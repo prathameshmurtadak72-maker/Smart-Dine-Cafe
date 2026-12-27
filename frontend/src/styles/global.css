@@ -3999,3 +3999,39 @@ body:has(.owner-dashboard) {
   }
 }
 
+/* Orders Dashboard continuously shifting title colours */
+.orders-dashboard-section > .section-heading h2 {
+  background: linear-gradient(
+    90deg,
+    #fff8df 0%,
+    #e7c77f 16%,
+    #f7edcf 32%,
+    #8ed8b0 48%,
+    #d9fff0 64%,
+    #c9a7ff 82%,
+    #fff8df 100%
+  ) !important;
+  background-size: 300% 100% !important;
+  background-position: 0% 50%;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: 0 0 18px rgba(226, 195, 126, .18);
+  animation:
+    ordersDashboardTitleReveal .8s cubic-bezier(.2,.75,.25,1) both,
+    ordersDashboardTitleColourFlow 7s linear .8s infinite,
+    ordersDashboardTitleGlow 3.8s ease-in-out .8s infinite alternate !important;
+  will-change: background-position, opacity, transform;
+}
+@keyframes ordersDashboardTitleColourFlow {
+  from { background-position: 0% 50%; }
+  to { background-position: 300% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orders-dashboard-section > .section-heading h2 {
+    animation: none !important;
+    background-position: 50% 50% !important;
+  }
+}
+
