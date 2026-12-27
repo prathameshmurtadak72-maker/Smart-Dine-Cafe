@@ -4,6 +4,49 @@ import { api } from '../../services/api/client.js';
 
 const ROLES = ['MANAGER', 'KITCHEN', 'WAITER', 'CASHIER'];
 
+function RoleSelect({ value, onChange, name, disabled = false }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className={`role-picker${open ? ' is-open' : ''}`}>
+      {name && <input type="hidden" name={name} value={value} />}
+      <button
+        type="button"
+        className="role-picker-trigger"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        disabled={disabled}
+        onClick={() => setOpen(current => !current)}
+      >
+        <span>{value}</span>
+        <span className="role-picker-chevron" aria-hidden="true">⌄</span>
+      </button>
+      {open && (
+        <div className="role-picker-menu" role="listbox" aria-label="Select staff role">
+          {ROLES.map((role, index) => (
+            <button
+              type="button"
+              role="option"
+              aria-selected={value === role}
+              className={`role-picker-option${value === role ? ' is-selected' : ''}`}
+              key={role}
+              style={{ '--option-index': index }}
+              onClick={() => {
+                onChange(role);
+                setOpen(false);
+              }}
+            >
+              <span className="role-option-dot" />
+              <span>{role}</span>
+              {value === role && <span className="role-option-check">✓</span>}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function StaffManagement() {
   const [staff, setStaff] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -12,6 +55,7 @@ export default function StaffManagement() {
   const [message, setMessage] = useState('');
   const [resetUserId, setResetUserId] = useState(null);
   const [resetPasswordValue, setResetPasswordValue] = useState('');
+  const [createRole, setCreateRole] = useState('KITCHEN');
 
   const loadStaff = useCallback(async () => {
     setLoading(true);
@@ -42,6 +86,7 @@ export default function StaffManagement() {
         role: String(data.get('role') || 'KITCHEN')
       });
       form.reset();
+      setCreateRole('KITCHEN');
       setMessage('Staff account created successfully.');
       await loadStaff();
     } catch (e) {
@@ -126,9 +171,7 @@ export default function StaffManagement() {
             <input name="password" type="password" minLength="8" maxLength="72" autoComplete="new-password" required />
           </label>
           <label>Role
-            <select name="role" defaultValue="KITCHEN">
-              {ROLES.map(role => <option value={role} key={role}>{role}</option>)}
-            </select>
+            <RoleSelect name="role" value={createRole} onChange={setCreateRole} />
           </label>
           <button type="submit" disabled={busy}>{busy ? 'Please wait…' : 'Create Staff Account'}</button>
         </form>
@@ -152,10 +195,8 @@ export default function StaffManagement() {
                 </div>
                 <label>
                   Role
-                  <select value={user.role} disabled={busy || !user.active}
-                    onChange={event => updateRole(user, event.target.value)}>
-                    {ROLES.map(role => <option value={role} key={role}>{role}</option>)}
-                  </select>
+                  <RoleSelect value={user.role} disabled={busy || !user.active}
+                    onChange={role => updateRole(user, role)} />
                 </label>
                 <div className="staff-actions">
                   {resetUserId === user.id ? (
