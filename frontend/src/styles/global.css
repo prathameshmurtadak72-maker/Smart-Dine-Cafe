@@ -4075,3 +4075,39 @@ body:has(.owner-dashboard) {
     background-position: 50% 50% !important;
   }
 }
+
+/* Hard-target the actual #orders title to guarantee visible colour cycling */
+#orders > .section-heading {
+  background: linear-gradient(115deg, #09271c 0%, #174b35 50%, #09271c 100%) !important;
+  border: 1px solid rgba(226, 193, 124, .62) !important;
+  border-radius: 18px !important;
+  padding: 18px 22px !important;
+  box-shadow: 0 12px 30px rgba(7, 35, 23, .22), inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+#orders > .section-heading > div > h2 {
+  display: inline-block !important;
+  font-weight: 800 !important;
+  letter-spacing: .01em !important;
+  background-image: linear-gradient(90deg,
+    #fff 0%, #f3d38a 14%, #a5ffd0 28%, #a8dcff 42%,
+    #e6baff 56%, #ffbdca 70%, #fff0a9 84%, #fff 100%
+  ) !important;
+  background-size: 400% 100% !important;
+  background-position: 0% 50% !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: ordersTitleSpectrum 5s linear infinite !important;
+  text-shadow: 0 0 16px rgba(255,255,255,.22) !important;
+}
+@keyframes ordersTitleSpectrum {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 400% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #orders > .section-heading > div > h2 {
+    animation: none !important;
+    background-position: 50% 50% !important;
+  }
+}
