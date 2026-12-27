@@ -755,12 +755,9 @@ export default function OwnerDashboard() {
           </button>
         </div>
 
-        {orders === null ? (
-          <p>Loading orders...</p>
-        ) : orders.length === 0 ? (
-          <p>No orders received yet.</p>
-        ) : (
-          <>
+        {orders === null && <p>Loading orders...</p>}
+        {orders?.length === 0 && <p>No orders received yet.</p>}
+        {orders && orders.length > 0 && (
             <div className="order-summary">
               <div className="summary-card">
                 <span>Total Orders</span>
@@ -1378,8 +1375,7 @@ export default function OwnerDashboard() {
               ))}
               </div>
             </div>
-          </>
-        )}
+          </>)}
         </>}
       </section>}
 
