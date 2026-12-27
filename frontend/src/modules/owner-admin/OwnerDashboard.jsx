@@ -86,6 +86,7 @@ function buildCustomerProfiles(orders) {
   }).sort((a, b) => b.totalSpent - a.totalSpent);
 }
 export default function OwnerDashboard() {
+  const [activeSection, setActiveSection] = useState('overview');
   const [menuCategories, setMenuCategories] = useState([]);
   const [expandedMenuCategoryId, setExpandedMenuCategoryId] = useState(null);
   const [menuItems, setMenuItems] = useState([]);
@@ -718,12 +719,12 @@ export default function OwnerDashboard() {
       <div className="owner-workspace">
         <aside className="owner-sidebar" aria-label="Owner dashboard navigation">
           <p className="owner-sidebar-label">WORKSPACE</p>
-          <a className="owner-sidebar-link" href="#orders"><span>⌂</span> Overview &amp; Orders</a>
-          <a className="owner-sidebar-link" href="#customers"><span>♙</span> Customers</a>
-          <a className="owner-sidebar-link" href="#menu"><span>☷</span> Menu Management</a>
-          <a className="owner-sidebar-link" href="#tables"><span>▦</span> Tables &amp; QR Codes</a>
-          <a className="owner-sidebar-link" href="#billing-upi"><span>₹</span> Billing &amp; UPI</a>
-          <a className="owner-sidebar-link" href="#guest-wifi"><span>⌁</span> Guest Wi-Fi</a>
+          <button type="button" className={`owner-sidebar-link ${activeSection === 'overview' ? 'is-active' : ''}`} onClick={() => setActiveSection('overview')}><span>⌂</span> Overview &amp; Orders</button>
+          <button type="button" className={`owner-sidebar-link ${activeSection === 'customers' ? 'is-active' : ''}`} onClick={() => setActiveSection('customers')}><span>♙</span> Customers</button>
+          <button type="button" className={`owner-sidebar-link ${activeSection === 'menu' ? 'is-active' : ''}`} onClick={() => setActiveSection('menu')}><span>☷</span> Menu Management</button>
+          <button type="button" className={`owner-sidebar-link ${activeSection === 'tables' ? 'is-active' : ''}`} onClick={() => setActiveSection('tables')}><span>▦</span> Tables &amp; QR Codes</button>
+          <button type="button" className={`owner-sidebar-link ${activeSection === 'billing' ? 'is-active' : ''}`} onClick={() => setActiveSection('billing')}><span>₹</span> Billing &amp; UPI</button>
+          <button type="button" className={`owner-sidebar-link ${activeSection === 'wifi' ? 'is-active' : ''}`} onClick={() => setActiveSection('wifi')}><span>⌁</span> Guest Wi-Fi</button>
           <p className="owner-sidebar-label owner-sidebar-label-spaced">MANAGE</p>
           <a className="owner-sidebar-link" href="/staff"><span>♧</span> Staff Management</a>
           <a className="owner-sidebar-link" href="/kitchen"><span>▤</span> Kitchen Display</a>
@@ -732,7 +733,9 @@ export default function OwnerDashboard() {
         <div className="owner-content">
       {error && <p role="alert">{error}</p>}
 
-      <section className="owner-section orders-dashboard-section" id="orders">
+      <div key={activeSection} className="owner-section-stage">
+      {(activeSection === 'overview' || activeSection === 'customers') && <section className="owner-section orders-dashboard-section" id="orders">
+        {activeSection === 'overview' && <>
         <div className="section-heading">
           <div>
             <h2>Orders Dashboard</h2>
@@ -1039,7 +1042,8 @@ export default function OwnerDashboard() {
               })()}
             </section>
 
-            <section className="customer-search-section" id="customers">
+        </>}
+        {activeSection === 'customers' && <section className="customer-search-section" id="customers">
               <div className="analytics-heading">
                 <h2>Customer Search &amp; Order History</h2>
                 <span>Search customers by name or mobile number</span>
@@ -1167,8 +1171,8 @@ export default function OwnerDashboard() {
                   )}
                 </div>
               )}
-            </section>
-
+            </section>}
+        {activeSection === 'overview' && <>
             <div className="order-management-toolbar">
               <input
                 type="text"
@@ -1376,9 +1380,10 @@ export default function OwnerDashboard() {
             </div>
           </>
         )}
-      </section>
+        </>}
+      </section>}
 
-      <section className="owner-section wifi-settings-section" id="billing-upi">
+      {activeSection === 'billing' && <section className="owner-section wifi-settings-section" id="billing-upi">
         <div className="section-heading">
           <div>
             <h2>UPI Payment Setup</h2>
@@ -1398,9 +1403,9 @@ export default function OwnerDashboard() {
           <button type="submit" disabled={billingBusy}>{billingBusy ? 'Saving...' : 'Save UPI Details'}</button>
           {billingMessage && <p role="status" className="wifi-settings-feedback">{billingMessage}</p>}
         </form>
-      </section>
+      </section>}
 
-      <section className="owner-section wifi-settings-section" id="guest-wifi">
+      {activeSection === 'wifi' && <section className="owner-section wifi-settings-section" id="guest-wifi">
         <div className="section-heading">
           <div>
             <h2>Guest Wi-Fi Settings</h2>
@@ -1453,9 +1458,9 @@ export default function OwnerDashboard() {
           </button>
           {wifiError && <p role="status" className="wifi-settings-feedback">{wifiError}</p>}
         </form>
-      </section>
+      </section>}
 
-      <section className="owner-section" id="menu">
+      {activeSection === 'menu' && <section className="owner-section" id="menu">
         <h2>Menu Management</h2>
         <p>Manage categories, food names, descriptions, prices and customer QR menu availability.</p>
         {menuError && <p role="alert" className="customer-search-error">{menuError}</p>}
@@ -1569,7 +1574,7 @@ export default function OwnerDashboard() {
           )}
         </div>
 
-        <div id="tables" className="owner-tables-anchor">
+        {activeSection === 'tables' && <div id="tables" className="owner-tables-anchor">
         <h2>Manage Tables</h2>
         <p>Add, edit and manage your restaurant tables.</p>
 
@@ -1660,8 +1665,9 @@ export default function OwnerDashboard() {
             </div>
           </>
         )}
-        </div>
-      </section>
+        </div>}
+      </section>}
+      </div>
         </div>
       </div>
     </main>
