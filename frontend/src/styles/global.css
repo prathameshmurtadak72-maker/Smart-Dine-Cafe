@@ -3395,3 +3395,96 @@ img {
   .owner-header { padding: 22px 18px; border-radius: 20px; }
   .owner-header button { padding: 9px 12px; }
 }
+
+
+/* Focused owner sections with cinematic light movement */
+.owner-sidebar-link {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.owner-sidebar-link.is-active {
+  border-color: rgba(231, 210, 162, .34);
+  background: linear-gradient(110deg, rgba(198,161,91,.23), rgba(255,255,255,.07)) !important;
+  color: #fff0ce;
+  box-shadow: inset 3px 0 0 #d8b878, 0 5px 22px rgba(198,161,91,.09) !important;
+}
+.owner-section-stage {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  animation: ownerSectionEnter .62s cubic-bezier(.2,.75,.25,1) both;
+}
+.owner-section-stage::before,
+.owner-section-stage::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(75px);
+  opacity: .22;
+  animation: ownerAmbientDrift 11s ease-in-out infinite alternate;
+}
+.owner-section-stage::before {
+  top: 18%;
+  right: 8%;
+  background: radial-gradient(circle, rgba(198,161,91,.55), rgba(198,161,91,0) 70%);
+}
+.owner-section-stage::after {
+  bottom: 8%;
+  left: 25%;
+  background: radial-gradient(circle, rgba(35,145,111,.45), rgba(35,145,111,0) 70%);
+  animation-delay: -5s;
+}
+.owner-section-stage > .owner-section {
+  position: relative;
+  animation: ownerCardReveal .72s cubic-bezier(.2,.75,.25,1) both;
+}
+.owner-section-stage > .owner-section::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(231,210,162,.18), transparent 35%, rgba(27,121,88,.13));
+  opacity: .7;
+  pointer-events: none;
+}
+.owner-section-stage .section-heading,
+.owner-section-stage h2 {
+  animation: ownerTextReveal .55s .08s both;
+}
+@keyframes ownerSectionEnter {
+  from { opacity: 0; transform: translateY(22px) scale(.985); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes ownerCardReveal {
+  from { opacity: 0; clip-path: inset(0 0 12% 0 round 24px); }
+  to { opacity: 1; clip-path: inset(0 0 0 0 round 24px); }
+}
+@keyframes ownerTextReveal {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ownerAmbientDrift {
+  from { transform: translate3d(-18px, -12px, 0) scale(.88); }
+  to { transform: translate3d(28px, 22px, 0) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .owner-section-stage,
+  .owner-section-stage::before,
+  .owner-section-stage::after,
+  .owner-section-stage > .owner-section,
+  .owner-section-stage .section-heading,
+  .owner-section-stage h2 {
+    animation: none !important;
+    filter: none !important;
+  }
+}
