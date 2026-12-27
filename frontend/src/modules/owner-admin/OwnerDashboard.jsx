@@ -1041,7 +1041,7 @@ export default function OwnerDashboard() {
                 );
               })()}
             </section>
-
+          </> )}
         </>}
         {activeSection === 'customers' && <section className="customer-search-section" id="customers">
               <div className="analytics-heading">
