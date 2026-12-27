@@ -3976,3 +3976,26 @@ body:has(.owner-dashboard) {
   }
 }
 
+/* Orders Dashboard title — bright white with subtle reveal */
+.orders-dashboard-section > .section-heading h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: 0 2px 16px rgba(255,255,255,.20), 0 0 28px rgba(198,161,91,.18);
+  animation: ordersDashboardTitleReveal .8s cubic-bezier(.2,.75,.25,1) both,
+             ordersDashboardTitleGlow 3.8s ease-in-out .8s infinite alternate;
+  will-change: opacity, transform, text-shadow;
+}
+@keyframes ordersDashboardTitleReveal {
+  0% { opacity: 0; transform: translateY(12px); letter-spacing: .02em; }
+  100% { opacity: 1; transform: translateY(0); letter-spacing: -.6px; }
+}
+@keyframes ordersDashboardTitleGlow {
+  from { text-shadow: 0 2px 12px rgba(255,255,255,.12), 0 0 18px rgba(198,161,91,.12); }
+  to { text-shadow: 0 2px 18px rgba(255,255,255,.30), 0 0 30px rgba(198,161,91,.28); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orders-dashboard-section > .section-heading h2 {
+    animation: none !important;
+  }
+}
+
