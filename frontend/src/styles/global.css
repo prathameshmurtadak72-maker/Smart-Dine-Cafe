@@ -4035,3 +4035,43 @@ body:has(.owner-dashboard) {
   }
 }
 
+
+
+/* Orders Dashboard title — continuously animated high-contrast colour flow */
+.orders-dashboard-section > .section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px !important;
+  margin-bottom: 20px !important;
+  border: 1px solid rgba(220, 190, 126, .42) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(110deg, #102d22 0%, #174b36 48%, #102d22 100%) !important;
+  box-shadow: 0 12px 28px rgba(12, 43, 29, .18), inset 0 1px 0 rgba(255,255,255,.10) !important;
+}
+.orders-dashboard-section > .section-heading h2 {
+  display: inline-block;
+  margin: 0 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: transparent !important;
+  background: linear-gradient(90deg,
+    #ffffff 0%, #f5d78e 12%, #9fffd0 25%, #9bdcff 38%,
+    #e5b7ff 51%, #ffb7c5 64%, #fff0a8 77%, #ffffff 90%, #f5d78e 100%
+  ) !important;
+  background-size: 350% 100% !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  text-shadow: 0 0 18px rgba(255,255,255,.16);
+  animation: ordersDashboardTitleColourFlow 6s linear infinite !important;
+  will-change: background-position;
+}
+@keyframes ordersDashboardTitleColourFlow {
+  from { background-position: 0% 50%; }
+  to { background-position: 350% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orders-dashboard-section > .section-heading h2 {
+    animation: none !important;
+    background-position: 50% 50% !important;
+  }
+}
