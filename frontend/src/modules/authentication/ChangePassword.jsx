@@ -34,13 +34,13 @@ export default function ChangePassword() {
   if (!sessionStorage.getItem('token')) return <Navigate to="/login" replace />;
 
   return (
-    <main className="owner-dashboard">
+    <main className="owner-dashboard change-password-page">
       <header className="owner-header">
         <div><h1>Change Password</h1><p>Keep your Smart Dine account secure.</p></div>
         <Link to="/owner" className="owner-kitchen-link">Back to Dashboard</Link>
       </header>
-      <section className="owner-section">
-        <form className="wifi-settings-form" onSubmit={submit}>
+      <section className="owner-section change-password-section">
+        <form className="change-password-form" onSubmit={submit}>
           <label>Current password
             <input name="currentPassword" type="password" autoComplete="current-password" required />
           </label>
