@@ -720,8 +720,8 @@ export default function OwnerDashboard() {
         <aside className="owner-sidebar" aria-label="Owner dashboard navigation">
           <p className="owner-sidebar-label">WORKSPACE</p>
           <button type="button" className={`owner-sidebar-link ${activeSection === 'overview' ? 'is-active' : ''}`} onClick={() => setActiveSection('overview')}><span>⌂</span> Overview &amp; Orders</button>
-          <button type="button" className={`owner-sidebar-link ${activeSection === 'customers' ? 'is-active' : ''}`} onClick={() => setActiveSection('customers')}><span>♙</span> Customers</button>
           <button type="button" className={`owner-sidebar-link ${activeSection === 'menu' ? 'is-active' : ''}`} onClick={() => setActiveSection('menu')}><span>☷</span> Menu Management</button>
+          <button type="button" className={`owner-sidebar-link ${activeSection === 'customers' ? 'is-active' : ''}`} onClick={() => setActiveSection('customers')}><span>♙</span> Customers</button>
           <button type="button" className={`owner-sidebar-link ${activeSection === 'tables' ? 'is-active' : ''}`} onClick={() => setActiveSection('tables')}><span>▦</span> Tables &amp; QR Codes</button>
           <button type="button" className={`owner-sidebar-link ${activeSection === 'billing' ? 'is-active' : ''}`} onClick={() => setActiveSection('billing')}><span>₹</span> Billing &amp; UPI</button>
           <button type="button" className={`owner-sidebar-link ${activeSection === 'wifi' ? 'is-active' : ''}`} onClick={() => setActiveSection('wifi')}><span>⌁</span> Guest Wi-Fi</button>
