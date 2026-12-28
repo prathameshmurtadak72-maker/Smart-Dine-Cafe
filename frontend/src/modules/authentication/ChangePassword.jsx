@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { api } from '../../services/api/client.js';
+import { useRestaurantBranding } from '../../hooks/useRestaurantBranding.js';
 
 export default function ChangePassword() {
+  const restaurantName = useRestaurantBranding();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -36,7 +38,7 @@ export default function ChangePassword() {
   return (
     <main className="owner-dashboard change-password-page">
       <header className="owner-header">
-        <div><h1>Change Password</h1><p>Keep your Smart Dine account secure.</p></div>
+        <div><h1>Change Password</h1><p>Keep your {restaurantName} account secure.</p></div>
         <Link to="/owner" className="owner-kitchen-link">Back to Dashboard</Link>
       </header>
       <section className="owner-section change-password-section">
