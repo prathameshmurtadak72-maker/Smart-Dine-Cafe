@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import { api } from '../../services/api/client.js';
+import { useRestaurantBranding } from '../../hooks/useRestaurantBranding.js';
 
 const NEXT_STATUS = {
   PLACED: ['ACCEPTED', 'CANCELLED'],
@@ -86,6 +87,7 @@ function buildCustomerProfiles(orders) {
   }).sort((a, b) => b.totalSpent - a.totalSpent);
 }
 export default function OwnerDashboard() {
+  const restaurantName = useRestaurantBranding();
   const [activeSection, setActiveSection] = useState('overview');
   const [menuCategories, setMenuCategories] = useState([]);
   const [expandedMenuCategoryId, setExpandedMenuCategoryId] = useState(null);
@@ -487,7 +489,7 @@ export default function OwnerDashboard() {
       return;
     }
 
-    const cafeName = (billingSettings.upiPayeeName || '').trim() || 'Our Cafe';
+    const cafeName = restaurantName;
     const customerName = (order.customerName || 'Customer').trim();
     let message = '';
 
@@ -647,7 +649,7 @@ export default function OwnerDashboard() {
       <html>
       <head>
         <meta charset="UTF-8">
-        <title>Smart Dine - Order Bill</title>
+        <title>${escapeHtml(restaurantName)} - Order Bill</title>
         <style>
           body { font-family: Arial, sans-serif; padding: 28px; color: #222; }
           h1, h2 { text-align: center; }
@@ -665,7 +667,7 @@ export default function OwnerDashboard() {
         </style>
       </head>
       <body>
-        <h1>SMART DINE</h1>
+        <h1>${escapeHtml(restaurantName)}</h1>
         <p class="muted">Customer Order Bill</p>
         <div class="details">
           <strong>Order:</strong> #${escapeHtml(order.orderNumber ?? 'Pending')}<br>
@@ -701,7 +703,7 @@ export default function OwnerDashboard() {
     <main className="owner-dashboard">
       <header className="owner-header">
         <div>
-          <h1>Smart Dine</h1>
+          <h1>{restaurantName}</h1>
           <p>Restaurant Owner Dashboard</p>
         </div>
 
@@ -741,14 +743,14 @@ export default function OwnerDashboard() {
           </video>
           <div className="overview-hero-video-overlay" aria-hidden="true" />
           <div className="overview-hero-copy">
-            <span className="overview-eyebrow">SMART DINE • OWNER STUDIO</span>
+            <span className="overview-eyebrow">{restaurantName} • OWNER STUDIO</span>
             <h2>Good to see you.</h2>
             <p>Your cafe at a glance. Track today's activity and keep every service moment running beautifully.</p>
           </div>
           <div className="overview-hero-orbit" aria-hidden="true">
             <span className="overview-orbit-ring overview-orbit-ring-one" />
             <span className="overview-orbit-ring overview-orbit-ring-two" />
-            <span className="overview-orbit-core">SD</span>
+            <span className="overview-orbit-core">{restaurantName.slice(0, 2).toUpperCase()}</span>
           </div>
           <span className="overview-hero-caption">HOSPITALITY, REFINED.</span>
         </div>
