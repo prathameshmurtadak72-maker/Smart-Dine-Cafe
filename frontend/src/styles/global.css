@@ -3539,11 +3539,17 @@ img {
 /* Overview owns all order-search, filters and analytics above the cards. */
 .owner-view-overview > #overview { display: block; }
 .owner-view-overview > .orders-dashboard-section { display: block; }
-.owner-view-overview .orders-viewport { display: none !important; }
+.owner-view-overview .orders-viewport,
+.owner-view-overview > .orders-dashboard-section > .order-management-toolbar,
+.owner-view-overview > .orders-dashboard-section > .order-filter-count,
+.owner-view-overview > .orders-dashboard-section > .orders-panel-controls { display: none !important; }
 
-/* Orders is a focused card-only view; keep the card list and its wrapper visible. */
+/* Orders view: put search/filters and order count controls above the order cards. */
 .owner-view-orders > .orders-dashboard-section { display: block; }
-.owner-view-orders > .orders-dashboard-section > :not(.orders-viewport) { display: none !important; }
+.owner-view-orders > .orders-dashboard-section > :not(.order-management-toolbar):not(.order-filter-count):not(.orders-panel-controls):not(.orders-viewport) { display: none !important; }
+.owner-view-orders > .orders-dashboard-section > .order-management-toolbar,
+.owner-view-orders > .orders-dashboard-section > .order-filter-count,
+.owner-view-orders > .orders-dashboard-section > .orders-panel-controls,
 .owner-view-orders > .orders-dashboard-section > .orders-viewport { display: block !important; }
 .owner-view-orders .orders-viewport { display: block !important; }
 .owner-view-overview .customer-search-section { display: none; }
