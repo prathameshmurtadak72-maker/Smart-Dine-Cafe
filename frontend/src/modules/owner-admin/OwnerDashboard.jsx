@@ -735,28 +735,50 @@ export default function OwnerDashboard() {
       {error && <p role="alert">{error}</p>}
 
       <section className="owner-section overview-dashboard-section" id="overview">
-        <div className="section-heading">
-          <div>
-            <h2>Overview</h2>
-            <p>Quick summary of your cafe activity.</p>
+        <div className="overview-hero">
+          <div className="overview-hero-copy">
+            <span className="overview-eyebrow">SMART DINE • OWNER STUDIO</span>
+            <h2>Good to see you.</h2>
+            <p>Your cafe at a glance. Track today's activity and keep every service moment running beautifully.</p>
           </div>
+          <div className="overview-hero-orbit" aria-hidden="true">
+            <span className="overview-orbit-ring overview-orbit-ring-one" />
+            <span className="overview-orbit-ring overview-orbit-ring-two" />
+            <span className="overview-orbit-core">SD</span>
+          </div>
+          <span className="overview-hero-caption">HOSPITALITY, REFINED.</span>
+        </div>
+        <div className="overview-section-intro">
+          <div>
+            <span className="overview-eyebrow">LIVE SNAPSHOT</span>
+            <h3>Cafe performance</h3>
+          </div>
+          <span className="overview-live-indicator"><i /> Live overview</span>
         </div>
         <div className="overview-summary-grid">
-          <article className="overview-summary-card">
-            <span>Total Orders</span>
+          <article className="overview-summary-card overview-card-orders">
+            <span className="overview-card-icon" aria-hidden="true">↗</span>
+            <span className="overview-card-label">Total Orders</span>
             <strong>{orders === null ? '—' : orders.length}</strong>
+            <small>Orders recorded</small>
           </article>
-          <article className="overview-summary-card">
-            <span>Pending Orders</span>
+          <article className="overview-summary-card overview-card-pending">
+            <span className="overview-card-icon" aria-hidden="true">◷</span>
+            <span className="overview-card-label">Pending Orders</span>
             <strong>{orders === null ? '—' : orders.filter(order => order.status === 'PLACED').length}</strong>
+            <small>Awaiting preparation</small>
           </article>
-          <article className="overview-summary-card">
-            <span>Preparing Orders</span>
+          <article className="overview-summary-card overview-card-preparing">
+            <span className="overview-card-icon" aria-hidden="true">✧</span>
+            <span className="overview-card-label">Preparing Orders</span>
             <strong>{orders === null ? '—' : orders.filter(order => order.status === 'PREPARING').length}</strong>
+            <small>Being prepared now</small>
           </article>
-          <article className="overview-summary-card">
-            <span>Menu Categories</span>
+          <article className="overview-summary-card overview-card-menu">
+            <span className="overview-card-icon" aria-hidden="true">◇</span>
+            <span className="overview-card-label">Menu Categories</span>
             <strong>{menuCategories.length}</strong>
+            <small>Curated menu sections</small>
           </article>
         </div>
       </section>
