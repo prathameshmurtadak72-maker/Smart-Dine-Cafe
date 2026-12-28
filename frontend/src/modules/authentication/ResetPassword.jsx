@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../../services/api/client.js';
 
 export default function ResetPassword() {
   const restaurantName = localStorage.getItem('restaurant-name') || 'YOUR RESTAURANT';
+  useEffect(() => { document.title = restaurantName; }, [restaurantName]);
   const [params] = useSearchParams();
   const token = params.get('token') || '';
   const [busy, setBusy] = useState(false);
