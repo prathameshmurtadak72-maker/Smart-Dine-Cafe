@@ -4,7 +4,11 @@ import { Link } from 'react-router-dom';
 import { api } from '../../services/api/client.js';
 
 export default function AuthPage({ register }) {
-  const restaurantName = localStorage.getItem('restaurant-name') || 'YOUR RESTAURANT';
+  const [loginRestaurantName, setLoginRestaurantName] = useState(() => {
+    const saved = localStorage.getItem('restaurant-name') || '';
+    return ['YOUR RESTAURANT', 'Your Restaurant'].includes(saved) ? '' : saved;
+  });
+  const restaurantName = loginRestaurantName.trim() || 'YOUR RESTAURANT';
   useEffect(() => { document.title = restaurantName; }, [restaurantName]);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -85,7 +89,8 @@ export default function AuthPage({ register }) {
                 name="restaurantDisplayName"
                 type="text"
                 placeholder="Enter your restaurant name"
-                defaultValue={localStorage.getItem('restaurant-name') && !['YOUR RESTAURANT', 'Your Restaurant'].includes(localStorage.getItem('restaurant-name')) ? localStorage.getItem('restaurant-name') : ''}
+                value={loginRestaurantName}
+                onChange={event => setLoginRestaurantName(event.target.value)}
                 autoComplete="organization"
                 required
               />
