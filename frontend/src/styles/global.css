@@ -3547,7 +3547,6 @@ img {
 /* Orders view: put search/filters and order count controls above the order cards. */
 .owner-view-orders > .orders-dashboard-section { display: block; }
 .owner-view-orders > .orders-dashboard-section > :not(.order-management-toolbar):not(.order-filter-count):not(.orders-panel-controls):not(.orders-viewport) { display: none !important; }
-.owner-view-orders > .orders-dashboard-section > .order-management-toolbar,
 .owner-view-orders > .orders-dashboard-section > .order-filter-count,
 .owner-view-orders > .orders-dashboard-section > .orders-panel-controls,
 .owner-view-orders > .orders-dashboard-section > .orders-viewport { display: block !important; }
