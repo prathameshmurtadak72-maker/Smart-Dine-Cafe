@@ -3536,7 +3536,7 @@ img {
   animation-delay: -6s;
 }
 .owner-content > .owner-section { display: none; }
-.owner-view-overview > .orders-dashboard-section { display: block; }
+.owner-view-overview > #overview { display: block; }
 .owner-view-orders > .orders-dashboard-section { display: block; }
 .owner-view-overview .customer-search-section { display: none; }
 .owner-view-customers > .orders-dashboard-section { display: block; }
@@ -4157,4 +4157,40 @@ body:has(.owner-dashboard) {
     animation: none !important;
     background-position: 50% 50% !important;
   }
+}
+
+
+/* Dedicated Overview panel summary cards */
+.overview-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.overview-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid rgba(218, 190, 137, .2);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(18,31,35,.5));
+  box-shadow: 0 12px 28px rgba(0,0,0,.12);
+}
+.overview-summary-card span {
+  color: #c9c3b6;
+  font-size: 12px;
+  font-weight: 700;
+}
+.overview-summary-card strong {
+  color: #f1d9a8;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1;
+}
+@media (max-width: 760px) {
+  .overview-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .overview-summary-grid { grid-template-columns: 1fr; }
 }
