@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { api } from '../../services/api/client.js';
+import { useRestaurantBranding } from '../../hooks/useRestaurantBranding.js';
 
 function readRole() {
   try {
@@ -17,6 +18,7 @@ const formatINR = value => new Intl.NumberFormat('en-IN', {
 }).format(Number(value) || 0);
 
 export default function StaffPortal() {
+  const restaurantName = useRestaurantBranding();
   const role = readRole();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -74,7 +76,7 @@ export default function StaffPortal() {
   return (
     <main className="owner-dashboard">
       <header className="owner-header">
-        <div><h1>{title}</h1><p>Restaurant staff workspace · {role}</p></div>
+        <div><h1>{title}</h1><p>{restaurantName} · Staff workspace · {role}</p></div>
         <Link to="/change-password" className="owner-kitchen-link">Change Password</Link>
         <button type="button" onClick={() => { sessionStorage.clear(); location.assign('/login'); }}>Sign out</button>
       </header>
