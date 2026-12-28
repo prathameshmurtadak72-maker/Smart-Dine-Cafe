@@ -6284,3 +6284,60 @@ body:has(.owner-dashboard) {
   }
   .owner-tables-section .table-card::after { display: none; }
 }
+
+
+/* FIX: visible animated lighting INSIDE the Manage Tables content div */
+.owner-tables-section .owner-tables-anchor {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.owner-tables-section .owner-tables-anchor::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: .95;
+  background:
+    radial-gradient(ellipse 42% 58% at 0% 18%, rgba(42, 235, 157, .34), transparent 72%),
+    radial-gradient(ellipse 38% 54% at 100% 78%, rgba(236, 190, 103, .27), transparent 72%),
+    radial-gradient(ellipse 30% 42% at 52% 0%, rgba(50, 158, 218, .14), transparent 75%),
+    linear-gradient(112deg, transparent 20%, rgba(61, 220, 155, .10) 42%, transparent 57%, rgba(232, 190, 107, .10) 78%, transparent 92%);
+  background-size: 170% 170%, 180% 180%, 160% 160%, 220% 220%;
+  filter: blur(16px);
+  animation: manageTablesDivLight 10s ease-in-out infinite alternate;
+}
+.owner-tables-section .owner-tables-anchor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 0%, rgba(189,255,222,.035) 46%, rgba(242,211,153,.075) 50%, transparent 57%);
+  background-size: 240% 100%;
+  animation: manageTablesLightSweep 8s ease-in-out infinite;
+}
+.owner-tables-section .owner-tables-anchor > * {
+  position: relative;
+  z-index: 1;
+}
+@keyframes manageTablesDivLight {
+  0% { background-position: 0% 20%, 100% 80%, 40% 0%, 0% 50%; transform: translate3d(-1%,0,0) scale(.98); }
+  50% { background-position: 75% 65%, 15% 30%, 80% 60%, 100% 45%; }
+  100% { background-position: 100% 90%, 0% 10%, 20% 100%, 25% 60%; transform: translate3d(1%,1%,0) scale(1.03); }
+}
+@keyframes manageTablesLightSweep {
+  0%, 18% { background-position: 180% 0; opacity: .15; }
+  55% { background-position: -30% 0; opacity: .85; }
+  100% { background-position: -180% 0; opacity: .15; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .owner-tables-section .owner-tables-anchor::before,
+  .owner-tables-section .owner-tables-anchor::after {
+    animation: none !important;
+  }
+}
