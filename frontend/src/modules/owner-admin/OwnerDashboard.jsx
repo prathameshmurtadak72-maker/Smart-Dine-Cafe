@@ -737,7 +737,7 @@ export default function OwnerDashboard() {
       <section className="owner-section overview-dashboard-section" id="overview">
         <div className="overview-hero">
           <video className="overview-hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
-            <source src="/videos/overview-cafe.mp4" type="video/mp4" />
+            <source src="/videos/267293.mp4" type="video/mp4" />
           </video>
           <div className="overview-hero-video-overlay" aria-hidden="true" />
           <div className="overview-hero-copy">
