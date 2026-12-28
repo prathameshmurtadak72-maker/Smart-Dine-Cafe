@@ -719,7 +719,8 @@ export default function OwnerDashboard() {
       <div className="owner-workspace">
         <aside className="owner-sidebar" aria-label="Owner dashboard navigation">
           <p className="owner-sidebar-label">WORKSPACE</p>
-          <button type="button" className={`owner-sidebar-link ${activeSection === 'overview' ? 'is-active' : ''}`} onClick={() => setActiveSection('overview')}><span>⌂</span> Overview &amp; Orders</button>
+          <button type="button" className={`owner-sidebar-link ${activeSection === 'overview' ? 'is-active' : ''}`} onClick={() => setActiveSection('overview')}><span>⌂</span> Overview</button>
+          <button type="button" className={`owner-sidebar-link ${activeSection === 'orders' ? 'is-active' : ''}`} onClick={() => setActiveSection('orders')}><span>▤</span> Orders</button>
           <button type="button" className={`owner-sidebar-link ${activeSection === 'menu' ? 'is-active' : ''}`} onClick={() => setActiveSection('menu')}><span>☷</span> Menu Management</button>
           <button type="button" className={`owner-sidebar-link ${activeSection === 'customers' ? 'is-active' : ''}`} onClick={() => setActiveSection('customers')}><span>♙</span> Customers</button>
           <button type="button" className={`owner-sidebar-link ${activeSection === 'tables' ? 'is-active' : ''}`} onClick={() => setActiveSection('tables')}><span>▦</span> Tables &amp; QR Codes</button>
