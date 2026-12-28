@@ -83,7 +83,7 @@ export default function CustomerMenu() {
         }
         return response.json();
       })
-      .then(data => setMenu(data))
+      .then(data => { setMenu(data); document.title = data.restaurantName || 'Your Restaurant'; })
       .catch(err => setError(err.message))
       .finally(() => setLoading(false));
   }, [tableToken]);
@@ -181,7 +181,7 @@ export default function CustomerMenu() {
   const estimatedTax = Number((subtotal * estimatedTaxRate / 100).toFixed(2));
   const estimatedTotal = subtotal + estimatedTax;
   const onlinePaymentUri = onlinePaymentOrder && menu?.upiId
-    ? `upi://pay?pa=${encodeURIComponent(menu.upiId)}&pn=${encodeURIComponent(menu.upiPayeeName || menu.restaurantName)}&am=${Number(onlinePaymentOrder.totalAmount).toFixed(2)}&cu=INR&tn=${encodeURIComponent(`Smart Dine Order ${onlinePaymentOrder.orderNumber || ''}`)}`
+    ? `upi://pay?pa=${encodeURIComponent(menu.upiId)}&pn=${encodeURIComponent(menu.upiPayeeName || menu.restaurantName)}&am=${Number(onlinePaymentOrder.totalAmount).toFixed(2)}&cu=INR&tn=${encodeURIComponent(`${menu.restaurantName} Order ${onlinePaymentOrder.orderNumber || ''}`)}`
     : '';
 
   function updateQuantity(item, change) {
@@ -362,7 +362,7 @@ export default function CustomerMenu() {
   return (
     <main className="customer-menu luxury-customer-menu">
       <header className="customer-header luxury-customer-header">
-        <div className="customer-brand-mark">S</div>
+        <div className="customer-brand-mark">{menu.restaurantName?.trim()?.charAt(0)?.toUpperCase() || 'R'}</div>
         <span className="menu-eyebrow">THE ART OF DINING</span>
         <h1>{menu.restaurantName}</h1>
         <div className="menu-gold-divider">
