@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../../services/api/client.js';
 
 export default function AuthPage({ register }) {
+  const restaurantName = localStorage.getItem('restaurant-name') || 'YOUR RESTAURANT';
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -45,9 +46,9 @@ export default function AuthPage({ register }) {
 
       <section className="auth-card">
         <div className="auth-brand">
-          <div className="auth-brand-icon">S</div>
+          <div className="auth-brand-icon">{restaurantName.trim().charAt(0).toUpperCase()}</div>
           <div>
-            <p className="auth-brand-name">SMART DINE</p>
+            <p className="auth-brand-name">{restaurantName}</p>
             <span className="auth-brand-tagline">
               THE ART OF DINING
             </span>
