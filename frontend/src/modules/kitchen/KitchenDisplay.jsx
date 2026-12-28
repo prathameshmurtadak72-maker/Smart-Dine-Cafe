@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { api } from '../../services/api/client.js';
+import { useRestaurantBranding } from '../../hooks/useRestaurantBranding.js';
 
 const NEXT_KITCHEN_STATUS = {
   PLACED: 'ACCEPTED',
@@ -27,6 +28,7 @@ function formatTime(value) {
 }
 
 export default function KitchenDisplay() {
+  const restaurantName = useRestaurantBranding();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -82,7 +84,7 @@ export default function KitchenDisplay() {
     <main className="kitchen-display">
       <header className="kitchen-header">
         <div>
-          <p className="kitchen-eyebrow">SMART DINE CAFE</p>
+          <p className="kitchen-eyebrow">{restaurantName}</p>
           <h1>Kitchen Display</h1>
           <p>Live order queue · refreshes automatically every 5 seconds</p>
         </div>
