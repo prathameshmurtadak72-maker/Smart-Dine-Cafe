@@ -6210,3 +6210,77 @@ body:has(.owner-dashboard) {
   .owner-tables-section .table-card,
   .owner-tables-section form input { transition: none !important; }
 }
+
+
+/* MANAGE TABLES — animated emerald/champagne light beams */
+.owner-tables-section {
+  background-size: 180% 180% !important;
+  animation: tableBackgroundGlow 14s ease-in-out infinite alternate;
+  box-shadow:
+    0 24px 70px rgba(0,0,0,.25),
+    inset 0 1px 0 rgba(255,255,255,.07),
+    inset 18px 0 42px rgba(37,196,132,.075),
+    inset -18px 0 42px rgba(217,179,105,.07);
+}
+@keyframes tableBackgroundGlow {
+  0% { background-position: 0% 20%; }
+  50% { background-position: 100% 65%; }
+  100% { background-position: 35% 100%; }
+}
+.owner-tables-section::before {
+  opacity: .72;
+  filter: blur(34px);
+  animation: tableAuroraRotate 30s linear infinite, tableAuroraPulse 7s ease-in-out infinite alternate;
+}
+@keyframes tableAuroraPulse {
+  from { opacity: .28; transform: scale(.94) rotate(0deg); }
+  to { opacity: .76; transform: scale(1.08) rotate(8deg); }
+}
+.owner-tables-section .owner-tables-anchor {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+.owner-tables-section .owner-tables-anchor::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -24px -22px;
+  border-radius: 22px;
+  opacity: .8;
+  background:
+    radial-gradient(ellipse 34% 60% at 0% 18%, rgba(42,220,151,.25), transparent 75%),
+    radial-gradient(ellipse 30% 58% at 100% 82%, rgba(235,195,115,.19), transparent 74%),
+    linear-gradient(112deg, transparent 18%, rgba(61,222,157,.075) 38%, transparent 54%, rgba(230,191,113,.06) 72%, transparent 88%);
+  background-size: 180% 180%;
+  filter: blur(18px);
+  animation: tableSideLightFlow 11s ease-in-out infinite alternate;
+}
+@keyframes tableSideLightFlow {
+  0% { background-position: 0% 30%; opacity: .38; transform: translateX(-7px); }
+  50% { background-position: 100% 55%; opacity: .88; }
+  100% { background-position: 25% 100%; opacity: .52; transform: translateX(7px); }
+}
+.owner-tables-section .table-card::after {
+  content: "";
+  position: absolute;
+  top: -55%;
+  bottom: -55%;
+  left: -45%;
+  width: 28%;
+  pointer-events: none;
+  transform: rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(220,255,235,.10), rgba(229,194,125,.13), transparent);
+  filter: blur(8px);
+  transition: left .65s ease;
+}
+.owner-tables-section .table-card:hover::after { left: 125%; }
+@media (prefers-reduced-motion: reduce) {
+  .owner-tables-section,
+  .owner-tables-section::before,
+  .owner-tables-section .owner-tables-anchor::before {
+    animation: none !important;
+  }
+  .owner-tables-section .table-card::after { display: none; }
+}
