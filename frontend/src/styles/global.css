@@ -4910,3 +4910,72 @@ body:has(.owner-dashboard) {
 @media (prefers-reduced-motion: reduce) {
   #overview .overview-hero-video { display: none; }
 }
+
+/* SMART DINE — LIQUID CHROME UNIVERSE */
+#orders.orders-dashboard-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(20, 111, 79, .42), transparent 42%),
+    radial-gradient(ellipse at 86% 78%, rgba(11, 82, 66, .38), transparent 44%),
+    radial-gradient(ellipse at 55% 45%, rgba(5, 35, 30, .82), transparent 68%),
+    linear-gradient(135deg, #020807 0%, #061b17 42%, #03100e 100%) !important;
+  border: 1px solid rgba(190, 158, 94, .34) !important;
+  box-shadow: 0 28px 85px rgba(0, 0, 0, .48),
+              inset 0 1px 0 rgba(255, 255, 255, .07) !important;
+}
+
+#orders.orders-dashboard-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -35%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 22% 42%, rgba(25, 150, 105, .30), transparent 28%),
+    radial-gradient(ellipse at 72% 62%, rgba(14, 103, 84, .30), transparent 32%),
+    conic-gradient(from 30deg at 50% 50%,
+      transparent 0deg,
+      rgba(211, 177, 108, .16) 55deg,
+      transparent 105deg,
+      rgba(28, 160, 112, .18) 190deg,
+      transparent 255deg,
+      rgba(211, 177, 108, .10) 310deg,
+      transparent 360deg);
+  filter: blur(35px) saturate(1.25);
+  transform-origin: center;
+  animation: liquidChromeDrift 26s ease-in-out infinite alternate;
+}
+
+#orders.orders-dashboard-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .30;
+  background:
+    linear-gradient(115deg, transparent 25%, rgba(211,177,108,.10) 47%, transparent 53%),
+    radial-gradient(rgba(225, 213, 181, .38) .6px, transparent .8px);
+  background-size: 240% 100%, 19px 19px;
+  animation: liquidChromeSheen 18s linear infinite;
+}
+
+@keyframes liquidChromeDrift {
+  0% { transform: rotate(-8deg) scale(.96) translate3d(-2%, 1%, 0); }
+  50% { transform: rotate(8deg) scale(1.04) translate3d(2%, -1%, 0); }
+  100% { transform: rotate(15deg) scale(1.08) translate3d(-1%, 2%, 0); }
+}
+
+@keyframes liquidChromeSheen {
+  from { background-position: 100% 0, 0 0; }
+  to { background-position: -100% 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #orders.orders-dashboard-section::before,
+  #orders.orders-dashboard-section::after {
+    animation: none !important;
+  }
+}
