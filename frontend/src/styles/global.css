@@ -5476,3 +5476,94 @@ body:has(.owner-dashboard) {
     transition: none !important;
   }
 }
+
+
+/* ORDER INSIGHTS — FINAL CARD SIZE / ALIGNMENT TUNING */
+#orders .insight-summary-grid,
+#orders .insight-ranking-grid {
+  width: 100%;
+  align-items: stretch;
+}
+
+#orders .insight-summary-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 18px;
+}
+
+#orders .insight-stat-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 106px;
+  height: 106px;
+  padding: 17px 20px !important;
+  gap: 10px;
+}
+
+#orders .insight-stat-card strong {
+  font-size: clamp(25px, 2.1vw, 32px) !important;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+#orders .insight-ranking-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+#orders .insight-ranking-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 228px;
+  padding: 21px 23px !important;
+}
+
+#orders .insight-ranking-card > p {
+  margin-bottom: 13px !important;
+}
+
+#orders .insight-row {
+  min-height: 49px;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  #orders .insight-stat-card {
+    min-height: 100px;
+    height: 100px;
+    padding: 15px 16px !important;
+  }
+  #orders .insight-ranking-card {
+    min-height: 216px;
+    padding: 19px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  #orders .insight-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #orders .insight-ranking-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #orders .insight-ranking-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  #orders .insight-summary-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  #orders .insight-stat-card {
+    height: 92px;
+    min-height: 92px;
+    padding: 14px 16px !important;
+  }
+  #orders .insight-ranking-card {
+    padding: 16px !important;
+  }
+}
