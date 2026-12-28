@@ -1,10 +1,11 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../../services/api/client.js';
 
 export default function AuthPage({ register }) {
   const restaurantName = localStorage.getItem('restaurant-name') || 'YOUR RESTAURANT';
+  useEffect(() => { document.title = restaurantName; }, [restaurantName]);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
