@@ -17,6 +17,8 @@ export default function AuthPage({ register }) {
     try {
       const formData = new FormData(e.currentTarget);
       const body = Object.fromEntries(formData);
+      const enteredRestaurantName = String(body.restaurantDisplayName || '').trim();
+      delete body.restaurantDisplayName;
 
       const data = await api(
         register ? '/auth/register' : '/auth/login',
@@ -28,6 +30,9 @@ export default function AuthPage({ register }) {
       }
 
       sessionStorage.setItem('token', data.accessToken);
+      if (!register && enteredRestaurantName) {
+        localStorage.setItem('restaurant-name', enteredRestaurantName);
+      }
       const payload = data.accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
       const claims = JSON.parse(decodeURIComponent(Array.from(atob(payload), c =>
         '%' + c.charCodeAt(0).toString(16).padStart(2, '0')).join('')));
@@ -73,6 +78,20 @@ export default function AuthPage({ register }) {
         </div>
 
         <form className="auth-form" onSubmit={submit}>
+          {!register && (
+            <label>
+              Restaurant / Cafe name
+              <input
+                name="restaurantDisplayName"
+                type="text"
+                placeholder="Enter your restaurant name"
+                defaultValue={localStorage.getItem('restaurant-name') && !['YOUR RESTAURANT', 'Your Restaurant'].includes(localStorage.getItem('restaurant-name')) ? localStorage.getItem('restaurant-name') : ''}
+                autoComplete="organization"
+                required
+              />
+            </label>
+          )}
+
           {register && (
             <label>
               Restaurant name
