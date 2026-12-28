@@ -4911,41 +4911,47 @@ body:has(.owner-dashboard) {
   #overview .overview-hero-video { display: none; }
 }
 
-/* SMART DINE — LIQUID CHROME UNIVERSE */
+/* SMART DINE — LIQUID CHROME UNIVERSE
+   Responsive background for the full Orders section.
+   It scales with the real container (no fixed 1311x786 crop).
+   All dashboard content stays above these decorative layers. */
 #orders.orders-dashboard-section {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 18% 12%, rgba(20, 111, 79, .42), transparent 42%),
-    radial-gradient(ellipse at 86% 78%, rgba(11, 82, 66, .38), transparent 44%),
-    radial-gradient(ellipse at 55% 45%, rgba(5, 35, 30, .82), transparent 68%),
-    linear-gradient(135deg, #020807 0%, #061b17 42%, #03100e 100%) !important;
-  border: 1px solid rgba(190, 158, 94, .34) !important;
+    radial-gradient(ellipse at 8% 12%, rgba(18, 145, 101, .34), transparent 36%),
+    radial-gradient(ellipse at 92% 84%, rgba(9, 111, 91, .32), transparent 40%),
+    radial-gradient(ellipse at 50% 48%, rgba(3, 24, 21, .72), transparent 70%),
+    linear-gradient(132deg, #020706 0%, #061d17 38%, #03100e 72%, #020807 100%) !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  border: 1px solid rgba(211, 177, 108, .42) !important;
   box-shadow: 0 28px 85px rgba(0, 0, 0, .48),
-              inset 0 1px 0 rgba(255, 255, 255, .07) !important;
+              inset 0 1px 0 rgba(255, 255, 255, .08) !important;
 }
 
 #orders.orders-dashboard-section::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -35%;
+  inset: -42% -28%;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 22% 42%, rgba(25, 150, 105, .30), transparent 28%),
-    radial-gradient(ellipse at 72% 62%, rgba(14, 103, 84, .30), transparent 32%),
-    conic-gradient(from 30deg at 50% 50%,
+    radial-gradient(ellipse at 18% 38%, rgba(18, 164, 112, .42), transparent 26%),
+    radial-gradient(ellipse at 78% 58%, rgba(11, 120, 96, .36), transparent 29%),
+    radial-gradient(ellipse at 48% 12%, rgba(207, 168, 96, .22), transparent 25%),
+    conic-gradient(from 28deg at 50% 50%,
       transparent 0deg,
-      rgba(211, 177, 108, .16) 55deg,
-      transparent 105deg,
-      rgba(28, 160, 112, .18) 190deg,
-      transparent 255deg,
-      rgba(211, 177, 108, .10) 310deg,
+      rgba(222, 185, 111, .24) 42deg,
+      transparent 88deg,
+      rgba(27, 174, 121, .25) 166deg,
+      transparent 224deg,
+      rgba(222, 185, 111, .17) 292deg,
       transparent 360deg);
-  filter: blur(35px) saturate(1.25);
+  filter: blur(30px) saturate(1.42);
   transform-origin: center;
-  animation: liquidChromeDrift 26s ease-in-out infinite alternate;
+  animation: liquidChromeDrift 24s ease-in-out infinite alternate;
 }
 
 #orders.orders-dashboard-section::after {
@@ -4954,23 +4960,24 @@ body:has(.owner-dashboard) {
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  opacity: .30;
+  opacity: .38;
   background:
-    linear-gradient(115deg, transparent 25%, rgba(211,177,108,.10) 47%, transparent 53%),
-    radial-gradient(rgba(225, 213, 181, .38) .6px, transparent .8px);
-  background-size: 240% 100%, 19px 19px;
-  animation: liquidChromeSheen 18s linear infinite;
+    linear-gradient(118deg, transparent 18%, rgba(31, 189, 133, .08) 37%, rgba(232, 196, 125, .18) 49%, transparent 57%),
+    linear-gradient(302deg, transparent 28%, rgba(18, 125, 96, .12) 44%, transparent 58%),
+    radial-gradient(rgba(235, 220, 185, .48) .65px, transparent .9px);
+  background-size: 220% 100%, 180% 100%, 21px 21px;
+  animation: liquidChromeSheen 17s linear infinite;
 }
 
 @keyframes liquidChromeDrift {
-  0% { transform: rotate(-8deg) scale(.96) translate3d(-2%, 1%, 0); }
-  50% { transform: rotate(8deg) scale(1.04) translate3d(2%, -1%, 0); }
-  100% { transform: rotate(15deg) scale(1.08) translate3d(-1%, 2%, 0); }
+  0% { transform: rotate(-7deg) scale(.98) translate3d(-2%, 1%, 0); }
+  50% { transform: rotate(7deg) scale(1.05) translate3d(2%, -1%, 0); }
+  100% { transform: rotate(13deg) scale(1.09) translate3d(-1%, 2%, 0); }
 }
 
 @keyframes liquidChromeSheen {
-  from { background-position: 100% 0, 0 0; }
-  to { background-position: -100% 0, 0 0; }
+  from { background-position: 100% 0, 0 0, 0 0; }
+  to { background-position: -120% 0, 100% 0, 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
