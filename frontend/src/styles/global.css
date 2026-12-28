@@ -4231,7 +4231,7 @@ body:has(.owner-dashboard) {
 #orders.orders-dashboard-section::before {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: -55% -25%;
   pointer-events: none;
   background: conic-gradient(from 0deg, transparent 0 27%, rgba(210,177,107,.13) 33%, transparent 39% 61%, rgba(37,151,105,.12) 68%, transparent 74% 100%);
@@ -4241,7 +4241,7 @@ body:has(.owner-dashboard) {
 #orders.orders-dashboard-section::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0;
   pointer-events: none;
   opacity: .25;
@@ -5063,5 +5063,92 @@ body:has(.owner-dashboard) {
   #orders .analytics-card {
     backdrop-filter: blur(9px);
     -webkit-backdrop-filter: blur(9px);
+  }
+}
+
+
+/* ORDERS DASHBOARD — VISIBLE CINEMATIC SIDE LIGHTING */
+#orders.orders-dashboard-section {
+  isolation: isolate;
+  border-color: rgba(226, 196, 132, .58) !important;
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.48),
+    0 0 0 1px rgba(91,190,139,.10),
+    0 0 34px rgba(28,155,105,.16),
+    inset 0 1px 0 rgba(255,255,255,.10),
+    inset 0 0 72px rgba(19,133,91,.13) !important;
+}
+
+/* Keep the animated light layers visible above the panel background,
+   while every real dashboard section stays safely above the effects. */
+#orders.orders-dashboard-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+#orders.orders-dashboard-section::before {
+  inset: -24% -18%;
+  background:
+    radial-gradient(ellipse at 0% 48%, rgba(34,220,145,.42), transparent 27%),
+    radial-gradient(ellipse at 100% 52%, rgba(26,183,143,.36), transparent 29%),
+    radial-gradient(ellipse at 50% 0%, rgba(238,199,119,.26), transparent 28%),
+    radial-gradient(ellipse at 50% 100%, rgba(15,135,103,.30), transparent 35%),
+    conic-gradient(from 20deg at 50% 50%,
+      transparent 0deg,
+      rgba(236,198,125,.20) 38deg,
+      transparent 78deg,
+      rgba(38,208,142,.24) 145deg,
+      transparent 205deg,
+      rgba(230,188,109,.18) 280deg,
+      transparent 360deg);
+  filter: blur(26px) saturate(1.55);
+  animation: ordersSideLightFlow 18s ease-in-out infinite alternate;
+}
+
+#orders.orders-dashboard-section::after {
+  opacity: .62;
+  background:
+    linear-gradient(90deg,
+      rgba(41,210,145,.18) 0%,
+      transparent 9%,
+      transparent 38%,
+      rgba(239,203,132,.10) 50%,
+      transparent 62%,
+      transparent 91%,
+      rgba(41,210,145,.17) 100%),
+    linear-gradient(115deg,
+      transparent 14%,
+      rgba(43,205,143,.10) 32%,
+      rgba(238,199,124,.20) 48%,
+      transparent 58%),
+    radial-gradient(rgba(242,225,188,.58) .75px, transparent 1px);
+  background-size: 100% 100%, 240% 100%, 24px 24px;
+  animation: ordersEdgeShimmer 13s linear infinite;
+}
+
+@keyframes ordersSideLightFlow {
+  0% { transform: translate3d(-2%, 0, 0) scale(.98) rotate(-4deg); }
+  50% { transform: translate3d(2%, -1%, 0) scale(1.05) rotate(3deg); }
+  100% { transform: translate3d(-1%, 1%, 0) scale(1.08) rotate(7deg); }
+}
+
+@keyframes ordersEdgeShimmer {
+  from { background-position: 0 0, 100% 0, 0 0; }
+  to { background-position: 0 0, -140% 0, 0 0; }
+}
+
+@media (max-width: 640px) {
+  #orders.orders-dashboard-section::before {
+    filter: blur(20px) saturate(1.35);
+  }
+  #orders.orders-dashboard-section::after {
+    opacity: .42;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #orders.orders-dashboard-section::before,
+  #orders.orders-dashboard-section::after {
+    animation: none !important;
   }
 }
