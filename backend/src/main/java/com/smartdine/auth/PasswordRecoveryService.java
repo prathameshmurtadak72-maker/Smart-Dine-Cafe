@@ -60,6 +60,9 @@ public class PasswordRecoveryService {
                 .ifPresent(user -> {
                     String token = newToken();
                     String hash = sha256(token);
+                    String restaurantName = jdbc.queryForList(
+                            "SELECT name FROM restaurants WHERE id = ?", String.class, user.getRestaurantId())
+                            .stream().findFirst().orElse("Your Restaurant");
                     jdbc.update("DELETE FROM password_reset_tokens WHERE user_id = ? AND used_at IS NULL",
                             user.getId());
                     jdbc.update("INSERT INTO password_reset_tokens (id, user_id, token_hash, expires_at) " +
@@ -69,8 +72,8 @@ public class PasswordRecoveryService {
                         SimpleMailMessage message = new SimpleMailMessage();
                         message.setFrom(fromAddress);
                         message.setTo(user.getEmail());
-                        message.setSubject("Smart Dine Cafe account recovery");
-                        message.setText("A password reset was requested for your Smart Dine Cafe owner account. " +
+                        message.setSubject(restaurantName + " account recovery");
+                        message.setText("A password reset was requested for your " + restaurantName + " account. " +
                                 "Open this link within 15 minutes to set a new password: " +
                                 frontendUrl + "/reset-password?token=" + token +
                                 "\n\nIf you did not request this, ignore this email. Your password will not change.");
