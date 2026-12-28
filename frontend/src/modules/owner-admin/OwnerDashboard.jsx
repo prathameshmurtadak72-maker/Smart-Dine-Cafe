@@ -734,6 +734,33 @@ export default function OwnerDashboard() {
         <div className={`owner-content owner-view-${activeSection}`}>
       {error && <p role="alert">{error}</p>}
 
+      <section className="owner-section overview-dashboard-section" id="overview">
+        <div className="section-heading">
+          <div>
+            <h2>Overview</h2>
+            <p>Quick summary of your cafe activity.</p>
+          </div>
+        </div>
+        <div className="overview-summary-grid">
+          <article className="overview-summary-card">
+            <span>Total Orders</span>
+            <strong>{orders === null ? '—' : orders.length}</strong>
+          </article>
+          <article className="overview-summary-card">
+            <span>Pending Orders</span>
+            <strong>{orders === null ? '—' : orders.filter(order => order.status === 'PLACED').length}</strong>
+          </article>
+          <article className="overview-summary-card">
+            <span>Preparing Orders</span>
+            <strong>{orders === null ? '—' : orders.filter(order => order.status === 'PREPARING').length}</strong>
+          </article>
+          <article className="overview-summary-card">
+            <span>Menu Categories</span>
+            <strong>{menuCategories.length}</strong>
+          </article>
+        </div>
+      </section>
+
       <section className="owner-section orders-dashboard-section" id="orders">
         <div className="section-heading">
           <div>
