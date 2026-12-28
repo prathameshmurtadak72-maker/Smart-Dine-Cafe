@@ -4986,3 +4986,82 @@ body:has(.owner-dashboard) {
     animation: none !important;
   }
 }
+
+/* SMART DINE - TRANSPARENT EMERALD GLASS PANELS */
+#orders .summary-card,
+#orders .revenue-analytics,
+#orders .analytics-card,
+#orders .order-insights {
+  background: linear-gradient(135deg, rgba(7,37,27,.72), rgba(5,24,20,.58)) !important;
+  border: 1px solid rgba(207,177,112,.38) !important;
+  box-shadow: 0 14px 34px rgba(0,0,0,.22),
+              inset 0 1px 0 rgba(255,255,255,.09) !important;
+  backdrop-filter: blur(13px) saturate(140%);
+  -webkit-backdrop-filter: blur(13px) saturate(140%);
+}
+
+#orders .summary-card {
+  border-radius: 17px !important;
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease !important;
+}
+
+#orders .summary-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(224,190,121,.75) !important;
+  box-shadow: 0 18px 38px rgba(0,0,0,.28),
+              0 0 18px rgba(38,155,105,.14) !important;
+}
+
+#orders .summary-card span {
+  color: #c6d9ce !important;
+  font-weight: 700 !important;
+}
+
+#orders .summary-card strong {
+  color: #f0d69c !important;
+  text-shadow: 0 2px 14px rgba(220,181,105,.2);
+}
+
+#orders .revenue-analytics,
+#orders .order-insights {
+  border-radius: 22px !important;
+  padding: clamp(18px,2.2vw,28px) !important;
+}
+
+#orders .analytics-heading h2,
+#orders .analytics-card h3 {
+  color: #f3e6c8 !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,.25);
+}
+
+#orders .analytics-heading > span,
+#orders .analytics-card p {
+  color: #c1d1c8 !important;
+}
+
+#orders .analytics-card {
+  border-radius: 18px !important;
+  padding: 22px !important;
+}
+
+#orders .revenue-bar-item > strong { color: #e9cf97 !important; }
+#orders .revenue-bar-item > span { color: #c7d6cd !important; }
+
+#orders .revenue-bar-track {
+  background: rgba(218,235,224,.13) !important;
+  border: 1px solid rgba(204,220,207,.14);
+  border-radius: 12px !important;
+}
+
+#orders .revenue-bar {
+  border-radius: 10px !important;
+  box-shadow: 0 0 14px rgba(199,165,99,.18);
+}
+
+@media (max-width: 640px) {
+  #orders .summary-card,
+  #orders .analytics-card {
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+  }
+}
