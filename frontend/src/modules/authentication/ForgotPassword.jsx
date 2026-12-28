@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../../services/api/client.js';
 
 export default function ForgotPassword() {
   const restaurantName = localStorage.getItem('restaurant-name') || 'YOUR RESTAURANT';
+  useEffect(() => { document.title = restaurantName; }, [restaurantName]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [sent, setSent] = useState(false);
