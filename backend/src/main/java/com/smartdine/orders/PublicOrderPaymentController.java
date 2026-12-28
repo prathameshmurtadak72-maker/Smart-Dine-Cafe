@@ -54,7 +54,7 @@ public class PublicOrderPaymentController {
         }
         String amount = order.getTotalAmount().setScale(2, RoundingMode.HALF_UP).toPlainString();
         String payee = URLEncoder.encode(restaurant.getUpiPayeeName(), StandardCharsets.UTF_8);
-        String note = URLEncoder.encode("Smart Dine Order " + order.getOrderNumber(), StandardCharsets.UTF_8);
+        String note = URLEncoder.encode(restaurant.getName() + " Order " + order.getOrderNumber(), StandardCharsets.UTF_8);
         String uri = "upi://pay?pa=" + URLEncoder.encode(restaurant.getUpiId(), StandardCharsets.UTF_8)
                 + "&pn=" + payee + "&am=" + amount + "&cu=INR&tn=" + note;
         return ResponseEntity.ok().contentType(MediaType.IMAGE_PNG)
