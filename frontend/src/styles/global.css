@@ -3536,8 +3536,16 @@ img {
   animation-delay: -6s;
 }
 .owner-content > .owner-section { display: none; }
+/* Overview owns all order-search, filters and analytics above the cards. */
 .owner-view-overview > #overview { display: block; }
+.owner-view-overview > .orders-dashboard-section { display: block; }
+.owner-view-overview .orders-viewport { display: none !important; }
+
+/* Orders is a focused card-only view; keep the card list and its wrapper visible. */
 .owner-view-orders > .orders-dashboard-section { display: block; }
+.owner-view-orders > .orders-dashboard-section > :not(:has(.orders-viewport)) { display: none !important; }
+.owner-view-orders > .orders-dashboard-section > :has(.orders-viewport) { display: block; }
+.owner-view-orders .orders-viewport { display: block !important; }
 .owner-view-overview .customer-search-section { display: none; }
 .owner-view-customers > .orders-dashboard-section { display: block; }
 .owner-view-customers .orders-dashboard-section > :not(.customer-search-section) { display: none !important; }
