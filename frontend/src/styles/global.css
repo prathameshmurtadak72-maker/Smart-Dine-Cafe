@@ -6998,3 +6998,74 @@ body:has(.owner-dashboard) {
 @keyframes menuContentReveal{from{opacity:0;transform:translateY(13px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:760px){.menu-management-section{padding:15px!important;background-attachment:scroll!important}.menu-management-section .menu-category-accordion-heading{align-items:flex-start;flex-direction:column}.menu-management-section .menu-category-tabs{margin-top:16px!important}.menu-management-section .menu-category-tab{min-height:46px!important}.menu-management-section .menu-product-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr))!important}}
 @media(prefers-reduced-motion:reduce){.menu-management-section,.menu-management-section *,.menu-management-section:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* MENU MANAGEMENT — transparent glass + normal card sizing refinement */
+.menu-management-section .menu-admin-form{
+  background:linear-gradient(145deg,rgba(0,35,25,.43),rgba(0,15,12,.36))!important;
+  border-color:rgba(242,211,151,.30)!important;
+  backdrop-filter:blur(9px)!important;
+  -webkit-backdrop-filter:blur(9px)!important;
+}
+.menu-management-section .menu-category-accordion{
+  background:linear-gradient(140deg,rgba(0,35,25,.43),rgba(0,14,11,.34))!important;
+  border-color:rgba(242,211,151,.32)!important;
+  backdrop-filter:blur(9px)!important;
+  -webkit-backdrop-filter:blur(9px)!important;
+}
+.menu-management-section .menu-category-content{
+  background:linear-gradient(135deg,rgba(0,22,16,.36),rgba(0,13,10,.29))!important;
+  backdrop-filter:blur(8px)!important;
+  -webkit-backdrop-filter:blur(8px)!important;
+}
+.menu-management-section .menu-product-grid{
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr))!important;
+  gap:14px!important;
+}
+.menu-management-section .menu-product-grid .menu-product-row{
+  background:linear-gradient(145deg,rgba(0,46,33,.55),rgba(0,18,14,.48))!important;
+  border-color:rgba(235,203,139,.30)!important;
+  border-radius:15px!important;
+  box-shadow:0 9px 22px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.10)!important;
+  backdrop-filter:blur(8px)!important;
+  -webkit-backdrop-filter:blur(8px)!important;
+  animation:menuCardSoftEnter .55s cubic-bezier(.2,.8,.2,1) both!important;
+}
+.menu-management-section .menu-product-grid .menu-product-row:nth-child(2){animation-delay:.06s!important}
+.menu-management-section .menu-product-grid .menu-product-row:nth-child(3){animation-delay:.12s!important}
+.menu-management-section .menu-product-grid .menu-product-row:nth-child(4){animation-delay:.18s!important}
+.menu-management-section .menu-product-grid .menu-product-row:nth-child(5){animation-delay:.24s!important}
+.menu-management-section .menu-product-grid .menu-product-row:nth-child(6){animation-delay:.30s!important}
+.menu-management-section .menu-product-grid .menu-product-row:hover{
+  transform:translateY(-4px)!important;
+  border-color:rgba(255,223,157,.72)!important;
+  box-shadow:0 15px 28px rgba(0,0,0,.27),0 0 17px rgba(35,220,145,.12)!important;
+}
+.menu-management-section .menu-product-image-wrap{
+  height:clamp(125px,12vw,150px)!important;
+}
+.menu-management-section .menu-product-grid .menu-admin-item-info{
+  padding:11px 13px 3px!important;
+}
+.menu-management-section .menu-product-grid .menu-admin-item-info strong{
+  font-size:16px!important;
+}
+.menu-management-section .menu-product-grid .menu-admin-actions{
+  padding:9px 12px 12px!important;
+}
+.menu-management-section .menu-category-tab{
+  background:linear-gradient(145deg,rgba(0,40,29,.48),rgba(0,18,14,.40))!important;
+  backdrop-filter:blur(8px)!important;
+  -webkit-backdrop-filter:blur(8px)!important;
+}
+@keyframes menuCardSoftEnter{
+  from{opacity:0;transform:translateY(10px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:760px){
+  .menu-management-section .menu-product-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr))!important}
+  .menu-management-section .menu-product-image-wrap{height:120px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .menu-management-section .menu-product-grid .menu-product-row{animation:none!important}
+}
