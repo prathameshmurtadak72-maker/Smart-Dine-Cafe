@@ -7325,3 +7325,22 @@ body:has(.owner-dashboard) {
   }
 }
 
+/* MENU MANAGEMENT — lift form action buttons for cleaner alignment */
+.menu-management-section .menu-admin-form .menu-admin-actions{
+  position:relative!important;
+  align-self:start!important;
+  justify-self:start!important;
+  margin-top:-12px!important;
+  transform:translateY(-5px)!important;
+  z-index:2!important;
+}
+.menu-management-section .menu-admin-form .menu-admin-actions button{
+  align-self:center!important;
+}
+@media(max-width:760px){
+  .menu-management-section .menu-admin-form .menu-admin-actions{
+    margin-top:-8px!important;
+    transform:translateY(-3px)!important;
+  }
+}
+
