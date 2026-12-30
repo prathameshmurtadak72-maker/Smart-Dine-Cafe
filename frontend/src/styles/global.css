@@ -8076,3 +8076,203 @@ body:has(.owner-dashboard) {
   backdrop-filter: blur(9px) saturate(125%);
   -webkit-backdrop-filter: blur(9px) saturate(125%);
 }
+
+
+/* =========================================================
+   CUSTOMER SEARCH & ORDER HISTORY — PREMIUM GLASS + MOTION
+   Scoped to the customer search panel; leaves other analytics untouched.
+========================================================= */
+.orders-dashboard-section .customer-search-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 26px;
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid rgba(222, 195, 133, .42);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(55, 181, 126, .18), transparent 48%),
+    linear-gradient(135deg, rgba(3, 43, 32, .78), rgba(2, 28, 22, .88));
+  box-shadow: 0 20px 48px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255,255,255,.09);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  animation: customerPanelEnter .7s cubic-bezier(.2,.8,.2,1) both;
+}
+.orders-dashboard-section .customer-search-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(112deg, transparent 20%, rgba(255,255,255,.045) 48%, transparent 76%),
+    radial-gradient(circle at 92% 10%, rgba(224, 190, 119, .13), transparent 27%);
+  background-size: 220% 100%, cover;
+  animation: customerPanelSheen 11s ease-in-out infinite alternate;
+}
+.orders-dashboard-section .customer-search-section > * {
+  position: relative;
+  z-index: 1;
+}
+.orders-dashboard-section .customer-search-section .analytics-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.orders-dashboard-section .customer-search-section .analytics-heading h2 {
+  margin: 0;
+  color: #f2d79e;
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  text-shadow: 0 2px 16px rgba(0,0,0,.32);
+}
+.orders-dashboard-section .customer-search-section .analytics-heading span {
+  color: rgba(239, 246, 239, .82);
+  font-size: 13px;
+  font-weight: 550;
+}
+.orders-dashboard-section .customer-search-form {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid rgba(255,255,255,.58);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(250, 252, 248, .97), rgba(235, 244, 237, .94));
+  box-shadow: 0 12px 28px rgba(0,0,0,.16), inset 0 1px 0 #fff;
+  animation: customerFormEnter .75s .1s cubic-bezier(.2,.8,.2,1) both;
+}
+.orders-dashboard-section .customer-search-form input[type="search"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0 17px;
+  border: 1px solid rgba(28, 75, 54, .2);
+  border-radius: 12px;
+  outline: none;
+  background: rgba(255,255,255,.96);
+  color: #153c2c;
+  font-size: 15px;
+  font-weight: 550;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.035);
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.orders-dashboard-section .customer-search-form input[type="search"]::placeholder {
+  color: #7c8981;
+  opacity: 1;
+}
+.orders-dashboard-section .customer-search-form input[type="search"]:focus {
+  border-color: #b99450;
+  box-shadow: 0 0 0 4px rgba(185,148,80,.17), 0 7px 18px rgba(0,0,0,.08);
+  transform: translateY(-1px);
+}
+.orders-dashboard-section .customer-search-form button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 50px;
+  padding: 0 21px;
+  border: 1px solid rgba(218, 190, 132, .48);
+  border-radius: 12px;
+  background: linear-gradient(120deg, #126447, #218568);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .005em;
+  box-shadow: 0 8px 18px rgba(12, 83, 59, .2), inset 0 1px 0 rgba(255,255,255,.16);
+  transition: transform .24s ease, box-shadow .24s ease, filter .24s ease;
+}
+.orders-dashboard-section .customer-search-form button::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 18%, rgba(255,255,255,.22) 48%, transparent 76%);
+  transform: translateX(-130%);
+  transition: transform .65s ease;
+}
+.orders-dashboard-section .customer-search-form button:hover::after {
+  transform: translateX(130%);
+}
+.orders-dashboard-section .customer-search-form button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow: 0 12px 23px rgba(12, 83, 59, .27), 0 0 16px rgba(67, 197, 143, .16);
+}
+.orders-dashboard-section .customer-search-form button:active {
+  transform: translateY(-1px) scale(.985);
+}
+.orders-dashboard-section .customer-search-form .filter-clear-button {
+  border-color: rgba(36, 83, 59, .14);
+  background: linear-gradient(135deg, #f4f6ef, #e5ede4);
+  color: #174b36;
+  box-shadow: 0 7px 16px rgba(0,0,0,.09), inset 0 1px 0 #fff;
+}
+.orders-dashboard-section .customer-search-form .filter-clear-button:hover {
+  background: linear-gradient(135deg, #fff8e9, #e8f1e8);
+  box-shadow: 0 10px 20px rgba(0,0,0,.13), 0 0 12px rgba(220,190,128,.15);
+}
+.orders-dashboard-section .customer-search-form button:disabled {
+  cursor: wait;
+  opacity: .68;
+  transform: none;
+}
+.orders-dashboard-section .customer-search-results {
+  margin-top: 18px;
+  animation: customerResultsReveal .45s ease both;
+}
+.orders-dashboard-section .customer-search-error {
+  color: #ffd1c8;
+}
+@keyframes customerPanelEnter {
+  from { opacity: 0; transform: translateY(16px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes customerFormEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes customerPanelSheen {
+  from { background-position: 0% 50%, center; opacity: .55; }
+  to { background-position: 100% 50%, center; opacity: 1; }
+}
+@keyframes customerResultsReveal {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 700px) {
+  .orders-dashboard-section .customer-search-section {
+    padding: 18px 14px;
+    border-radius: 18px;
+  }
+  .orders-dashboard-section .customer-search-form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 9px;
+    padding: 11px;
+  }
+  .orders-dashboard-section .customer-search-form input[type="search"] {
+    grid-column: 1 / -1;
+  }
+  .orders-dashboard-section .customer-search-form button {
+    width: 100%;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orders-dashboard-section .customer-search-section,
+  .orders-dashboard-section .customer-search-section::before,
+  .orders-dashboard-section .customer-search-form,
+  .orders-dashboard-section .customer-search-results {
+    animation: none !important;
+  }
+  .orders-dashboard-section .customer-search-form input,
+  .orders-dashboard-section .customer-search-form button {
+    transition: none !important;
+  }
+}
