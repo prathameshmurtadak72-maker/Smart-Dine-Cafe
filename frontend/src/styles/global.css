@@ -7344,3 +7344,16 @@ body:has(.owner-dashboard) {
   }
 }
 
+/* MENU MANAGEMENT — center form action buttons within their card layout */
+.menu-management-section .menu-admin-form .menu-admin-actions{
+  position:static!important;
+  align-self:center!important;
+  justify-self:center!important;
+  margin:0!important;
+  transform:none!important;
+  z-index:2!important;
+}
+.menu-management-section .menu-admin-form .menu-admin-actions button{
+  align-self:center!important;
+}
+
