@@ -7137,3 +7137,113 @@ body:has(.owner-dashboard) {
   }
 }
 
+/* MENU MANAGEMENT — tighter Edit Food Item + Browse Categories layout */
+.menu-management-section .menu-admin-grid{
+  max-width:1080px!important;
+  gap:13px!important;
+  margin-top:14px!important;
+}
+.menu-management-section .menu-admin-form:nth-child(2){
+  padding:15px!important;
+  gap:8px 10px!important;
+}
+.menu-management-section .menu-admin-form:nth-child(2) h3{
+  margin-bottom:7px!important;
+  padding-bottom:8px!important;
+  font-size:21px!important;
+}
+.menu-management-section .menu-admin-form:nth-child(2)>label{
+  gap:5px!important;
+  margin-bottom:7px!important;
+  font-size:10px!important;
+}
+.menu-management-section .menu-admin-form:nth-child(2) input:not([type=checkbox]):not([type=file]),
+.menu-management-section .menu-admin-form:nth-child(2) select,
+.menu-management-section .menu-admin-form:nth-child(2) textarea{
+  min-height:36px!important;
+  padding:7px 10px!important;
+  font-size:12px!important;
+}
+.menu-management-section .menu-admin-form:nth-child(2) textarea{
+  min-height:48px!important;
+}
+.menu-management-section .menu-admin-form:nth-child(2) .menu-upload-hint{
+  margin-top:-4px!important;
+  font-size:9px!important;
+}
+.menu-management-section .menu-admin-form:nth-child(2) .menu-admin-checks{
+  gap:9px!important;
+  padding:8px 10px!important;
+}
+.menu-management-section .menu-admin-form .menu-admin-actions,
+.menu-management-section .menu-category-content-heading .menu-category-actions{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  white-space:nowrap!important;
+}
+.menu-management-section .menu-admin-form .menu-admin-actions button,
+.menu-management-section .menu-category-content-heading .menu-category-actions button{
+  flex:0 0 auto!important;
+  min-height:35px!important;
+  padding:7px 12px!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+.menu-management-section .menu-category-accordion{
+  margin-top:13px!important;
+  padding:16px 18px!important;
+  border-radius:17px!important;
+}
+.menu-management-section .menu-category-accordion-heading h3{
+  font-size:clamp(19px,1.8vw,23px)!important;
+  margin-bottom:4px!important;
+}
+.menu-management-section .menu-category-accordion-heading p{
+  font-size:11px!important;
+  line-height:1.4!important;
+}
+.menu-management-section .menu-category-accordion-heading>span{
+  padding:6px 10px!important;
+  font-size:10px!important;
+}
+.menu-management-section .menu-category-tabs{
+  gap:8px!important;
+  margin:13px 0 11px!important;
+  padding:4px 2px 8px!important;
+}
+.menu-management-section .menu-category-tab{
+  min-height:41px!important;
+  padding:6px 12px 6px 8px!important;
+  border-radius:11px!important;
+  font-size:11px!important;
+}
+.menu-management-section .menu-category-tab img,
+.menu-management-section .menu-category-tab-mark{
+  width:25px!important;
+  height:25px!important;
+  flex-basis:25px!important;
+}
+.menu-management-section .menu-category-content{
+  padding:13px!important;
+  border-radius:14px!important;
+}
+.menu-management-section .menu-category-content-heading h4{
+  font-size:clamp(19px,1.8vw,24px)!important;
+}
+.menu-management-section .menu-category-content-heading p{
+  font-size:11px!important;
+}
+@media(max-width:760px){
+  .menu-management-section .menu-admin-form .menu-admin-actions,
+  .menu-management-section .menu-category-content-heading .menu-category-actions{
+    flex-wrap:nowrap!important;
+    overflow-x:auto!important;
+    max-width:100%!important;
+    padding-bottom:2px!important;
+  }
+  .menu-management-section .menu-category-accordion{padding:13px!important}
+}
+
