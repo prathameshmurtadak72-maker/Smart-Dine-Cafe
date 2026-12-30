@@ -7381,3 +7381,11 @@ body:has(.owner-dashboard) {
   }
 }
 
+/* MENU MANAGEMENT — add breathing room before Browse Menu Categories */
+.menu-management-section .menu-category-accordion{
+  margin-top:26px!important;
+}
+.menu-management-section .menu-admin-grid{
+  margin-bottom:0!important;
+}
+
