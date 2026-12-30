@@ -8902,3 +8902,78 @@ body:has(.owner-dashboard) {
     transition: none !important;
   }
 }
+
+
+/* EXTRA COMPACT MAIN ORDER CARDS — REDUCE OUTER DIV SIZE */
+.orders-dashboard-section .orders-viewport .orders-list {
+  gap: 11px !important;
+  align-items: stretch !important;
+}
+.orders-dashboard-section .orders-viewport .orders-list > .order-card {
+  padding: 11px !important;
+  gap: 5px !important;
+  border-radius: 13px !important;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-top {
+  padding-bottom: 7px !important;
+  gap: 8px !important;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-top h3 {
+  margin-bottom: 3px !important;
+  font-size: 14px !important;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-date {
+  font-size: 10px !important;
+}
+.orders-dashboard-section .orders-viewport .order-card > p {
+  margin: 0 !important;
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-items {
+  flex: 0 1 auto !important;
+  min-height: 0 !important;
+  margin-top: 3px !important;
+  padding: 8px !important;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-items > strong {
+  margin-bottom: 3px !important;
+  font-size: 9px !important;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-items .order-item {
+  padding: 4px 0 !important;
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-total {
+  padding-top: 7px !important;
+  font-size: 11px !important;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-total strong {
+  font-size: 15px !important;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-print-action,
+.orders-dashboard-section .orders-viewport .order-card .order-actions {
+  gap: 6px !important;
+  margin-top: 7px !important;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-print-action button,
+.orders-dashboard-section .orders-viewport .order-card .order-actions button,
+.orders-dashboard-section .orders-viewport .order-card .payment-confirm-button {
+  min-height: 32px !important;
+  padding: 6px 9px !important;
+  font-size: 10px !important;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-tax-editor {
+  margin-top: 5px !important;
+  padding: 8px !important;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-tax-editor input {
+  min-height: 30px !important;
+  padding: 5px 8px !important;
+}
+@media (max-width: 760px) {
+  .orders-dashboard-section .orders-viewport .orders-list > .order-card {
+    padding: 11px !important;
+  }
+}
