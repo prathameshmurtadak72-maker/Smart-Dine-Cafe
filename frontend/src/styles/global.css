@@ -7975,3 +7975,79 @@ body:has(.owner-dashboard) {
     animation: none !important;
   }
 }
+
+
+/* =========================================================
+   REVENUE ANALYTICS — OPTIONAL BACKGROUND IMAGE LAYER
+   Add future image at frontend/public/images/revenue-analytics-bg.jpg
+   Then set --revenue-analytics-image to url('/images/revenue-analytics-bg.jpg').
+========================================================= */
+.orders-dashboard-section .revenue-analytics {
+  --revenue-analytics-image: none;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(125deg, rgba(3, 35, 26, .83), rgba(5, 57, 41, .78)),
+    var(--revenue-analytics-image),
+    radial-gradient(ellipse at 8% 0%, rgba(64, 194, 137, .18), transparent 48%),
+    linear-gradient(145deg, rgba(7, 54, 40, .96), rgba(3, 31, 24, .96));
+  background-position: center, center, center, center;
+  background-size: cover, cover, cover, cover;
+  background-repeat: no-repeat;
+  border: 1px solid rgba(218, 195, 139, .28);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255,255,255,.09);
+}
+.orders-dashboard-section .revenue-analytics::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(223, 190, 119, .15), transparent 28%),
+    linear-gradient(115deg, transparent 15%, rgba(255,255,255,.035) 48%, transparent 78%);
+  background-size: cover, 220% 100%;
+  animation: revenueAnalyticsLightSweep 12s ease-in-out infinite alternate;
+}
+.orders-dashboard-section .revenue-analytics > * {
+  position: relative;
+  z-index: 1;
+}
+.orders-dashboard-section .revenue-analytics .analytics-heading h2 {
+  color: #f7edda;
+  text-shadow: 0 2px 18px rgba(0,0,0,.22);
+}
+.orders-dashboard-section .revenue-analytics .analytics-heading span {
+  color: rgba(235, 242, 232, .76);
+}
+.orders-dashboard-section .revenue-analytics .analytics-card {
+  border: 1px solid rgba(225, 231, 214, .2);
+  background: linear-gradient(145deg, rgba(244, 250, 242, .13), rgba(226, 239, 227, .065));
+  box-shadow: 0 12px 28px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.09);
+  backdrop-filter: blur(13px) saturate(130%);
+  -webkit-backdrop-filter: blur(13px) saturate(130%);
+}
+.orders-dashboard-section .revenue-analytics .analytics-card h3 {
+  color: #f0d8a2;
+}
+.orders-dashboard-section .revenue-analytics .analytics-card > p,
+.orders-dashboard-section .revenue-analytics .revenue-bar-item > span {
+  color: rgba(233, 241, 231, .72);
+}
+.orders-dashboard-section .revenue-analytics .revenue-bar-item strong {
+  color: #fff4dc;
+}
+.orders-dashboard-section .revenue-analytics .revenue-bar-track {
+  background: rgba(0, 28, 21, .52);
+  border: 1px solid rgba(226, 236, 222, .12);
+}
+@keyframes revenueAnalyticsLightSweep {
+  from { opacity: .55; background-position: center, 0% 50%; }
+  to { opacity: 1; background-position: center, 100% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orders-dashboard-section .revenue-analytics::before {
+    animation: none !important;
+  }
+}
