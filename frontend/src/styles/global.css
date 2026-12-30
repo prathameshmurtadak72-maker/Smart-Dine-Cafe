@@ -7394,3 +7394,359 @@ body:has(.owner-dashboard) {
   margin-top:40px!important;
 }
 
+
+
+/* =========================================================
+   ORDER DASHBOARD — MULTI-LAYER LUXURY MOTION UPDATE
+   CSS-only visual enhancement; existing order logic untouched.
+========================================================= */
+.orders-dashboard-section {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(105, 174, 139, .34);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(46, 170, 119, .19), transparent 34%),
+    radial-gradient(ellipse at 100% 18%, rgba(214, 177, 104, .13), transparent 30%),
+    linear-gradient(145deg, rgba(5, 45, 34, .97), rgba(8, 64, 47, .94) 48%, rgba(4, 37, 30, .98));
+  box-shadow: 0 24px 60px rgba(3, 31, 24, .23), inset 0 1px 0 rgba(255,255,255,.09);
+  color: #eef8f0;
+  animation: orderSectionArrive .75s cubic-bezier(.2,.75,.25,1) both;
+}
+.orders-dashboard-section::before {
+  height: 3px;
+  background: linear-gradient(90deg, #2fc58c, #e2c17e, #7bd7b0, #2fc58c);
+  background-size: 220% 100%;
+  animation: orderTopFlow 7s linear infinite;
+}
+.orders-dashboard-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 360px;
+  height: 360px;
+  right: -180px;
+  top: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(65, 191, 137, .13), transparent 68%);
+  filter: blur(8px);
+  pointer-events: none;
+  animation: orderAmbientDrift 13s ease-in-out infinite alternate;
+}
+.orders-dashboard-section > .section-heading {
+  border-bottom-color: rgba(208, 231, 214, .16);
+}
+.orders-dashboard-section > .section-heading h2,
+.orders-dashboard-section .analytics-heading h2,
+.orders-dashboard-section .customer-search-section h2,
+.orders-dashboard-section .order-insights h2 {
+  color: #f5edda;
+  text-shadow: 0 2px 18px rgba(216, 185, 116, .12);
+}
+.orders-dashboard-section > .section-heading h2::after {
+  background: linear-gradient(90deg, #d9b977, #56c997, transparent);
+  animation: orderUnderlineGlow 3.8s ease-in-out infinite alternate;
+}
+.orders-dashboard-section > .section-heading p,
+.orders-dashboard-section .analytics-heading > span,
+.orders-dashboard-section .order-filter-count {
+  color: rgba(226, 240, 229, .72);
+}
+
+/* Summary tiles: staggered entrance + soft floating glow */
+.orders-dashboard-section .order-summary {
+  gap: 15px;
+}
+.orders-dashboard-section .summary-card {
+  overflow: hidden;
+  border: 1px solid rgba(194, 224, 202, .2);
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.045));
+  box-shadow: 0 12px 28px rgba(0,0,0,.13), inset 0 1px 0 rgba(255,255,255,.10);
+  backdrop-filter: blur(13px);
+  animation: orderTileEnter .7s cubic-bezier(.2,.8,.2,1) both, orderTileFloat 6s ease-in-out 1s infinite;
+}
+.orders-dashboard-section .summary-card:nth-child(2) { animation-delay: .12s, 1.12s; }
+.orders-dashboard-section .summary-card:nth-child(3) { animation-delay: .24s, 1.24s; }
+.orders-dashboard-section .summary-card::before {
+  width: 3px;
+  background: linear-gradient(180deg, #e6c987, #48c894);
+  box-shadow: 0 0 14px rgba(75, 211, 151, .28);
+}
+.orders-dashboard-section .summary-card span { color: rgba(225, 239, 228, .72); }
+.orders-dashboard-section .summary-card strong {
+  color: #f2d99f;
+  text-shadow: 0 0 20px rgba(226, 190, 113, .14);
+}
+.orders-dashboard-section .summary-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  border-color: rgba(226, 194, 129, .56);
+  box-shadow: 0 18px 38px rgba(0,0,0,.2), 0 0 22px rgba(58, 196, 137, .12);
+}
+
+/* Analytics and insight panels */
+.orders-dashboard-section .revenue-analytics,
+.orders-dashboard-section .order-insights,
+.orders-dashboard-section .customer-search-section {
+  border: 1px solid rgba(190, 220, 198, .19);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.035));
+  box-shadow: 0 13px 30px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter: blur(12px);
+  animation: orderPanelReveal .8s ease both;
+}
+.orders-dashboard-section .analytics-card,
+.orders-dashboard-section .insight-ranking-card,
+.orders-dashboard-section .insight-stat-card,
+.orders-dashboard-section .customer-search-order,
+.orders-dashboard-section .customer-profile-card {
+  border: 1px solid rgba(196, 224, 202, .18);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(12, 78, 57, .78), rgba(5, 49, 38, .86));
+  box-shadow: 0 8px 22px rgba(0,0,0,.13), inset 0 1px 0 rgba(255,255,255,.06);
+  color: #eaf5ed;
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+.orders-dashboard-section .analytics-card:hover,
+.orders-dashboard-section .insight-ranking-card:hover,
+.orders-dashboard-section .customer-search-order:hover,
+.orders-dashboard-section .customer-profile-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(224, 190, 117, .48);
+  box-shadow: 0 16px 30px rgba(0,0,0,.2), 0 0 20px rgba(52, 188, 130, .1);
+}
+.orders-dashboard-section .analytics-card h3,
+.orders-dashboard-section .insight-ranking-card h3,
+.orders-dashboard-section .customer-search-order strong,
+.orders-dashboard-section .customer-profile-card strong {
+  color: #f0d8a2;
+}
+.orders-dashboard-section .analytics-card > p,
+.orders-dashboard-section .insight-stat-card span,
+.orders-dashboard-section .customer-search-order p,
+.orders-dashboard-section .customer-profile-card p {
+  color: rgba(226, 240, 229, .72);
+}
+.orders-dashboard-section .insight-stat-card strong,
+.orders-dashboard-section .insight-row strong {
+  color: #9fe3bd;
+}
+.orders-dashboard-section .revenue-bar-track {
+  border-color: rgba(213, 232, 216, .12);
+  background: rgba(1, 31, 24, .55);
+}
+.orders-dashboard-section .revenue-bar.daily-bar,
+.orders-dashboard-section .revenue-bar.weekly-bar {
+  background-size: 180% 100%;
+  animation: orderBarShimmer 5s linear infinite;
+}
+
+/* Filter/search controls: glass focus + animated action buttons */
+.orders-dashboard-section .order-management-toolbar,
+.orders-dashboard-section .orders-panel-controls {
+  border: 1px solid rgba(195, 223, 201, .2);
+  border-radius: 14px;
+  background: rgba(2, 39, 30, .58);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.055);
+  backdrop-filter: blur(10px);
+}
+.orders-dashboard-section .order-management-toolbar input,
+.orders-dashboard-section .order-management-toolbar select,
+.orders-dashboard-section .customer-search-form input {
+  border: 1px solid rgba(191, 222, 199, .22);
+  border-radius: 10px;
+  background: rgba(247, 252, 247, .96);
+  color: #173b2d;
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.orders-dashboard-section .order-management-toolbar input:focus,
+.orders-dashboard-section .order-management-toolbar select:focus,
+.orders-dashboard-section .customer-search-form input:focus {
+  border-color: #d9b977;
+  box-shadow: 0 0 0 3px rgba(217, 185, 119, .16), 0 0 18px rgba(58, 190, 133, .12);
+  transform: translateY(-1px);
+}
+.orders-dashboard-section .order-management-toolbar button,
+.orders-dashboard-section .orders-toggle-button,
+.orders-dashboard-section .customer-search-form button {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(226, 194, 129, .3);
+  background: linear-gradient(115deg, #147b58, #0a503c 55%, #167b59);
+  background-size: 200% 100%;
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(0,0,0,.15);
+  transition: transform .25s ease, box-shadow .25s ease, background-position .4s ease;
+}
+.orders-dashboard-section .order-management-toolbar button:hover,
+.orders-dashboard-section .orders-toggle-button:hover,
+.orders-dashboard-section .customer-search-form button:hover {
+  transform: translateY(-2px);
+  background-position: 100% 0;
+  box-shadow: 0 10px 22px rgba(0,0,0,.22), 0 0 17px rgba(57, 194, 137, .18);
+}
+
+/* Order cards: staggered entry, interactive lift and clear readable content */
+.orders-dashboard-section .orders-list {
+  gap: 15px;
+}
+.orders-dashboard-section .order-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(188, 219, 196, .22);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(52, 157, 111, .12), transparent 42%),
+    linear-gradient(145deg, rgba(10, 73, 53, .97), rgba(4, 43, 33, .98));
+  box-shadow: 0 10px 25px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.055);
+  animation: orderCardFloatIn .65s cubic-bezier(.2,.75,.25,1) both;
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+.orders-dashboard-section .order-card:nth-child(2n) { animation-delay: .1s; }
+.orders-dashboard-section .order-card:nth-child(3n) { animation-delay: .18s; }
+.orders-dashboard-section .order-card:hover {
+  transform: translateY(-5px) scale(1.008);
+  border-color: rgba(225, 194, 129, .56);
+  box-shadow: 0 20px 38px rgba(0,0,0,.25), 0 0 22px rgba(45, 184, 126, .12);
+}
+.orders-dashboard-section .order-top h3 { color: #f6edda; }
+.orders-dashboard-section .order-date,
+.orders-dashboard-section .order-card > p { color: rgba(229, 241, 231, .76); }
+.orders-dashboard-section .order-items {
+  border: 1px solid rgba(202, 229, 207, .13);
+  background: rgba(0, 27, 21, .42);
+}
+.orders-dashboard-section .order-item { color: rgba(235, 244, 236, .83); }
+.orders-dashboard-section .order-item strong { color: #a8e7c2; }
+.orders-dashboard-section .order-total {
+  border-top-color: rgba(212, 232, 215, .17);
+  color: rgba(230, 241, 232, .78);
+}
+.orders-dashboard-section .order-total strong { color: #f1d69c; }
+.orders-dashboard-section .customer-note {
+  border-left-color: #d9b977;
+  background: rgba(205, 164, 83, .12);
+  color: #f0dfb9;
+}
+.orders-dashboard-section .status-badge {
+  animation: orderBadgeBreathe 3.5s ease-in-out infinite;
+}
+.orders-dashboard-section .order-card-new {
+  border-color: rgba(89, 226, 163, .78);
+  box-shadow: 0 0 0 1px rgba(89,226,163,.13), 0 12px 30px rgba(0,0,0,.22);
+  animation: orderCardFloatIn .65s ease both, newOrderGlow 2.8s ease-in-out 1s infinite;
+}
+.orders-dashboard-section .new-order-badge {
+  animation: newOrderBadgePulse 1.8s ease-in-out infinite;
+}
+
+/* Billing / tax / action controls */
+.orders-dashboard-section .order-tax-editor {
+  border-color: rgba(204, 227, 208, .14);
+}
+.orders-dashboard-section .order-tax-editor input {
+  border-color: rgba(205, 228, 211, .22);
+  background: rgba(1, 35, 27, .8);
+  color: #f2f7ef;
+}
+.orders-dashboard-section .order-tax-preview { color: rgba(226, 240, 229, .7); }
+.orders-dashboard-section .payment-confirm-button,
+.orders-dashboard-section .order-print-action button,
+.orders-dashboard-section .order-actions button {
+  border: 1px solid rgba(226, 194, 129, .32);
+  border-radius: 9px;
+  background: linear-gradient(120deg, #167c59, #0b503c);
+  color: #fff;
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+.orders-dashboard-section .payment-confirm-button:hover,
+.orders-dashboard-section .order-print-action button:hover,
+.orders-dashboard-section .order-actions button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+  box-shadow: 0 8px 18px rgba(0,0,0,.22), 0 0 14px rgba(52, 194, 136, .16);
+}
+.orders-dashboard-section .order-actions .cancel-button {
+  border-color: rgba(235, 132, 119, .35);
+  background: linear-gradient(120deg, rgba(147, 55, 48, .85), rgba(102, 38, 35, .9));
+  color: #ffe0d9;
+}
+.orders-dashboard-section .order-print-action,
+.orders-dashboard-section .order-actions {
+  border-top-color: rgba(210, 230, 214, .13);
+}
+.orders-dashboard-section .customer-search-form label,
+.orders-dashboard-section .order-tax-editor label {
+  color: #e4c98f;
+}
+
+/* Motion keyframes */
+@keyframes orderSectionArrive {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes orderTopFlow {
+  from { background-position: 0% 50%; }
+  to { background-position: 220% 50%; }
+}
+@keyframes orderAmbientDrift {
+  from { transform: translate3d(0, -8px, 0) scale(.92); opacity: .55; }
+  to { transform: translate3d(-42px, 34px, 0) scale(1.12); opacity: 1; }
+}
+@keyframes orderUnderlineGlow {
+  from { width: 42px; opacity: .7; }
+  to { width: 92px; opacity: 1; }
+}
+@keyframes orderTileEnter {
+  from { opacity: 0; transform: translateY(18px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes orderTileFloat {
+  0%, 100% { box-shadow: 0 12px 28px rgba(0,0,0,.13), inset 0 1px 0 rgba(255,255,255,.10); }
+  50% { box-shadow: 0 16px 32px rgba(0,0,0,.17), 0 0 18px rgba(55, 190, 132, .08), inset 0 1px 0 rgba(255,255,255,.10); }
+}
+@keyframes orderPanelReveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes orderCardFloatIn {
+  from { opacity: 0; transform: translateY(15px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes orderBadgeBreathe {
+  0%, 100% { box-shadow: 0 0 0 rgba(224, 190, 117, 0); }
+  50% { box-shadow: 0 0 13px rgba(224, 190, 117, .16); }
+}
+@keyframes newOrderGlow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(89,226,163,.1), 0 12px 30px rgba(0,0,0,.2); }
+  50% { box-shadow: 0 0 0 1px rgba(89,226,163,.26), 0 0 24px rgba(54,211,145,.19), 0 12px 30px rgba(0,0,0,.2); }
+}
+@keyframes newOrderBadgePulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(58, 205, 143, .28); }
+  50% { transform: scale(1.045); box-shadow: 0 0 0 6px rgba(58, 205, 143, 0); }
+}
+@keyframes orderBarShimmer {
+  from { background-position: 0% 50%; }
+  to { background-position: 180% 50%; }
+}
+@media (max-width: 760px) {
+  .orders-dashboard-section .order-summary { grid-template-columns: 1fr; }
+  .orders-dashboard-section .summary-card { min-height: 88px; }
+  .orders-dashboard-section .order-card { padding: 14px; }
+  .orders-dashboard-section .order-management-toolbar { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orders-dashboard-section,
+  .orders-dashboard-section::before,
+  .orders-dashboard-section::after,
+  .orders-dashboard-section .summary-card,
+  .orders-dashboard-section .revenue-analytics,
+  .orders-dashboard-section .order-insights,
+  .orders-dashboard-section .customer-search-section,
+  .orders-dashboard-section .order-card,
+  .orders-dashboard-section .status-badge,
+  .orders-dashboard-section .new-order-badge,
+  .orders-dashboard-section .revenue-bar.daily-bar,
+  .orders-dashboard-section .revenue-bar.weekly-bar {
+    animation: none !important;
+  }
+}
