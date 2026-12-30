@@ -8361,3 +8361,53 @@ body:has(.owner-dashboard) {
     animation: none !important;
   }
 }
+
+
+/* CUSTOMER SEARCH & ORDER HISTORY — LUXURY SECTION CONTAINER */
+.orders-dashboard-section .customer-search-section {
+  border: 1px solid rgba(229, 199, 137, .58);
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(44, 174, 119, .25), transparent 38%),
+    radial-gradient(ellipse at 88% 92%, rgba(190, 145, 68, .16), transparent 40%),
+    linear-gradient(128deg, rgba(3, 35, 27, .97), rgba(8, 74, 53, .94) 48%, rgba(19, 48, 38, .98));
+  background-size: 150% 150%, 150% 150%, 100% 100%;
+  box-shadow:
+    0 22px 52px rgba(0,0,0,.3),
+    0 0 0 1px rgba(227,194,126,.08),
+    inset 0 1px 0 rgba(255,245,215,.16),
+    inset 0 -28px 55px rgba(0,0,0,.12);
+  animation: customerPanelEnter .7s cubic-bezier(.2,.8,.2,1) both,
+    customerContainerAura 9s ease-in-out infinite alternate;
+}
+.orders-dashboard-section .customer-search-section::before {
+  background:
+    linear-gradient(112deg, transparent 15%, rgba(255,255,255,.055) 46%, transparent 75%),
+    radial-gradient(circle at 90% 12%, rgba(239, 204, 132, .2), transparent 27%),
+    radial-gradient(circle at 8% 95%, rgba(41, 191, 126, .12), transparent 32%);
+  background-size: 240% 100%, 100% 100%, 100% 100%;
+  animation: customerPanelSheen 12s ease-in-out infinite alternate;
+}
+.orders-dashboard-section .customer-search-section .analytics-heading h2 {
+  color: #f3d9a4;
+  text-shadow: 0 2px 16px rgba(0,0,0,.42), 0 0 18px rgba(221,184,111,.12);
+}
+.orders-dashboard-section .customer-search-section .analytics-heading span {
+  color: rgba(230, 242, 229, .82);
+}
+@keyframes customerContainerAura {
+  0% {
+    background-position: 0% 0%, 100% 100%, center;
+    border-color: rgba(229, 199, 137, .42);
+    box-shadow: 0 22px 52px rgba(0,0,0,.3), 0 0 13px rgba(39,159,108,.07), inset 0 1px 0 rgba(255,245,215,.14);
+  }
+  100% {
+    background-position: 100% 80%, 0% 20%, center;
+    border-color: rgba(235, 207, 151, .72);
+    box-shadow: 0 25px 58px rgba(0,0,0,.34), 0 0 24px rgba(39,159,108,.14), 0 0 15px rgba(224,190,119,.08), inset 0 1px 0 rgba(255,245,215,.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orders-dashboard-section .customer-search-section {
+    animation: none !important;
+  }
+}
