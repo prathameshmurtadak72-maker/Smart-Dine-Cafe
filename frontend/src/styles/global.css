@@ -8764,3 +8764,141 @@ body:has(.owner-dashboard) {
   color: #171b17 !important;
   font-weight: 900 !important;
 }
+
+
+/* MAIN ORDERS DASHBOARD — COMPACT, EQUAL-SIZED, HIGH-CONTRAST CARDS */
+.orders-dashboard-section .orders-viewport .orders-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 14px;
+}
+.orders-dashboard-section .orders-viewport .orders-list > .order-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px;
+  gap: 8px;
+  border: 1px solid rgba(222, 190, 119, .55);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(52, 165, 116, .18), transparent 42%),
+    linear-gradient(140deg, rgba(7, 61, 45, .98), rgba(3, 39, 31, .99));
+  box-shadow: 0 12px 28px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,239,204,.12);
+  color: #f4efdf;
+  animation: mainOrderCardAppear .48s ease both;
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+.orders-dashboard-section .orders-viewport .orders-list > .order-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(242, 211, 151, .82);
+  box-shadow: 0 17px 34px rgba(0,0,0,.26), 0 0 17px rgba(48,169,116,.13);
+}
+.orders-dashboard-section .orders-viewport .order-card .order-top {
+  padding-bottom: 10px;
+  border-bottom-color: rgba(230,203,151,.25);
+}
+.orders-dashboard-section .orders-viewport .order-card .order-top h3 {
+  color: #f3d79f !important;
+  font-size: 16px;
+  font-weight: 850;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-date {
+  color: #d5e6d9 !important;
+  font-weight: 650;
+}
+.orders-dashboard-section .orders-viewport .order-card > p {
+  margin: 2px 0;
+  color: #e8eee3 !important;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.orders-dashboard-section .orders-viewport .order-card > p strong {
+  color: #f0d49a !important;
+  font-weight: 850;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-items {
+  flex: 1 1 auto;
+  min-height: 72px;
+  margin-top: 6px;
+  padding: 11px;
+  border-radius: 11px;
+  border-color: rgba(222,190,119,.34) !important;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-items > strong {
+  margin-bottom: 6px;
+  color: #f0d49a !important;
+  font-size: 10px;
+  font-weight: 900;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-items .order-item {
+  padding: 6px 0;
+  color: #f2eee1 !important;
+  font-size: 12px;
+  font-weight: 750 !important;
+  line-height: 1.4;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-items .order-item strong {
+  color: #b9edc9 !important;
+  font-weight: 900 !important;
+}
+.orders-dashboard-section .orders-viewport .order-card .customer-note {
+  margin: 5px 0;
+  padding: 9px 11px;
+  color: #f2e7cb !important;
+  font-weight: 650;
+  background: rgba(191,151,79,.13);
+}
+.orders-dashboard-section .orders-viewport .order-card .order-payment-summary,
+.orders-dashboard-section .orders-viewport .order-card .order-tax-preview {
+  color: #e9eee1 !important;
+  font-size: 11px;
+  font-weight: 700;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-payment-summary strong,
+.orders-dashboard-section .orders-viewport .order-card .order-tax-preview strong {
+  color: #f1d59b !important;
+  font-weight: 900;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-total {
+  margin-top: auto;
+  padding-top: 10px;
+  color: #e9eee1 !important;
+  font-size: 12px;
+  font-weight: 800;
+  border-top-color: rgba(230,203,151,.25);
+}
+.orders-dashboard-section .orders-viewport .order-card .order-total strong {
+  color: #f2d69c !important;
+  font-size: 17px;
+  font-weight: 900;
+}
+.orders-dashboard-section .orders-viewport .order-card button {
+  font-weight: 800;
+}
+@keyframes mainOrderCardAppear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 760px) {
+  .orders-dashboard-section .orders-viewport .orders-list {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+  .orders-dashboard-section .orders-viewport .orders-list > .order-card {
+    height: auto;
+    min-height: 0;
+    padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orders-dashboard-section .orders-viewport .orders-list > .order-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
