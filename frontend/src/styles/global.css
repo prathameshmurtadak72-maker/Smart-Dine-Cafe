@@ -7247,3 +7247,81 @@ body:has(.owner-dashboard) {
   .menu-management-section .menu-category-accordion{padding:13px!important}
 }
 
+/* MENU MANAGEMENT — premium compact photo upload controls */
+.menu-management-section .menu-admin-form label:has(input[type="file"]){
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:7px!important;
+  min-width:0!important;
+  color:#f5e5c1!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  letter-spacing:.065em!important;
+}
+.menu-management-section .menu-admin-form input[type="file"]{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:42px!important;
+  padding:5px!important;
+  overflow:hidden!important;
+  border:1px dashed rgba(229,198,135,.55)!important;
+  border-radius:10px!important;
+  background:rgba(1,20,15,.38)!important;
+  color:rgba(247,238,218,.82)!important;
+  font-family:'DM Sans',Arial,sans-serif!important;
+  font-size:10px!important;
+  line-height:1.5!important;
+  cursor:pointer!important;
+  transition:border-color .25s ease,background .25s ease,box-shadow .25s ease!important;
+}
+.menu-management-section .menu-admin-form input[type="file"]::file-selector-button{
+  min-height:29px!important;
+  margin-right:9px!important;
+  padding:5px 11px!important;
+  border:1px solid rgba(255,225,165,.55)!important;
+  border-radius:7px!important;
+  background:linear-gradient(120deg,#07583f,#0b805b)!important;
+  color:#fff3d5!important;
+  font-family:'DM Sans',Arial,sans-serif!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  letter-spacing:.02em!important;
+  cursor:pointer!important;
+  transition:filter .2s ease,transform .2s ease!important;
+}
+.menu-management-section .menu-admin-form input[type="file"]:hover{
+  border-color:rgba(255,222,157,.9)!important;
+  background:rgba(5,55,39,.5)!important;
+  box-shadow:0 0 0 3px rgba(221,184,111,.09),0 0 16px rgba(35,220,145,.10)!important;
+}
+.menu-management-section .menu-admin-form input[type="file"]::file-selector-button:hover{
+  filter:brightness(1.15)!important;
+  transform:translateY(-1px)!important;
+}
+.menu-management-section .menu-admin-form input[type="file"]:focus-visible{
+  outline:2px solid rgba(238,205,139,.85)!important;
+  outline-offset:3px!important;
+}
+.menu-management-section .menu-admin-form input[type="file"]:disabled{
+  opacity:.55!important;
+  cursor:wait!important;
+}
+.menu-management-section .menu-admin-form label:has(input[type="file"]) + .menu-upload-hint{
+  margin-top:-3px!important;
+  color:rgba(241,229,202,.7)!important;
+  font-size:9px!important;
+  line-height:1.4!important;
+}
+@media(max-width:760px){
+  .menu-management-section .menu-admin-form input[type="file"]{
+    min-height:40px!important;
+    font-size:9px!important;
+  }
+  .menu-management-section .menu-admin-form input[type="file"]::file-selector-button{
+    padding:5px 8px!important;
+    margin-right:6px!important;
+  }
+}
+
