@@ -8649,3 +8649,49 @@ body:has(.owner-dashboard) {
     transition: none !important;
   }
 }
+
+
+/* FINAL READABILITY FIX — ITEM TEXT IN EVERY ORDER CARD */
+#orders .order-card .order-items,
+.orders-dashboard-section .order-card .order-items,
+.orders-dashboard-section .customer-search-order .order-items,
+.orders-dashboard-section .customer-search-results .order-items {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(50, 157, 108, .2), transparent 45%),
+    linear-gradient(135deg, #073d2e, #052c23 72%, #0b4431) !important;
+  border: 1px solid rgba(224, 190, 119, .42) !important;
+  color: #f4ead2 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 239, 204, .1), 0 8px 20px rgba(0,0,0,.14) !important;
+}
+#orders .order-card .order-items > p,
+#orders .order-card .order-items p,
+.orders-dashboard-section .order-card .order-items p,
+.orders-dashboard-section .customer-search-order .order-items p,
+.orders-dashboard-section .customer-search-results .order-items p {
+  color: #f2ead8 !important;
+  opacity: 1 !important;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.65;
+  text-shadow: 0 1px 2px rgba(0,0,0,.24);
+}
+#orders .order-card .order-items > p strong,
+#orders .order-card .order-items p strong,
+.orders-dashboard-section .order-card .order-items p strong,
+.orders-dashboard-section .customer-search-order .order-items p strong,
+.orders-dashboard-section .customer-search-results .order-items p strong {
+  color: #aee5c2 !important;
+}
+#orders .order-card .order-items > strong,
+.orders-dashboard-section .order-card .order-items > strong,
+.orders-dashboard-section .customer-search-order .order-items > strong {
+  color: #f0d39a !important;
+  opacity: 1 !important;
+  letter-spacing: .12em;
+}
+#orders .order-card .order-items p::selection,
+.orders-dashboard-section .order-card .order-items p::selection,
+.orders-dashboard-section .customer-search-order .order-items p::selection {
+  color: #082e23;
+  background: #e8c982;
+}
