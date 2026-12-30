@@ -6827,3 +6827,109 @@ body:has(.owner-dashboard) {
 @keyframes menuCategoryReveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){.menu-management-section{padding:14px;border-radius:18px}.menu-management-section .menu-category-content-heading{align-items:flex-start;flex-direction:column}.menu-management-section .menu-product-image-wrap{height:180px}}
 @media(prefers-reduced-motion:reduce){.menu-management-section:before,.menu-management-section .menu-category-content{animation:none!important}.menu-management-section .menu-category-tab,.menu-management-section .menu-product-row,.menu-management-section .menu-product-image-wrap>img{transition:none!important}}
+
+
+/* MENU MANAGEMENT — sharp emerald marble image and refined motion overrides */
+.menu-management-section {
+  background:
+    linear-gradient(112deg, rgba(0, 19, 14, .48), rgba(0, 31, 22, .38) 48%, rgba(0, 18, 13, .50)),
+    url('/images/9d100b77-a00a-4c80-b03e-e35141e89651.png') center / cover no-repeat,
+    linear-gradient(145deg, #062b20, #031a14) !important;
+  background-blend-mode: normal, normal, normal;
+}
+.menu-management-section::before {
+  filter: none;
+  opacity: .72;
+  animation: menuStudioAmbient 16s ease-in-out infinite alternate;
+}
+.menu-management-section .menu-admin-form,
+.menu-management-section .menu-category-accordion,
+.menu-management-section .menu-category-content {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.menu-management-section .menu-category-tab {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.menu-management-section .menu-category-tab::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -60%;
+  bottom: -60%;
+  left: -85%;
+  width: 42%;
+  transform: rotate(24deg);
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), rgba(255,224,164,.32), transparent);
+  opacity: 0;
+}
+.menu-management-section .menu-category-tab:hover::after {
+  opacity: 1;
+  animation: menuCategoryShine .8s ease-out both;
+}
+.menu-management-section .menu-category-tab.is-active {
+  animation: menuCategorySelected 2.8s ease-in-out infinite;
+}
+.menu-management-section .menu-product-grid .menu-product-row {
+  animation: menuProductEnter .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.menu-management-section .menu-product-grid .menu-product-row:nth-child(2) { animation-delay: .06s; }
+.menu-management-section .menu-product-grid .menu-product-row:nth-child(3) { animation-delay: .12s; }
+.menu-management-section .menu-product-grid .menu-product-row:nth-child(4) { animation-delay: .18s; }
+.menu-management-section .menu-product-grid .menu-product-row:nth-child(5) { animation-delay: .24s; }
+.menu-management-section .menu-product-grid .menu-product-row:nth-child(6) { animation-delay: .30s; }
+.menu-management-section .menu-admin-form {
+  animation: menuFormEnter .65s cubic-bezier(.2,.8,.2,1) both, menuFormAura 7s ease-in-out 1s infinite alternate;
+}
+.menu-management-section .menu-admin-form button {
+  position: relative;
+  overflow: hidden;
+  transition: transform .24s ease, filter .24s ease, box-shadow .24s ease;
+}
+.menu-management-section .menu-admin-form button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+.menu-management-section .menu-admin-form button:active:not(:disabled) {
+  transform: translateY(1px) scale(.98);
+}
+.menu-management-section .menu-admin-form input:focus,
+.menu-management-section .menu-admin-form select:focus,
+.menu-management-section .menu-admin-form textarea:focus {
+  outline: none;
+  border-color: rgba(255,220,145,.9) !important;
+  box-shadow: 0 0 0 3px rgba(239,202,123,.14), 0 0 20px rgba(35,220,145,.18) !important;
+}
+@keyframes menuCategoryShine {
+  from { left: -85%; }
+  to { left: 150%; }
+}
+@keyframes menuCategorySelected {
+  0%, 100% { box-shadow: 0 7px 20px rgba(0,0,0,.24), 0 0 12px rgba(239,197,112,.16), inset 0 1px rgba(255,255,255,.55); }
+  50% { box-shadow: 0 9px 24px rgba(0,0,0,.28), 0 0 22px rgba(239,197,112,.30), inset 0 1px rgba(255,255,255,.62); }
+}
+@keyframes menuProductEnter {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes menuFormEnter {
+  from { opacity: 0; transform: translateY(13px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes menuFormAura {
+  from { box-shadow: 0 12px 28px rgba(0,0,0,.20), 0 0 10px rgba(35,220,145,.07), inset 0 1px rgba(255,255,255,.07); }
+  to { box-shadow: 0 15px 32px rgba(0,0,0,.25), 0 0 21px rgba(35,220,145,.14), inset 0 1px rgba(255,255,255,.11); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-management-section .menu-category-tab.is-active,
+  .menu-management-section .menu-product-grid .menu-product-row,
+  .menu-management-section .menu-admin-form,
+  .menu-management-section .menu-admin-form button,
+  .menu-management-section .menu-category-tab::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
