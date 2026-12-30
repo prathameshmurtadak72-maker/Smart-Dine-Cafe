@@ -7389,3 +7389,8 @@ body:has(.owner-dashboard) {
   margin-bottom:0!important;
 }
 
+/* MENU MANAGEMENT — increase separation before category browser */
+.menu-management-section .menu-category-accordion{
+  margin-top:40px!important;
+}
+
