@@ -6438,3 +6438,67 @@ body:has(.owner-dashboard) {
   .owner-tables-section .owner-tables-anchor::before,
   .owner-tables-section .owner-tables-anchor::after { animation: none !important; }
 }
+
+
+/* SMART DINE — USER PROVIDED TABLE SCENE: CINEMATIC BACKDROP + LIGHT MOTION */
+.owner-tables-section {
+  position: relative;
+  isolation: isolate;
+  background-image:
+    linear-gradient(105deg, rgba(0, 20, 14, .90) 0%, rgba(0, 28, 19, .72) 43%, rgba(0, 20, 14, .82) 100%),
+    url('/images/manage-tables-bg.png'),
+    linear-gradient(145deg, #062b20, #031a14) !important;
+  background-size: cover, cover, cover !important;
+  background-position: center, center 48%, center !important;
+  background-repeat: no-repeat !important;
+}
+.owner-tables-section::before {
+  z-index: 0;
+  opacity: .62;
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(18, 232, 145, .30), transparent 35%),
+    radial-gradient(ellipse at 92% 78%, rgba(255, 193, 85, .24), transparent 34%),
+    linear-gradient(115deg, transparent 30%, rgba(255, 220, 145, .08) 49%, transparent 62%);
+  background-size: 160% 160%, 170% 170%, 240% 100%;
+  animation: manageTablesSceneAura 13s ease-in-out infinite alternate;
+}
+.owner-tables-section .owner-tables-anchor {
+  background: linear-gradient(110deg, rgba(0, 24, 17, .76), rgba(0, 35, 24, .48) 52%, rgba(0, 19, 14, .72));
+  border-color: rgba(241, 205, 121, .42);
+  box-shadow: inset 0 0 52px rgba(26, 204, 130, .12), 0 0 28px rgba(230, 184, 91, .10);
+  backdrop-filter: blur(4px);
+}
+.owner-tables-section .owner-tables-anchor::before {
+  opacity: .75;
+  background:
+    radial-gradient(ellipse 38% 60% at 0% 18%, rgba(22, 238, 151, .28), transparent 72%),
+    radial-gradient(ellipse 34% 58% at 100% 76%, rgba(255, 193, 76, .20), transparent 73%),
+    radial-gradient(ellipse 26% 35% at 55% 0%, rgba(255, 224, 145, .10), transparent 78%);
+  animation: manageTablesDivLight 9s ease-in-out infinite alternate;
+}
+.owner-tables-section .owner-tables-anchor::after {
+  background: linear-gradient(108deg, transparent 0%, rgba(255,226,155,.025) 42%, rgba(255,224,151,.16) 50%, transparent 58%);
+  background-size: 260% 100%;
+  animation: manageTablesLightSweep 7s ease-in-out infinite;
+}
+.owner-tables-section .table-card {
+  background:
+    linear-gradient(110deg, rgba(0, 42, 29, .90), rgba(1, 28, 21, .88)),
+    radial-gradient(ellipse at 0% 50%, rgba(27,202,127,.20), transparent 62%);
+  border-color: rgba(247,211,128,.72);
+  box-shadow: 0 9px 25px rgba(0,0,0,.30), 0 0 15px rgba(255,207,116,.12), inset 0 1px 0 rgba(255,239,190,.25);
+}
+.owner-tables-section .table-card:hover {
+  box-shadow: 0 16px 36px rgba(0,0,0,.38), 0 0 27px rgba(255,204,102,.24), 0 0 20px rgba(36,224,144,.18);
+}
+@keyframes manageTablesSceneAura {
+  0% { background-position: 0% 20%, 100% 80%, 180% 0; transform: scale(1); }
+  50% { background-position: 70% 60%, 20% 35%, 20% 0; }
+  100% { background-position: 100% 90%, 0% 10%, -180% 0; transform: scale(1.035); }
+}
+@media (max-width: 620px) {
+  .owner-tables-section { background-position: center, 56% center, center !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .owner-tables-section::before { animation: none !important; }
+}
