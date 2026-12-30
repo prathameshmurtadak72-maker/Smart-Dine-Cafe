@@ -1518,7 +1518,7 @@ export default function OwnerDashboard() {
 
       <section className="owner-section menu-management-section" id="menu">
         <h2>Menu Management</h2>
-        <p>Manage categories, food names, descriptions, prices and customer QR menu availability.</p>
+        <p></p>
         {menuError && <p role="alert" className="customer-search-error">{menuError}</p>}
         <div className="menu-admin-grid">
           <form className="menu-admin-form" onSubmit={saveMenuCategory}>
