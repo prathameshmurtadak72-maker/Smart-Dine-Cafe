@@ -8977,3 +8977,22 @@ body:has(.owner-dashboard) {
     padding: 11px !important;
   }
 }
+
+
+/* ORDER CARD ACTION BUTTONS — HORIZONTAL ROW */
+.orders-dashboard-section .orders-viewport .order-card .order-print-action,
+.orders-dashboard-section .orders-viewport .order-card .order-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px !important;
+  width: 100%;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-print-action button,
+.orders-dashboard-section .orders-viewport .order-card .order-actions button {
+  flex: 1 1 0;
+  min-width: 115px;
+  width: auto !important;
+  margin: 0 !important;
+}
