@@ -8411,3 +8411,47 @@ body:has(.owner-dashboard) {
     animation: none !important;
   }
 }
+
+
+/* FINAL OVERRIDE — REMOVE THE WHITE CUSTOMER SEARCH OUTER PANEL */
+.orders-dashboard-section section.customer-search-section {
+  color: #f2ead5 !important;
+  border: 1px solid rgba(229, 198, 132, .68) !important;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(52, 184, 126, .24), transparent 42%),
+    radial-gradient(ellipse at 88% 92%, rgba(190, 145, 68, .13), transparent 42%),
+    linear-gradient(130deg, #062e23 0%, #0a513b 48%, #092d24 100%) !important;
+  background-size: 160% 160%, 160% 160%, 100% 100% !important;
+  box-shadow: 0 22px 52px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,239,204,.15), 0 0 22px rgba(42,163,112,.1) !important;
+  animation: customerDeepEmeraldFlow 13s ease-in-out infinite alternate !important;
+}
+.orders-dashboard-section section.customer-search-section::before {
+  background:
+    linear-gradient(112deg, transparent 15%, rgba(255,255,255,.055) 48%, transparent 78%),
+    radial-gradient(circle at 88% 12%, rgba(236, 201, 130, .17), transparent 28%),
+    radial-gradient(circle at 8% 92%, rgba(42, 190, 126, .13), transparent 30%) !important;
+  background-size: 240% 100%, 100% 100%, 100% 100% !important;
+}
+.orders-dashboard-section section.customer-search-section .analytics-heading h2 {
+  color: #f0d49a !important;
+}
+.orders-dashboard-section section.customer-search-section .analytics-heading span {
+  color: rgba(229, 241, 228, .8) !important;
+}
+@keyframes customerDeepEmeraldFlow {
+  0% {
+    background-position: 0% 0%, 100% 100%, center;
+    border-color: rgba(229,198,132,.48);
+    box-shadow: 0 22px 52px rgba(0,0,0,.32), 0 0 12px rgba(42,163,112,.07), inset 0 1px 0 rgba(255,239,204,.13);
+  }
+  100% {
+    background-position: 100% 80%, 0% 20%, center;
+    border-color: rgba(239,211,158,.78);
+    box-shadow: 0 25px 58px rgba(0,0,0,.35), 0 0 25px rgba(42,163,112,.16), 0 0 16px rgba(224,190,119,.1), inset 0 1px 0 rgba(255,239,204,.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orders-dashboard-section section.customer-search-section {
+    animation: none !important;
+  }
+}
