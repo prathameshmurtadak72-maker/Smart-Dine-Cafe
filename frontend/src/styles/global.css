@@ -8573,3 +8573,79 @@ body:has(.owner-dashboard) {
     transition: none !important;
   }
 }
+
+
+/* ALL ORDER ITEM PANELS — SHARED LUXURY EMERALD + CHAMPAGNE STYLE */
+.orders-dashboard-section .order-items,
+.owner-dashboard .order-items {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(222, 190, 119, .34) !important;
+  border-radius: 14px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(46, 157, 108, .18), transparent 44%),
+    linear-gradient(135deg, rgba(7, 55, 41, .96), rgba(2, 34, 27, .98)) !important;
+  box-shadow: 0 9px 22px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,239,204,.1);
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.orders-dashboard-section .order-items::before,
+.owner-dashboard .order-items::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 16%, rgba(255,255,255,.055) 48%, transparent 80%);
+  background-size: 220% 100%;
+  animation: orderItemsLuxurySweep 9s ease-in-out infinite alternate;
+}
+.orders-dashboard-section .order-items:hover,
+.owner-dashboard .order-items:hover {
+  border-color: rgba(239, 211, 158, .62) !important;
+  box-shadow: 0 13px 26px rgba(0,0,0,.22), 0 0 16px rgba(42,157,108,.1), inset 0 1px 0 rgba(255,239,204,.15);
+  transform: translateY(-2px);
+}
+.orders-dashboard-section .order-items > strong,
+.owner-dashboard .order-items > strong {
+  position: relative;
+  color: #e9cb8d !important;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .13em;
+}
+.orders-dashboard-section .order-items p,
+.orders-dashboard-section .order-items .order-item,
+.owner-dashboard .order-items p,
+.owner-dashboard .order-items .order-item {
+  position: relative;
+  color: rgba(239, 243, 230, .88) !important;
+  border-bottom-color: rgba(221, 192, 132, .17) !important;
+  border-top-color: rgba(221, 192, 132, .17) !important;
+}
+.orders-dashboard-section .order-items .order-item strong,
+.orders-dashboard-section .order-items p strong,
+.owner-dashboard .order-items .order-item strong,
+.owner-dashboard .order-items p strong {
+  color: #a9e2bd !important;
+}
+.orders-dashboard-section .customer-search-results .customer-search-order .order-items,
+.owner-dashboard .customer-search-results .customer-search-order .order-items {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(46,157,108,.16), transparent 45%),
+    linear-gradient(135deg, rgba(7,55,41,.96), rgba(2,34,27,.98)) !important;
+}
+@keyframes orderItemsLuxurySweep {
+  from { background-position: -120% 0; opacity: .42; }
+  to { background-position: 120% 0; opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orders-dashboard-section .order-items::before,
+  .owner-dashboard .order-items::before {
+    animation: none !important;
+  }
+  .orders-dashboard-section .order-items,
+  .owner-dashboard .order-items {
+    transition: none !important;
+  }
+}
