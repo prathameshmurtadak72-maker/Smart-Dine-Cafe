@@ -7983,7 +7983,7 @@ body:has(.owner-dashboard) {
    Then set --revenue-analytics-image to url('/images/revenue-analytics-bg.jpg').
 ========================================================= */
 .orders-dashboard-section .revenue-analytics {
-  --revenue-analytics-image: none;
+  --revenue-analytics-image: url('/images/17f3ba6e-2a61-4b25-85e5-7f68988b2f57.webp');
   position: relative;
   isolation: isolate;
   overflow: hidden;
