@@ -8996,3 +8996,34 @@ body:has(.owner-dashboard) {
   width: auto !important;
   margin: 0 !important;
 }
+
+
+/* EMPTY ORDER ITEMS PANEL — DISTINCT PREMIUM AMETHYST + ICE-BLUE TREATMENT */
+.orders-dashboard-section .orders-viewport .order-card .order-items:not(:has(.order-item)) {
+  position: relative;
+  min-height: 64px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(157, 140, 255, .58) !important;
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(102, 210, 255, .22), transparent 48%),
+    linear-gradient(135deg, rgba(48, 39, 105, .96), rgba(20, 48, 83, .98)) !important;
+  box-shadow: inset 0 1px 0 rgba(226, 225, 255, .15), 0 7px 18px rgba(18, 26, 69, .2) !important;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-items:not(:has(.order-item))::after {
+  content: "No items added to this order";
+  display: block;
+  color: #dceeff !important;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .025em;
+  opacity: .92;
+  text-align: center;
+  padding: 2px 0;
+}
+.orders-dashboard-section .orders-viewport .order-card .order-items:not(:has(.order-item)) > strong {
+  color: #d9ccff !important;
+  margin: 0 !important;
+}
