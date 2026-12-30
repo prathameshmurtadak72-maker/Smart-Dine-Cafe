@@ -6787,7 +6787,7 @@ body:has(.owner-dashboard) {
 
 
 /* MENU MANAGEMENT — screenshot-inspired emerald glass category studio */
-.menu-management-section{position:relative;isolation:isolate;overflow:hidden;padding:clamp(18px,2.5vw,30px);border:1px solid rgba(226,194,126,.56);border-radius:25px;color:#f7f3e8;background:linear-gradient(112deg,rgba(0,19,14,.78),rgba(0,31,22,.64) 48%,rgba(0,18,13,.76)),url('/images/menu-management-emerald-bg.jpg') center/cover no-repeat,linear-gradient(145deg,#062b20,#031a14);box-shadow:0 22px 65px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,239,190,.14),0 0 28px rgba(27,205,132,.10)}
+.menu-management-section{position:relative;isolation:isolate;overflow:hidden;padding:clamp(18px,2.5vw,30px);border:1px solid rgba(226,194,126,.56);border-radius:25px;color:#f7f3e8;background:linear-gradient(112deg,rgba(0,19,14,.78),rgba(0,31,22,.64) 48%,rgba(0,18,13,.76)),url('/images/9d100b77-a00a-4c80-b03e-e35141e89651.png') center/cover no-repeat,linear-gradient(145deg,#062b20,#031a14);box-shadow:0 22px 65px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,239,190,.14),0 0 28px rgba(27,205,132,.10)}
 .menu-management-section:before{content:"";position:absolute;z-index:-1;inset:-20%;pointer-events:none;background:radial-gradient(ellipse at 8% 8%,rgba(30,220,145,.18),transparent 38%),radial-gradient(ellipse at 92% 82%,rgba(242,194,103,.17),transparent 40%);filter:blur(22px);animation:menuStudioAmbient 13s ease-in-out infinite alternate}
 .menu-management-section>h2{color:#ffe4a5!important;text-shadow:0 2px 12px rgba(0,0,0,.48),0 0 18px rgba(237,196,112,.16)}
 .menu-management-section>p{color:rgba(246,244,229,.82)!important}
