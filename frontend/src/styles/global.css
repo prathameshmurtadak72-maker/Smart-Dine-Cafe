@@ -8455,3 +8455,121 @@ body:has(.owner-dashboard) {
     animation: none !important;
   }
 }
+
+
+/* CUSTOMER SEARCH RESULTS — PREMIUM DARK GLASS CARDS + CLEAR CONTRAST */
+.orders-dashboard-section .customer-search-results .customer-profile-card,
+.orders-dashboard-section .customer-search-results .customer-search-order {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #f1ead9 !important;
+  border: 1px solid rgba(224, 190, 119, .48) !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(44, 157, 107, .2), transparent 42%),
+    linear-gradient(138deg, rgba(8, 65, 48, .98), rgba(3, 39, 31, .98) 62%, rgba(18, 52, 39, .98)) !important;
+  box-shadow: 0 14px 32px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,239,204,.12);
+  animation: customerResultCardRise .55s cubic-bezier(.2,.8,.2,1) both;
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+.orders-dashboard-section .customer-search-results .customer-profile-card::before,
+.orders-dashboard-section .customer-search-results .customer-search-order::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 15%, rgba(255,255,255,.055) 48%, transparent 78%);
+  background-size: 220% 100%;
+  animation: customerResultSheen 9s ease-in-out infinite alternate;
+}
+.orders-dashboard-section .customer-search-results .customer-profile-card:hover,
+.orders-dashboard-section .customer-search-results .customer-search-order:hover {
+  transform: translateY(-4px);
+  border-color: rgba(239, 211, 158, .78) !important;
+  box-shadow: 0 20px 38px rgba(0,0,0,.3), 0 0 19px rgba(43,164,113,.12), inset 0 1px 0 rgba(255,239,204,.17);
+}
+.orders-dashboard-section .customer-search-results .customer-profile-heading h3,
+.orders-dashboard-section .customer-search-results .customer-search-order .order-top h3 {
+  color: #f5dba7 !important;
+  font-weight: 800;
+}
+.orders-dashboard-section .customer-search-results .customer-profile-heading span,
+.orders-dashboard-section .customer-search-results .customer-search-order .order-date {
+  color: rgba(235, 242, 226, .78) !important;
+}
+.orders-dashboard-section .customer-search-results .customer-profile-count {
+  color: #f4dfb4 !important;
+  border: 1px solid rgba(224,190,119,.32);
+  background: rgba(218,184,111,.12) !important;
+}
+.orders-dashboard-section .customer-search-results .customer-profile-stats > div {
+  border: 1px solid rgba(224,190,119,.18);
+  background: linear-gradient(135deg, rgba(234,214,171,.1), rgba(255,255,255,.035)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+}
+.orders-dashboard-section .customer-search-results .customer-profile-stats span {
+  color: rgba(234, 241, 226, .72) !important;
+  opacity: 1;
+}
+.orders-dashboard-section .customer-search-results .customer-profile-stats strong,
+.orders-dashboard-section .customer-search-results .customer-profile-card strong {
+  color: #edcc88 !important;
+}
+.orders-dashboard-section .customer-search-results .customer-profile-dates,
+.orders-dashboard-section .customer-search-results .customer-profile-dates p,
+.orders-dashboard-section .customer-search-results .customer-profile-favourites,
+.orders-dashboard-section .customer-search-results .customer-profile-favourites li,
+.orders-dashboard-section .customer-search-results .customer-search-order p {
+  color: rgba(239, 242, 226, .88) !important;
+}
+.orders-dashboard-section .customer-search-results .customer-profile-dates p strong,
+.orders-dashboard-section .customer-search-results .customer-profile-favourites > strong,
+.orders-dashboard-section .customer-search-results .customer-search-order p strong,
+.orders-dashboard-section .customer-search-results .customer-search-order > strong {
+  color: #edcc88 !important;
+}
+.orders-dashboard-section .customer-search-results .customer-profile-favourites li span {
+  color: #b9e2c6 !important;
+  opacity: 1;
+}
+.orders-dashboard-section .customer-search-results .customer-search-order .order-items {
+  padding: 12px;
+  border: 1px solid rgba(224,190,119,.24);
+  border-radius: 13px;
+  background: rgba(1, 31, 24, .48) !important;
+}
+.orders-dashboard-section .customer-search-results .customer-search-order .order-items > strong {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: #edcc88 !important;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: 11px;
+}
+.orders-dashboard-section .customer-search-results .customer-search-order .status-badge {
+  border: 1px solid rgba(224,190,119,.3);
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+.orders-dashboard-section .customer-search-results .order-filter-count {
+  color: #d9eddd !important;
+  font-weight: 650;
+}
+@keyframes customerResultCardRise {
+  from { opacity: 0; transform: translateY(13px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes customerResultSheen {
+  from { background-position: -120% 0; opacity: .45; }
+  to { background-position: 120% 0; opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orders-dashboard-section .customer-search-results .customer-profile-card,
+  .orders-dashboard-section .customer-search-results .customer-search-order,
+  .orders-dashboard-section .customer-search-results .customer-profile-card::before,
+  .orders-dashboard-section .customer-search-results .customer-search-order::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
