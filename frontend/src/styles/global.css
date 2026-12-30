@@ -6646,3 +6646,141 @@ body:has(.owner-dashboard) {
     display: none !important;
   }
 }
+
+
+/* ADD TABLE FORM — luminous glass panel + new motion language */
+.owner-tables-section .owner-tables-anchor > form {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transform-origin: 50% 0%;
+  animation: addTableFormReveal .75s cubic-bezier(.18,.78,.22,1) both,
+             addTableFormAura 7s ease-in-out .75s infinite alternate;
+}
+.owner-tables-section .owner-tables-anchor > form::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(112deg,
+    transparent 0%, rgba(255,255,255,.025) 30%,
+    rgba(255,224,158,.15) 48%, rgba(55,231,161,.10) 53%,
+    transparent 72%);
+  background-size: 230% 100%;
+  animation: addTablePanelSweep 6.8s ease-in-out infinite;
+}
+.owner-tables-section .owner-tables-anchor > form > label {
+  position: relative;
+  z-index: 1;
+  transition: color .25s ease, transform .25s ease, text-shadow .25s ease;
+}
+.owner-tables-section .owner-tables-anchor > form > label:focus-within {
+  color: #fff1c9 !important;
+  transform: translateY(-2px);
+  text-shadow: 0 0 13px rgba(255,218,143,.30);
+}
+.owner-tables-section .owner-tables-anchor > form input {
+  position: relative;
+  transition: transform .28s cubic-bezier(.2,.8,.2,1),
+              border-color .28s ease, box-shadow .28s ease,
+              background .28s ease !important;
+}
+.owner-tables-section .owner-tables-anchor > form input:hover {
+  border-color: rgba(245,215,151,.88) !important;
+  box-shadow: 0 0 13px rgba(38,221,147,.13),
+              inset 0 1px 4px rgba(0,0,0,.24) !important;
+}
+.owner-tables-section .owner-tables-anchor > form input:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 3px rgba(239,202,123,.18),
+              0 0 25px rgba(35,220,145,.23),
+              inset 0 1px 5px rgba(0,0,0,.28) !important;
+}
+.owner-tables-section .owner-tables-anchor > form button {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border: 1px solid rgba(255,226,163,.62) !important;
+  background: linear-gradient(115deg, #07583f, #0d8a60 48%, #07583f) !important;
+  background-size: 220% 100% !important;
+  color: #fff9e9 !important;
+  box-shadow: 0 7px 19px rgba(0,0,0,.22),
+              0 0 15px rgba(38,226,149,.16),
+              inset 0 1px 0 rgba(255,255,255,.18) !important;
+  animation: addTableButtonFlow 5.5s ease-in-out infinite;
+  transition: transform .24s cubic-bezier(.2,.8,.2,1),
+              filter .24s ease, box-shadow .24s ease !important;
+}
+.owner-tables-section .owner-tables-anchor > form button::after {
+  content: "";
+  position: absolute;
+  top: -90%;
+  bottom: -90%;
+  left: -75%;
+  width: 38%;
+  pointer-events: none;
+  transform: rotate(23deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), rgba(255,226,163,.30), transparent);
+  filter: blur(2px);
+  animation: addTableButtonShine 4.2s ease-in-out infinite;
+}
+.owner-tables-section .owner-tables-anchor > form button:hover:not(:disabled) {
+  transform: translateY(-4px) scale(1.035);
+  filter: brightness(1.18) saturate(1.12);
+  box-shadow: 0 12px 25px rgba(0,0,0,.28),
+              0 0 23px rgba(38,226,149,.30),
+              0 0 15px rgba(255,211,126,.20) !important;
+}
+.owner-tables-section .owner-tables-anchor > form button:active:not(:disabled) {
+  transform: translateY(0) scale(.965);
+  filter: brightness(1.04);
+}
+.owner-tables-section .owner-tables-anchor > form button[type="button"] {
+  border-color: rgba(244,224,185,.48) !important;
+  background: linear-gradient(115deg, rgba(232,239,229,.96), rgba(255,250,237,.98)) !important;
+  background-size: 220% 100% !important;
+  color: #174735 !important;
+  box-shadow: 0 6px 16px rgba(0,0,0,.16),
+              inset 0 1px 0 rgba(255,255,255,.8) !important;
+}
+.owner-tables-section .owner-tables-anchor > form button[type="button"]:hover:not(:disabled) {
+  color: #073b2c !important;
+  box-shadow: 0 10px 22px rgba(0,0,0,.22),
+              0 0 17px rgba(255,225,166,.24) !important;
+}
+.owner-tables-section .owner-tables-anchor > form button:disabled,
+.owner-tables-section .owner-tables-anchor > form button:disabled::after {
+  animation: none !important;
+}
+@keyframes addTableFormReveal {
+  from { opacity: 0; transform: translateY(15px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes addTableFormAura {
+  0% { box-shadow: 0 10px 25px rgba(0,0,0,.20), 0 0 12px rgba(35,220,145,.08), inset 0 1px rgba(255,255,255,.08); }
+  100% { box-shadow: 0 13px 30px rgba(0,0,0,.24), 0 0 23px rgba(35,220,145,.16), inset 0 1px rgba(255,255,255,.12); }
+}
+@keyframes addTablePanelSweep {
+  0%, 12% { background-position: 160% 0; opacity: .25; }
+  55% { background-position: 0% 0; opacity: .85; }
+  100% { background-position: -160% 0; opacity: .25; }
+}
+@keyframes addTableButtonFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes addTableButtonShine {
+  0%, 18% { left: -75%; opacity: 0; }
+  32% { opacity: .9; }
+  58%, 100% { left: 145%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .owner-tables-section .owner-tables-anchor > form,
+  .owner-tables-section .owner-tables-anchor > form::before,
+  .owner-tables-section .owner-tables-anchor > form button,
+  .owner-tables-section .owner-tables-anchor > form button::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
