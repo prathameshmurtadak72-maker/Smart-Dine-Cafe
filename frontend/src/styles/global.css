@@ -8051,3 +8051,28 @@ body:has(.owner-dashboard) {
     animation: none !important;
   }
 }
+
+
+/* REVENUE ANALYTICS — SHOW THE PHOTO CLEARLY THROUGH A LIGHT GLASS TINT */
+.orders-dashboard-section .revenue-analytics {
+  background-image:
+    linear-gradient(125deg, rgba(3, 35, 26, .30), rgba(5, 57, 41, .38)),
+    var(--revenue-analytics-image),
+    radial-gradient(ellipse at 8% 0%, rgba(64, 194, 137, .10), transparent 48%),
+    linear-gradient(145deg, rgba(7, 54, 40, .22), rgba(3, 31, 24, .28));
+  background-position: center, center, center, center;
+  background-size: cover, cover, cover, cover;
+  background-repeat: no-repeat;
+}
+.orders-dashboard-section .revenue-analytics::before {
+  background:
+    linear-gradient(115deg, rgba(1, 25, 18, .08), rgba(255,255,255,.025) 48%, rgba(1,25,18,.08)),
+    radial-gradient(circle at 88% 12%, rgba(223, 190, 119, .08), transparent 28%);
+  animation: revenueAnalyticsLightSweep 14s ease-in-out infinite alternate;
+}
+.orders-dashboard-section .revenue-analytics .analytics-card {
+  background: rgba(3, 35, 26, .48);
+  border-color: rgba(235, 222, 190, .28);
+  backdrop-filter: blur(9px) saturate(125%);
+  -webkit-backdrop-filter: blur(9px) saturate(125%);
+}
