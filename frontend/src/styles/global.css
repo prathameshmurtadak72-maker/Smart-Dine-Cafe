@@ -9027,3 +9027,255 @@ body:has(.owner-dashboard) {
   color: #d9ccff !important;
   margin: 0 !important;
 }
+
+
+/* =========================================================
+   SMART DINE — MOBILE RESPONSIVE FIT & TOUCH LAYOUT
+   Scoped layout adjustments; desktop styling remains unchanged.
+========================================================= */
+@media (max-width: 768px) {
+  html, body, #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .owner-dashboard {
+    width: calc(100% - 20px) !important;
+    max-width: 100%;
+    padding: 12px 0 32px !important;
+  }
+
+  .owner-header {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 16px !important;
+  }
+
+  .owner-header h1 {
+    font-size: clamp(23px, 7vw, 30px) !important;
+    line-height: 1.18;
+    overflow-wrap: anywhere;
+  }
+
+  .owner-workspace {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .owner-sidebar {
+    position: static !important;
+    top: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 7px !important;
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    padding: 9px !important;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .owner-sidebar-link {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 9px 12px !important;
+    font-size: 12px !important;
+  }
+
+  .owner-sidebar-label {
+    display: none !important;
+  }
+
+  .owner-section {
+    min-width: 0;
+    width: 100%;
+    margin-top: 12px !important;
+    padding: 16px 12px !important;
+    border-radius: 16px !important;
+  }
+
+  .section-heading,
+  .analytics-heading,
+  .menu-category-accordion-heading,
+  .menu-category-content-heading {
+    align-items: flex-start !important;
+    flex-wrap: wrap;
+    gap: 10px !important;
+  }
+
+  .section-heading h2,
+  .analytics-heading h2,
+  .owner-section > h2 {
+    font-size: clamp(20px, 5.8vw, 25px) !important;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .order-summary,
+  .orders-list,
+  .analytics-grid,
+  .insight-summary-grid,
+  .insight-ranking-grid,
+  .customer-profile-grid,
+  .menu-admin-grid,
+  .menu-category-products,
+  .table-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .summary-card,
+  .order-card,
+  .analytics-card,
+  .insight-stat-card,
+  .insight-ranking-card,
+  .customer-profile-card,
+  .menu-admin-form,
+  .menu-admin-row,
+  .table-card {
+    min-width: 0;
+    max-width: 100%;
+    padding: 14px !important;
+  }
+
+  .orders-panel-controls,
+  .orders-panel-buttons,
+  .order-management-toolbar,
+  .customer-search-form,
+  .menu-admin-actions,
+  .table-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    width: 100%;
+  }
+
+  .orders-panel-controls > *,
+  .orders-panel-buttons > *,
+  .customer-search-form > *,
+  .menu-admin-actions > *,
+  .table-actions > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .owner-dashboard button,
+  .owner-dashboard input,
+  .owner-dashboard select,
+  .owner-dashboard textarea {
+    max-width: 100%;
+  }
+
+  .owner-dashboard button {
+    min-height: 40px;
+    padding: 9px 12px;
+    font-size: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .owner-dashboard input,
+  .owner-dashboard select,
+  .owner-dashboard textarea {
+    min-height: 43px;
+    font-size: 14px;
+  }
+
+  .order-top {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .order-items,
+  .order-payment-summary,
+  .order-tax-editor,
+  .order-tax-preview {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .order-print-action,
+  .order-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+    width: 100%;
+  }
+
+  .order-print-action button,
+  .order-actions button {
+    flex: 1 1 125px;
+    min-width: 0 !important;
+    width: auto !important;
+  }
+
+  .menu-category-tabs {
+    display: flex !important;
+    max-width: 100%;
+    overflow-x: auto !important;
+    gap: 8px !important;
+    padding-bottom: 7px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .menu-category-tab {
+    flex: 0 0 auto;
+    max-width: 190px;
+  }
+
+  .menu-product-image-wrap,
+  .menu-product-image-wrap img {
+    max-width: 100%;
+  }
+
+  .qr-panel img {
+    width: min(240px, 100%);
+    height: auto;
+  }
+
+  .revenue-chart {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .owner-dashboard {
+    width: calc(100% - 14px) !important;
+  }
+
+  .owner-section {
+    padding: 13px 10px !important;
+  }
+
+  .owner-header {
+    padding: 17px 13px !important;
+  }
+
+  .owner-header h1 {
+    font-size: 24px !important;
+  }
+
+  .summary-card strong {
+    font-size: 25px !important;
+  }
+
+  .order-card,
+  .analytics-card {
+    padding: 12px !important;
+  }
+
+  .order-item {
+    gap: 7px;
+    font-size: 12px;
+  }
+}
