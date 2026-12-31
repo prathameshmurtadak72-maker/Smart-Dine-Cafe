@@ -122,7 +122,6 @@ export default function OwnerDashboard() {
   const [soundEnabled, setSoundEnabled] = useState(false);
   const knownOrderIds = useRef(null);
   const [newOrderIds, setNewOrderIds] = useState([]);
-  const [expandedOrderDayKey, setExpandedOrderDayKey] = useState(null);
   const audioContextRef = useRef(null);
 
   function enableOrderSound() {
@@ -575,31 +574,6 @@ export default function OwnerDashboard() {
 
     return matchesSearch && matchesStatus && matchesDate;
   });
-
-  const getOrderDayKey = value => {
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return 'unknown-date';
-    return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
-  };
-  const todayOrderDayKey = getOrderDayKey(new Date());
-  const orderDayGroupsMap = new Map();
-  filteredOrders.forEach(order => {
-    const key = getOrderDayKey(order.createdAt);
-    if (!orderDayGroupsMap.has(key)) orderDayGroupsMap.set(key, []);
-    orderDayGroupsMap.get(key).push(order);
-  });
-  if (!orderDayGroupsMap.has(todayOrderDayKey)) orderDayGroupsMap.set(todayOrderDayKey, []);
-  const orderDayGroups = Array.from(orderDayGroupsMap.entries())
-    .sort(([a], [b]) => a === todayOrderDayKey ? -1 : b === todayOrderDayKey ? 1 : b.localeCompare(a))
-    .map(([key, dayOrders]) => {
-      const date = key === 'unknown-date' ? null : new Date(key + 'T00:00:00');
-      return {
-        key,
-        orders: dayOrders,
-        label: date ? date.toLocaleDateString('en-IN', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }) : 'Date not available',
-        isToday: key === todayOrderDayKey
-      };
-    });
 
   const exportOrdersCsv = () => {
     const quote = value =>
@@ -1305,181 +1279,143 @@ export default function OwnerDashboard() {
               </button>
             </div>
 
-            <div className="order-day-accordion">
-              {orderDayGroups.length === 0 && (
-                <section className="order-day-group is-current-day">
-                  <div className="order-day-toggle">
-                    <span className="order-day-heading"><strong>Today</strong><small>{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}</small></span>
-                    <span className="order-day-count">0 orders</span>
-                  </div>
-                  <p className="order-day-empty">No orders match the selected filters.</p>
-                </section>
-              )}
-              {orderDayGroups.map(day => {
-                const isOpen = expandedOrderDayKey === null
-                  ? day.isToday
-                  : expandedOrderDayKey === day.key;
-                return (
-                  <section className={`order-day-group ${isOpen ? 'is-open' : ''} ${day.isToday ? 'is-current-day' : ''}`} key={day.key}>
-                    <button
-                      type="button"
-                      className="order-day-toggle"
-                      onClick={() => setExpandedOrderDayKey(current => current === day.key ? '__closed__' : day.key)}
-                      aria-expanded={isOpen}
-                    >
-                      <span className="order-day-heading">
-                        <strong>{day.isToday ? 'Today' : day.label}</strong>
-                        {day.isToday && <small>{day.label}</small>}
-                      </span>
-                      <span className="order-day-count">{day.orders.length} {day.orders.length === 1 ? 'order' : 'orders'}</span>
-                      <span className="order-day-chevron" aria-hidden="true">{isOpen ? '−' : '+'}</span>
-                    </button>
-                    {isOpen && (
-                      <div className="orders-viewport" id={`orders-viewport-${day.key}`}>
-                        {day.orders.length === 0 ? (
-                          <p className="order-day-empty">No orders received on this day.</p>
-                        ) : (
-                          <div className="orders-list">
-                            {day.orders.map(order => (
-                                <article
-                  className={`order-card ${newOrderIds.includes(order.id) ? 'order-card-new' : ''}`}
-                  key={order.id}
+            <div className="orders-viewport">
+              <div className="orders-list">
+                {filteredOrders.map(order => (
+              <article
+                className={`order-card ${newOrderIds.includes(order.id) ? 'order-card-new' : ''}`}
+                key={order.id}
                 >
-                  <div className="order-top">
-                    <div>
-                      <h3>Order #{order.orderNumber ?? 'Pending'}</h3>
-                      <span className="order-date">
-                        {formatDate(order.createdAt)}
-                      </span>
-                    </div>
-
-                    <div className="order-badges">
-                      {newOrderIds.includes(order.id) && (
-                        <span className="new-order-badge">NEW</span>
-                      )}
-                      <span className={`status-badge status-${order.status.toLowerCase()}`}>
-                        {order.status}
-                      </span>
-                    </div>
+                <div className="order-top">
+                  <div>
+                    <h3>Order #{order.orderNumber ?? 'Pending'}</h3>
+                    <span className="order-date">
+                      {formatDate(order.createdAt)}
+                    </span>
                   </div>
 
-                  <p><strong>Table:</strong> {order.tableLabel || 'N/A'}</p>
-
-                  <div className="order-items">
-                    <strong>Items</strong>
-
-                    {order.items?.map((item, index) => (
-                      <div className="order-item" key={`${item.menuItemId}-${index}`}>
-                        <span>{item.itemName} × {item.quantity}
-                          <small className="order-item-gst-detail">GST {Number(order.taxRate || 0).toFixed(2)}% included · Base {formatINR(item.lineTotal)}</small>
-                        </span>
-                        <strong>{formatINR(Number((Number(item.lineTotal || 0) * (1 + Number(order.taxRate || 0) / 100)).toFixed(2)))}</strong>
-                      </div>
-                   ))}
+                  <div className="order-badges">
+                    {newOrderIds.includes(order.id) && (
+                      <span className="new-order-badge">NEW</span>
+                    )}
+                    <span className={`status-badge status-${order.status.toLowerCase()}`}>
+                      {order.status}
+                    </span>
                   </div>
+                </div>
 
-                  {order.customerNote && (
-                    <p className="customer-note">
-                      <strong>Customer note:</strong> {order.customerNote}
-                    </p>
-                  )}
+                <p><strong>Table:</strong> {order.tableLabel || 'N/A'}</p>
 
-                  <div className="order-payment-summary"><span>Payment: <strong>{order.paymentMethod || 'CASH'}</strong></span><span>Status: <strong>{order.paymentStatus || 'UNPAID'}</strong></span></div>
-                  {order.paymentStatus !== 'PAID' && (
-                    <button type="button" className="payment-confirm-button" disabled={updatingOrder === order.id} onClick={() => confirmOrderPayment(order)}>
-                      Confirm Payment Received
-                    </button>
-                  )}
+                <div className="order-items">
+                  <strong>Items</strong>
 
-                  <div className="order-tax-editor">
-                    <label>
-                      GST / Tax % for this bill
-                      <input
-                        type="number"
-                        min="0"
-                        max="100"
-                        step="0.01"
-                        value={orderTaxRates[order.id] ?? String(order.taxRate ?? 0)}
-                        onChange={event => setOrderTaxRates(current => ({ ...current, [order.id]: event.target.value }))}
-                        disabled={order.paymentStatus === 'PAID' || order.status === 'CANCELLED' || updatingOrder === order.id}
-                      />
-                    </label>
-                    <div className="order-tax-preview">
-                      <span>Subtotal: {formatINR(order.subtotal)}</span>
-                      <span>Tax: {formatINR(order.taxAmount)}</span>
-                      <strong>Payable: {formatINR(order.totalAmount)}</strong>
+                  {order.items?.map((item, index) => (
+                    <div className="order-item" key={`${item.menuItemId}-${index}`}>
+                      <span>{item.itemName} × {item.quantity}
+                        <small className="order-item-gst-detail">GST {Number(order.taxRate || 0).toFixed(2)}% included · Base {formatINR(item.lineTotal)}</small>
+                      </span>
+                      <strong>{formatINR(Number((Number(item.lineTotal || 0) * (1 + Number(order.taxRate || 0) / 100)).toFixed(2)))}</strong>
                     </div>
-                    <button
-                      type="button"
-                      className="payment-confirm-button"
-                      onClick={() => saveOrderTax(order)}
+                 ))}
+                </div>
+
+                {order.customerNote && (
+                  <p className="customer-note">
+                    <strong>Customer note:</strong> {order.customerNote}
+                  </p>
+                )}
+
+                <div className="order-payment-summary"><span>Payment: <strong>{order.paymentMethod || 'CASH'}</strong></span><span>Status: <strong>{order.paymentStatus || 'UNPAID'}</strong></span></div>
+                {order.paymentStatus !== 'PAID' && (
+                  <button type="button" className="payment-confirm-button" disabled={updatingOrder === order.id} onClick={() => confirmOrderPayment(order)}>
+                    Confirm Payment Received
+                  </button>
+                )}
+
+                <div className="order-tax-editor">
+                  <label>
+                    GST / Tax % for this bill
+                    <input
+                      type="number"
+                      min="0"
+                      max="100"
+                      step="0.01"
+                      value={orderTaxRates[order.id] ?? String(order.taxRate ?? 0)}
+                      onChange={event => setOrderTaxRates(current => ({ ...current, [order.id]: event.target.value }))}
                       disabled={order.paymentStatus === 'PAID' || order.status === 'CANCELLED' || updatingOrder === order.id}
-                    >
-                      {updatingOrder === order.id ? 'Saving...' : 'Apply GST & Update Bill'}
-                    </button>
+                    />
+                  </label>
+                  <div className="order-tax-preview">
+                    <span>Subtotal: {formatINR(order.subtotal)}</span>
+                    <span>Tax: {formatINR(order.taxAmount)}</span>
+                    <strong>Payable: {formatINR(order.totalAmount)}</strong>
                   </div>
-                  <div className="order-total">
-                    <span>Total Amount</span>
-                    <strong>{formatINR(order.totalAmount)}</strong>
-                  </div>
+                  <button
+                    type="button"
+                    className="payment-confirm-button"
+                    onClick={() => saveOrderTax(order)}
+                    disabled={order.paymentStatus === 'PAID' || order.status === 'CANCELLED' || updatingOrder === order.id}
+                  >
+                    {updatingOrder === order.id ? 'Saving...' : 'Apply GST & Update Bill'}
+                  </button>
+                </div>
+                <div className="order-total">
+                  <span>Total Amount</span>
+                  <strong>{formatINR(order.totalAmount)}</strong>
+                </div>
 
+                <div className="order-print-action">
+                  <button
+                    type="button"
+                    onClick={() => sendCustomerWhatsApp(order, 'bill')}
+                    disabled={!order.customerPhone}
+                    title={!order.customerPhone ? 'Customer mobile number is not available' : 'Open WhatsApp with the bill message'}
+                  >
+                    Send Bill on WhatsApp
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => printOrderBill(order)}
+                  >
+                    Print Bill
+                  </button>
+                </div>
+                {order.paymentStatus === 'PAID' && (
                   <div className="order-print-action">
                     <button
                       type="button"
-                      onClick={() => sendCustomerWhatsApp(order, 'bill')}
+                      onClick={() => sendCustomerWhatsApp(order, 'thanks')}
                       disabled={!order.customerPhone}
-                      title={!order.customerPhone ? 'Customer mobile number is not available' : 'Open WhatsApp with the bill message'}
+                      title={!order.customerPhone ? 'Customer mobile number is not available' : 'Open WhatsApp with the thank-you message'}
                     >
-                      Send Bill on WhatsApp
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => printOrderBill(order)}
-                    >
-                      Print Bill
+                      Send Thank You Message
                     </button>
                   </div>
-                  {order.paymentStatus === 'PAID' && (
-                    <div className="order-print-action">
-                      <button
-                        type="button"
-                        onClick={() => sendCustomerWhatsApp(order, 'thanks')}
-                        disabled={!order.customerPhone}
-                        title={!order.customerPhone ? 'Customer mobile number is not available' : 'Open WhatsApp with the thank-you message'}
-                      >
-                        Send Thank You Message
-                      </button>
-                    </div>
-                  )}
+                )}
 
-                  {NEXT_STATUS[order.status]?.length > 0 && (
-                    <div className="order-actions">
-                      {NEXT_STATUS[order.status].map(status => (
-                        <button
-                          key={status}
-                          type="button"
-                          disabled={updatingOrder === order.id}
-                          className={status === 'CANCELLED' ? 'cancel-button' : ''}
-                          onClick={() => updateOrderStatus(order, status)}
-                        >
-                          {updatingOrder === order.id
-                            ? 'Please wait...'
-                            : status === 'CANCELLED'
-                              ? 'Cancel Order'
-                              : `Mark ${status}`}
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                {NEXT_STATUS[order.status]?.length > 0 && (
+                  <div className="order-actions">
+                    {NEXT_STATUS[order.status].map(status => (
+                      <button
+                        key={status}
+                        type="button"
+                        disabled={updatingOrder === order.id}
+                        className={status === 'CANCELLED' ? 'cancel-button' : ''}
+                        onClick={() => updateOrderStatus(order, status)}
+                      >
+                        {updatingOrder === order.id
+                          ? 'Please wait...'
+                          : status === 'CANCELLED'
+                            ? 'Cancel Order'
+                            : `Mark ${status}`}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 </article>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </section>
-                );
-              })}
+
+                ))}
+              </div>
             </div>
           </>
         )}
