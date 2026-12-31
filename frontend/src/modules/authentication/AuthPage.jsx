@@ -14,7 +14,7 @@ function bufferToBase64Url(value) {
   const bytes = new Uint8Array(value);
   let binary = '';
   bytes.forEach(byte => { binary += String.fromCharCode(byte); });
-  return btoa(binary).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/g, '');
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
 }
 
 function decodeCreationOptions(publicKey) {
