@@ -635,14 +635,23 @@ export default function OwnerDashboard() {
         "'": '&#39;'
       }[char]));
 
-    const itemRows = (order.items || []).map(item => `
-      <tr>
-        <td>${escapeHtml(item.itemName)}</td>
-        <td>${Number(item.quantity || 0)}</td>
-        <td>${formatINR(item.unitPrice)}</td>
-        <td>${formatINR(item.lineTotal)}</td>
-      </tr>
-    `).join('');
+    const billTaxRate = Number(order.taxRate || 0);
+    const itemRows = (order.items || []).map(item => {
+      const unitPrice = Number(item.unitPrice || 0);
+      const lineTotal = Number(item.lineTotal || 0);
+      const quantity = Number(item.quantity || 0);
+      const unitPriceWithGst = Number((unitPrice * (1 + billTaxRate / 100)).toFixed(2));
+      const lineTotalWithGst = Number((lineTotal * (1 + billTaxRate / 100)).toFixed(2));
+      return `
+        <tr>
+          <td>${escapeHtml(item.itemName)}</td>
+          <td>${formatINR(unitPrice)}</td>
+          <td>${formatINR(unitPriceWithGst)}</td>
+          <td>${quantity}</td>
+          <td>${formatINR(lineTotalWithGst)}</td>
+        </tr>
+      `;
+    }).join('');
 
     popup.document.write(`
       <!DOCTYPE html>
@@ -681,7 +690,7 @@ export default function OwnerDashboard() {
         </div>
         <table>
           <thead>
-            <tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+            <tr><th>Item</th><th>Base Price</th><th>Price incl. GST</th><th>Qty</th><th>Total incl. GST</th></tr>
           </thead>
           <tbody>${itemRows}</tbody>
         </table>
