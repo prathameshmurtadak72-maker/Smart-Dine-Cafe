@@ -48,8 +48,9 @@ class OrderServicePostgresIntegrationTest {
         restaurant.setName("Postgres Integration Cafe");
         restaurant.setSlug("postgres-integration-" + suffix.toString().substring(0, 8));
         restaurant.setActive(true);
-        restaurant.setTaxEnabled(true);
-        restaurant.setTaxRate(new BigDecimal("5.00"));
+        // Verify that new orders receive the fixed 5% GST even if legacy settings were disabled.
+        restaurant.setTaxEnabled(false);
+        restaurant.setTaxRate(BigDecimal.ZERO);
         restaurants.saveAndFlush(restaurant);
 
         MenuCategory category = new MenuCategory();
