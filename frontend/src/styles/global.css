@@ -9344,3 +9344,50 @@ body:has(.owner-dashboard) {
     font-size: 11px;
   }
 }
+
+
+/* Authentication: optional email OTP step */
+.auth-otp-option,
+.auth-otp-back {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid rgba(224, 194, 132, .48);
+  border-radius: 12px;
+  background: rgba(7, 39, 29, .66);
+  color: #f4e7c7;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.auth-otp-option:hover,
+.auth-otp-back:hover {
+  transform: translateY(-1px);
+  border-color: #e5c77e;
+  background: rgba(15, 75, 54, .82);
+}
+.auth-otp-option { margin-top: 10px; }
+.auth-otp-panel {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid rgba(224, 194, 132, .35);
+  border-radius: 16px;
+  background: rgba(2, 24, 17, .72);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+}
+.auth-otp-panel p {
+  margin: 0;
+  color: #eadfc9;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.auth-otp-panel input {
+  letter-spacing: .22em;
+  text-align: center;
+  font-weight: 800;
+}
+.auth-otp-back { background: transparent; }
+.auth-otp-option:disabled,
+.auth-otp-panel button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
