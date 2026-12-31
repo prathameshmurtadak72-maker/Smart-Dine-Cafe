@@ -646,6 +646,7 @@ export default function OwnerDashboard() {
         <tr>
           <td>${escapeHtml(item.itemName)}</td>
           <td>${formatINR(unitPrice)}</td>
+          <td>${billTaxRate.toFixed(2)}%</td>
           <td>${formatINR(unitPriceWithGst)}</td>
           <td>${quantity}</td>
           <td>${formatINR(lineTotalWithGst)}</td>
@@ -690,7 +691,7 @@ export default function OwnerDashboard() {
         </div>
         <table>
           <thead>
-            <tr><th>Item</th><th>Base Price</th><th>Price incl. GST</th><th>Qty</th><th>Total incl. GST</th></tr>
+            <tr><th>Item</th><th>Base Price</th><th>GST (%)</th><th>Price incl. GST</th><th>Qty</th><th>Total incl. GST</th></tr>
           </thead>
           <tbody>${itemRows}</tbody>
         </table>
