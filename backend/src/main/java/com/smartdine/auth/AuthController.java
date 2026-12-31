@@ -12,11 +12,13 @@ public class AuthController {
     private final AuthService service;
     private final PasswordRecoveryService recovery;
     private final EmailLoginOtpService emailOtp;
+    private final WebAuthnService webAuthn;
 
-    public AuthController(AuthService service, PasswordRecoveryService recovery, EmailLoginOtpService emailOtp) {
+    public AuthController(AuthService service, PasswordRecoveryService recovery, EmailLoginOtpService emailOtp, WebAuthnService webAuthn) {
         this.service = service;
         this.recovery = recovery;
         this.emailOtp = emailOtp;
+        this.webAuthn = webAuthn;
     }
 
     @PostMapping("/register")
@@ -40,6 +42,31 @@ public class AuthController {
     ResponseEntity<Map<String, String>> verifyLoginOtp(@Valid @RequestBody VerifyLoginOtpRequest request) {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .body(Map.of("accessToken", emailOtp.verify(request.challengeId(), request.code())));
+    }
+
+    @PostMapping("/login/passkey/register/options")
+    ResponseEntity<Map<String, Object>> passkeyRegistrationOptions(@RequestBody PasskeyRegistrationRequest request) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                .body(webAuthn.registrationOptions(request.email(), request.password()));
+    }
+
+    @PostMapping("/login/passkey/register/verify")
+    ResponseEntity<Map<String, String>> verifyPasskeyRegistration(@RequestBody PasskeyRegistrationVerifyRequest request) {
+        webAuthn.finishRegistration(request.challengeId(), request.email(), request.password(), request.credential());
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                .body(Map.of("message", "Passkey added to this account."));
+    }
+
+    @PostMapping("/login/passkey/assertion/options")
+    ResponseEntity<Map<String, Object>> passkeyAssertionOptions(@RequestBody PasskeyAssertionRequest request) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                .body(webAuthn.assertionOptions(request.email()));
+    }
+
+    @PostMapping("/login/passkey/assertion/verify")
+    ResponseEntity<Map<String, String>> verifyPasskeyAssertion(@RequestBody PasskeyAssertionVerifyRequest request) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                .body(Map.of("accessToken", webAuthn.finishAssertion(request.challengeId(), request.credential())));
     }
 
     @PostMapping("/forgot-password")
