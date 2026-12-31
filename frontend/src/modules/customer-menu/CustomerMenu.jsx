@@ -177,7 +177,7 @@ export default function CustomerMenu() {
     (total, item) => total + Number(item.price) * item.quantity,
     0
   );
-  const estimatedTaxRate = menu?.taxEnabled ? Number(menu.taxRate || 0) : 0;
+  const estimatedTaxRate = 5;
   const estimatedTax = Number((subtotal * estimatedTaxRate / 100).toFixed(2));
   const estimatedTotal = subtotal + estimatedTax;
   const onlinePaymentUri = onlinePaymentOrder && menu?.upiId
