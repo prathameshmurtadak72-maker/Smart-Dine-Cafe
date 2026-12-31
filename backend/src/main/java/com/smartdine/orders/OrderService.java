@@ -136,8 +136,8 @@ public class OrderService {
             orderItems.add(item);
         }
 
-        BigDecimal taxRate = restaurant.isTaxEnabled() ? restaurant.getTaxRate() : BigDecimal.ZERO;
-        if (taxRate == null) taxRate = BigDecimal.ZERO;
+        // Smart Dine applies the requested fixed 5% GST to every newly placed order.
+        BigDecimal taxRate = new BigDecimal("5.00");
         BigDecimal taxAmount = subtotal.multiply(taxRate)
                 .divide(new BigDecimal("100"), 2, RoundingMode.HALF_UP);
         order.setSubtotal(subtotal);
