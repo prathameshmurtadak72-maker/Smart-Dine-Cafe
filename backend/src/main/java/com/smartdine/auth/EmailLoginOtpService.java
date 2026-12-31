@@ -78,6 +78,7 @@ public class EmailLoginOtpService {
         return challengeId;
     }
 
+    @Transactional(noRollbackFor = ResponseStatusException.class)
     public String verify(UUID challengeId, String code) {
         if (challengeId == null) throw invalidCode();
         var rows = jdbc.query("SELECT user_id, otp_hash, attempts FROM email_login_otps " +
