@@ -9279,3 +9279,15 @@ body:has(.owner-dashboard) {
     font-size: 12px;
   }
 }
+
+
+/* Per-product GST details inside main order cards */
+.orders-dashboard-section .orders-viewport .order-card .order-item-gst-detail {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #087f67;
+  opacity: 1;
+}
