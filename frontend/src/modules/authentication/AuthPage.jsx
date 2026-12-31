@@ -3,7 +3,70 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../../services/api/client.js';
 
-export default function AuthPage({ register }) {
+
+function base64UrlToBuffer(value) {
+  const base64 = value.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = base64 + '='.repeat((4 - base64.length % 4) % 4);
+  return Uint8Array.from(atob(padded), char => char.charCodeAt(0)).buffer;
+}
+
+function bufferToBase64Url(value) {
+  const bytes = new Uint8Array(value);
+  let binary = '';
+  bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+  return btoa(binary).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/g, '');
+}
+
+function decodeCreationOptions(publicKey) {
+  return {
+    ...publicKey,
+    challenge: base64UrlToBuffer(publicKey.challenge),
+    user: { ...publicKey.user, id: base64UrlToBuffer(publicKey.user.id) },
+    excludeCredentials: (publicKey.excludeCredentials || []).map(item => ({ ...item, id: base64UrlToBuffer(item.id) }))
+  };
+}
+
+function decodeRequestOptions(publicKey) {
+  return {
+    ...publicKey,
+    challenge: base64UrlToBuffer(publicKey.challenge),
+    allowCredentials: (publicKey.allowCredentials || []).map(item => ({ ...item, id: base64UrlToBuffer(item.id) }))
+  };
+}
+
+function serializePasskeyCredential(credential) {
+  const response = credential.response;
+  const encodedResponse = response.attestationObject
+    ? {
+        attestationObject: bufferToBase64Url(response.attestationObject),
+        clientDataJSON: bufferToBase64Url(response.clientDataJSON),
+        transports: typeof response.getTransports === 'function' ? response.getTransports() : []
+      }
+    : {
+        authenticatorData: bufferToBase64Url(response.authenticatorData),
+        clientDataJSON: bufferToBase64Url(response.clientDataJSON),
+        signature: bufferToBase64Url(response.signature),
+        userHandle: response.userHandle ? bufferToBase64Url(response.userHandle) : null
+      };
+  return {
+    id: credential.id,
+    rawId: bufferToBase64Url(credential.rawId),
+    type: credential.type,
+    response: encodedResponse,
+    clientExtensionResults: credential.getClientExtensionResults()
+  };
+}
+
+function finishLoginWithToken(accessToken) {
+  if (!accessToken) throw new Error('Access token was not received.');
+  sessionStorage.setItem('token', accessToken);
+  const payload = accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+  const claims = JSON.parse(decodeURIComponent(Array.from(atob(payload), char =>
+    '%' + char.charCodeAt(0).toString(16).padStart(2, '0')).join('')));
+  window.location.assign(claims.role === 'KITCHEN' ? '/kitchen' :
+    ['MANAGER', 'WAITER', 'CASHIER'].includes(claims.role) ? '/staff-portal' : '/owner');
+}
+\nexport default function AuthPage({ register }) {
   const [loginRestaurantName, setLoginRestaurantName] = useState(() => {
     const saved = localStorage.getItem('restaurant-name') || '';
     return ['YOUR RESTAURANT', 'Your Restaurant'].includes(saved) ? '' : saved;
@@ -187,6 +250,59 @@ export default function AuthPage({ register }) {
               <button className="auth-otp-back" type="button" onClick={() => { setOtpChallenge(''); setOtpCode(''); }}>Back to password login</button>
             </div>
           )}
+          {!register && (
+            <div className="auth-passkey-actions">
+              <button className="auth-passkey-button" type="button" disabled={busy} onClick={async () => {
+                setBusy(true); setError('');
+                try {
+                  if (!window.PublicKeyCredential || !navigator.credentials) {
+                    throw new Error('Passkeys are not supported by this browser or device.');
+                  }
+                  const values = Object.fromEntries(new FormData(formRef.current));
+                  if (!String(values.email || '').trim()) throw new Error('Enter your email address first.');
+                  const options = await api('/auth/login/passkey/assertion/options', { email: values.email });
+                  const credential = await navigator.credentials.get({ publicKey: decodeRequestOptions(options.publicKey) });
+                  const result = await api('/auth/login/passkey/assertion/verify', {
+                    challengeId: options.challengeId,
+                    credential: serializePasskeyCredential(credential)
+                  });
+                  finishLoginWithToken(result.accessToken);
+                } catch (err) { setError(err.message || 'Passkey sign-in failed.'); }
+                finally { setBusy(false); }
+              }}>◉ Sign in with Face ID / Fingerprint</button>
+
+              <button className="auth-passkey-setup" type="button" disabled={busy} onClick={async () => {
+                setBusy(true); setError('');
+                try {
+                  if (!window.PublicKeyCredential || !navigator.credentials) {
+                    throw new Error('Passkeys are not supported by this browser or device.');
+                  }
+                  const values = Object.fromEntries(new FormData(formRef.current));
+                  if (!String(values.email || '').trim() || !String(values.password || '')) {
+                    throw new Error('Enter your email and password to securely add a passkey.');
+                  }
+                  const options = await api('/auth/login/passkey/register/options', {
+                    email: values.email, password: values.password
+                  });
+                  const credential = await navigator.credentials.create({
+                    publicKey: decodeCreationOptions(options.publicKey)
+                  });
+                  if (!credential) throw new Error('Passkey setup was cancelled.');
+                  await api('/auth/login/passkey/register/verify', {
+                    challengeId: options.challengeId,
+                    email: values.email,
+                    password: values.password,
+                    credential: serializePasskeyCredential(credential)
+                  });
+                  setError('');
+                  window.alert('Passkey successfully added to this device. You can now sign in with it.');
+                } catch (err) { setError(err.message || 'Could not add a passkey.'); }
+                finally { setBusy(false); }
+              }}>＋ Set up Face ID / Fingerprint on this device</button>
+              <p className="auth-passkey-note">Secure passkey sign-in. Your device may verify with Face ID, fingerprint or its screen lock.</p>
+            </div>
+          )}
+
 
         </form>
 
