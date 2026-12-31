@@ -67,7 +67,7 @@ public class WebAuthnService {
         PublicKeyCredentialCreationOptions options = relyingParty.startRegistration(
                 StartRegistrationOptions.builder().user(identity).authenticatorSelection(selection).build());
         UUID challengeId = saveChallenge(user.getId(), "REGISTRATION",
-                options.getChallenge().getBytes(), options.toJson());
+                options.getChallenge().getBytes(), registrationRequestJson(options));
         try {
             return Map.of("challengeId", challengeId, "publicKey",
                     mapper.readTree(options.toCredentialsCreateJson()));
@@ -89,7 +89,7 @@ public class WebAuthnService {
         AssertionRequest request = relyingParty.startAssertion(StartAssertionOptions.builder()
                 .username(normalized).userVerification(UserVerificationRequirement.REQUIRED).build());
         UUID challengeId = saveChallenge(user.getId(), "AUTHENTICATION",
-                request.getPublicKeyCredentialRequestOptions().getChallenge().getBytes(), request.toJson());
+                request.getPublicKeyCredentialRequestOptions().getChallenge().getBytes(), assertionRequestJson(request));
         try {
             return Map.of("challengeId", challengeId, "publicKey",
                     mapper.readTree(request.toCredentialsGetJson()));
@@ -148,6 +148,16 @@ public class WebAuthnService {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
                     "Passkey verification failed or the request expired.");
         }
+    }
+
+    private String registrationRequestJson(PublicKeyCredentialCreationOptions options) {
+        try { return options.toJson(); }
+        catch (Exception ex) { throw new IllegalStateException("Could not store passkey registration challenge.", ex); }
+    }
+
+    private String assertionRequestJson(AssertionRequest request) {
+        try { return request.toJson(); }
+        catch (Exception ex) { throw new IllegalStateException("Could not store passkey sign-in challenge.", ex); }
     }
 
     private User authenticatedUser(String email, String password) {
