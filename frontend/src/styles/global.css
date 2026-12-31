@@ -9291,3 +9291,48 @@ body:has(.owner-dashboard) {
   color: #087f67;
   opacity: 1;
 }
+
+
+/* Orders dashboard — date-only day filters (keeps original order cards untouched) */
+.orders-dashboard-section .order-day-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin: 14px 0 16px;
+}
+.orders-dashboard-section .order-day-filter-button {
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid rgba(218, 190, 132, .48);
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(244, 235, 214, .96), rgba(225, 215, 190, .96));
+  color: #183c2d;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255,255,255,.7);
+  transition: transform .2s ease, background .2s ease, border-color .2s ease;
+}
+.orders-dashboard-section .order-day-filter-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(231, 199, 132, .9);
+}
+.orders-dashboard-section .order-day-filter-button.is-active {
+  border-color: #e6c783;
+  background: linear-gradient(135deg, #176448, #0a3c2d);
+  color: #fff2d2;
+  box-shadow: 0 5px 14px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.14);
+}
+@media (max-width: 600px) {
+  .orders-dashboard-section .order-day-filter-bar {
+    gap: 7px;
+  }
+  .orders-dashboard-section .order-day-filter-button {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+}
