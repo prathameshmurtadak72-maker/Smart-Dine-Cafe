@@ -1329,30 +1329,6 @@ export default function OwnerDashboard() {
                           <p className="order-day-empty">No orders received on this day.</p>
                         ) : (
                           <div className="orders-list">
-                                        <div className="order-day-accordion">
-              {orderDayGroups.map(day => {
-                const isOpen = expandedOrderDayKey === day.key;
-                return (
-                  <section className={`order-day-group ${isOpen ? 'is-open' : ''} ${day.isToday ? 'is-current-day' : ''}`} key={day.key}>
-                    <button
-                      type="button"
-                      className="order-day-toggle"
-                      onClick={() => setExpandedOrderDayKey(current => current === day.key ? '' : day.key)}
-                      aria-expanded={isOpen}
-                    >
-                      <span className="order-day-heading">
-                        <strong>{day.isToday ? 'Today' : day.label}</strong>
-                        {day.isToday && <small>{day.label}</small>}
-                      </span>
-                      <span className="order-day-count">{day.orders.length} {day.orders.length === 1 ? 'order' : 'orders'}</span>
-                      <span className="order-day-chevron" aria-hidden="true">{isOpen ? '−' : '+'}</span>
-                    </button>
-                    {isOpen && (
-                      <div className="orders-viewport" id={`orders-viewport-${day.key}`}>
-                        {day.orders.length === 0 ? (
-                          <p className="order-day-empty">No orders received on this day.</p>
-                        ) : (
-                          <div className="orders-list">
                             {day.orders.map(order => (
                                 <article
                   className={`order-card ${newOrderIds.includes(order.id) ? 'order-card-new' : ''}`}
@@ -1494,9 +1470,6 @@ export default function OwnerDashboard() {
                 );
               })}
             </div>
-          </>
-        )}
-      </section>
 
       <section className="owner-section wifi-settings-section" id="billing-upi">
         <div className="section-heading">
