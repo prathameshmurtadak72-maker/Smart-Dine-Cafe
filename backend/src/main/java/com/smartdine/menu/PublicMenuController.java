@@ -85,8 +85,8 @@ public class PublicMenuController {
                 table.getSeats(),
                 restaurant.isWifiEnabled(),
                 restaurant.isWifiEnabled() ? restaurant.getWifiSsid() : null,
-                restaurant.isTaxEnabled(),
-                restaurant.getTaxRate(),
+                true,
+                new BigDecimal("5.00"),
                 restaurant.getUpiId(),
                 restaurant.getUpiPayeeName(),
                 categories
