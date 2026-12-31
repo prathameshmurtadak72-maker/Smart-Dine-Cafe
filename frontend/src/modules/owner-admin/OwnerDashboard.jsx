@@ -122,7 +122,7 @@ export default function OwnerDashboard() {
   const [soundEnabled, setSoundEnabled] = useState(false);
   const knownOrderIds = useRef(null);
   const [newOrderIds, setNewOrderIds] = useState([]);
-  const [ordersPanelExpanded, setOrdersPanelExpanded] = useState(false);
+  const [expandedOrderDayKey, setExpandedOrderDayKey] = useState(() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
   const audioContextRef = useRef(null);
 
   function enableOrderSound() {
@@ -576,10 +576,30 @@ export default function OwnerDashboard() {
     return matchesSearch && matchesStatus && matchesDate;
   });
 
-  const ORDERS_PREVIEW_COUNT = 4;
-  const visibleOrders = ordersPanelExpanded
-    ? filteredOrders
-    : filteredOrders.slice(0, ORDERS_PREVIEW_COUNT);
+  const getOrderDayKey = value => {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return 'unknown-date';
+    return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+  };
+  const todayOrderDayKey = getOrderDayKey(new Date());
+  const orderDayGroupsMap = new Map();
+  filteredOrders.forEach(order => {
+    const key = getOrderDayKey(order.createdAt);
+    if (!orderDayGroupsMap.has(key)) orderDayGroupsMap.set(key, []);
+    orderDayGroupsMap.get(key).push(order);
+  });
+  if (!orderDayGroupsMap.has(todayOrderDayKey)) orderDayGroupsMap.set(todayOrderDayKey, []);
+  const orderDayGroups = Array.from(orderDayGroupsMap.entries())
+    .sort(([a], [b]) => b.localeCompare(a))
+    .map(([key, dayOrders]) => {
+      const date = key === 'unknown-date' ? null : new Date(key + 'T00:00:00');
+      return {
+        key,
+        orders: dayOrders,
+        label: date ? date.toLocaleDateString('en-IN', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }) : 'Date not available',
+        isToday: key === todayOrderDayKey
+      };
+    });
 
   const exportOrdersCsv = () => {
     const quote = value =>
@@ -1289,7 +1309,31 @@ export default function OwnerDashboard() {
               Showing {visibleOrders.length} of {filteredOrders.length} filtered orders ({orders.length} total)
             </p>
 
-            <div className="orders-panel-controls" aria-label="Order panel controls">
+            <div className="order-day-accordion">
+              {orderDayGroups.map(day => {
+                const isOpen = expandedOrderDayKey === day.key;
+                return (
+                  <section className={`order-day-group ${isOpen ? 'is-open' : ''} ${day.isToday ? 'is-current-day' : ''}`} key={day.key}>
+                    <button
+                      type="button"
+                      className="order-day-toggle"
+                      onClick={() => setExpandedOrderDayKey(current => current === day.key ? '' : day.key)}
+                      aria-expanded={isOpen}
+                    >
+                      <span className="order-day-heading">
+                        <strong>{day.isToday ? 'Today' : day.label}</strong>
+                        {day.isToday && <small>{day.label}</small>}
+                      </span>
+                      <span className="order-day-count">{day.orders.length} {day.orders.length === 1 ? 'order' : 'orders'}</span>
+                      <span className="order-day-chevron" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+                    </button>
+                    {isOpen && (
+                      <div className="orders-viewport" id={`orders-viewport-${day.key}`}>
+                        {day.orders.length === 0 ? (
+                          <p className="order-day-empty">No orders received on this day.</p>
+                        ) : (
+                          <div className="orders-list">
+                                        <div className="orders-panel-controls" aria-label="Order panel controls">
               <span className="orders-panel-hint">
                 {ordersPanelExpanded ? `All ${filteredOrders.length} orders are visible` : `Showing first ${Math.min(4, filteredOrders.length)} orders`}
               </span>
@@ -1312,7 +1356,7 @@ export default function OwnerDashboard() {
 
             <div className="orders-viewport" id="orders-viewport">
               <div className="orders-list">
-              {visibleOrders.map(order => (
+              {day.orders.map(order => (
                                 <article
                   className={`order-card ${newOrderIds.includes(order.id) ? 'order-card-new' : ''}`}
                   key={order.id}
@@ -1444,8 +1488,14 @@ export default function OwnerDashboard() {
                     </div>
                   )}
                 </article>
-              ))}
-              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </section>
+                );
+              })}
             </div>
           </>
         )}
