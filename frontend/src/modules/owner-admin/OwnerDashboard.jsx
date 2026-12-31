@@ -122,7 +122,7 @@ export default function OwnerDashboard() {
   const [soundEnabled, setSoundEnabled] = useState(false);
   const knownOrderIds = useRef(null);
   const [newOrderIds, setNewOrderIds] = useState([]);
-  const [expandedOrderDayKey, setExpandedOrderDayKey] = useState(() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
+  const [expandedOrderDayKey, setExpandedOrderDayKey] = useState(null);
   const audioContextRef = useRef(null);
 
   function enableOrderSound() {
@@ -1307,13 +1307,16 @@ export default function OwnerDashboard() {
 
             <div className="order-day-accordion">
               {orderDayGroups.map(day => {
-                const isOpen = expandedOrderDayKey === day.key;
+                const firstOrderDayKey = orderDayGroups.find(group => group.orders.length > 0)?.key || todayOrderDayKey;
+                const isOpen = expandedOrderDayKey === null
+                  ? day.key === firstOrderDayKey
+                  : expandedOrderDayKey === day.key;
                 return (
                   <section className={`order-day-group ${isOpen ? 'is-open' : ''} ${day.isToday ? 'is-current-day' : ''}`} key={day.key}>
                     <button
                       type="button"
                       className="order-day-toggle"
-                      onClick={() => setExpandedOrderDayKey(current => current === day.key ? '' : day.key)}
+                      onClick={() => setExpandedOrderDayKey(current => current === day.key ? '__closed__' : day.key)}
                       aria-expanded={isOpen}
                     >
                       <span className="order-day-heading">
