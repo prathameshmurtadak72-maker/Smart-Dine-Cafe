@@ -40,7 +40,7 @@ public class WebAuthnCredentialRepository implements CredentialRepository {
         Set<PublicKeyCredentialDescriptor> result = new HashSet<>();
         jdbc.query("SELECT c.credential_id FROM webauthn_credentials c " +
                 "JOIN users u ON u.id = c.user_id WHERE lower(u.email) = lower(?)",
-                rs -> result.add(PublicKeyCredentialDescriptor.builder()
+                (org.springframework.jdbc.core.RowCallbackHandler) rs -> result.add(PublicKeyCredentialDescriptor.builder()
                         .id(new ByteArray(rs.getBytes("credential_id")))
                         .type(PublicKeyCredentialType.PUBLIC_KEY).build()), username);
         return result;
