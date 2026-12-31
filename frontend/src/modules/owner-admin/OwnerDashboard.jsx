@@ -1470,6 +1470,9 @@ export default function OwnerDashboard() {
                 );
               })}
             </div>
+          </>
+        )}
+      </section>
 
       <section className="owner-section wifi-settings-section" id="billing-upi">
         <div className="section-heading">
