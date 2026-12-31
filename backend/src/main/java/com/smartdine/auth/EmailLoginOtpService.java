@@ -6,7 +6,6 @@ import com.smartdine.users.UserRepository;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
-import java.time.Duration;
 import java.util.HexFormat;
 import java.util.Locale;
 import java.util.UUID;
@@ -46,7 +45,7 @@ public class EmailLoginOtpService {
         this.fromAddress = fromAddress;
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = ResponseStatusException.class)
     public UUID request(String email, String password) {
         if (!enabled) throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
                 "Email OTP is not configured yet. Password login remains available.");
@@ -79,7 +78,6 @@ public class EmailLoginOtpService {
         return challengeId;
     }
 
-    @Transactional
     public String verify(UUID challengeId, String code) {
         if (challengeId == null) throw invalidCode();
         var rows = jdbc.query("SELECT user_id, otp_hash, attempts FROM email_login_otps " +
