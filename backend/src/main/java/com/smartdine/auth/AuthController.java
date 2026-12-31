@@ -45,26 +45,26 @@ public class AuthController {
     }
 
     @PostMapping("/login/passkey/register/options")
-    ResponseEntity<Map<String, Object>> passkeyRegistrationOptions(@RequestBody PasskeyRegistrationRequest request) {
+    ResponseEntity<Map<String, Object>> passkeyRegistrationOptions(@Valid @RequestBody PasskeyRegistrationRequest request) {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .body(webAuthn.registrationOptions(request.email(), request.password()));
     }
 
     @PostMapping("/login/passkey/register/verify")
-    ResponseEntity<Map<String, String>> verifyPasskeyRegistration(@RequestBody PasskeyRegistrationVerifyRequest request) {
+    ResponseEntity<Map<String, String>> verifyPasskeyRegistration(@Valid @RequestBody PasskeyRegistrationVerifyRequest request) {
         webAuthn.finishRegistration(request.challengeId(), request.email(), request.password(), request.credential());
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .body(Map.of("message", "Passkey added to this account."));
     }
 
     @PostMapping("/login/passkey/assertion/options")
-    ResponseEntity<Map<String, Object>> passkeyAssertionOptions(@RequestBody PasskeyAssertionRequest request) {
+    ResponseEntity<Map<String, Object>> passkeyAssertionOptions(@Valid @RequestBody PasskeyAssertionRequest request) {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .body(webAuthn.assertionOptions(request.email()));
     }
 
     @PostMapping("/login/passkey/assertion/verify")
-    ResponseEntity<Map<String, String>> verifyPasskeyAssertion(@RequestBody PasskeyAssertionVerifyRequest request) {
+    ResponseEntity<Map<String, String>> verifyPasskeyAssertion(@Valid @RequestBody PasskeyAssertionVerifyRequest request) {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .body(Map.of("accessToken", webAuthn.finishAssertion(request.challengeId(), request.credential())));
     }
