@@ -110,6 +110,7 @@ export default function OwnerDashboard() {
   const [orderSearch, setOrderSearch] = useState('');
   const [orderStatusFilter, setOrderStatusFilter] = useState('ALL');
   const [orderDateFilter, setOrderDateFilter] = useState('');
+  const [selectedOrderDayKey, setSelectedOrderDayKey] = useState(() => new Date().toLocaleDateString('en-CA'));
   const [customerSearch, setCustomerSearch] = useState('');
   const [customerResults, setCustomerResults] = useState(null);
   const [customerSearchLoading, setCustomerSearchLoading] = useState(false);
@@ -574,6 +575,27 @@ export default function OwnerDashboard() {
 
     return matchesSearch && matchesStatus && matchesDate;
   });
+
+  const todayOrderDayKey = new Date().toLocaleDateString('en-CA');
+  const orderDayKeys = Array.from(new Set(
+    (orders || [])
+      .map(order => order.createdAt ? new Date(order.createdAt).toLocaleDateString('en-CA') : '')
+      .filter(Boolean)
+  )).sort((a, b) => b.localeCompare(a));
+  const orderDayOptions = Array.from(new Set([todayOrderDayKey, ...orderDayKeys]));
+  const visibleOrders = filteredOrders.filter(order => {
+    const dayKey = order.createdAt ? new Date(order.createdAt).toLocaleDateString('en-CA') : '';
+    return dayKey === (selectedOrderDayKey || todayOrderDayKey);
+  });
+  const formatOrderDayLabel = dayKey => {
+    const [year, month, day] = dayKey.split('-').map(Number);
+    return new Date(year, month - 1, day).toLocaleDateString('en-IN', {
+      weekday: 'long',
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
+    });
+  };
 
   const exportOrdersCsv = () => {
     const quote = value =>
@@ -1258,7 +1280,10 @@ export default function OwnerDashboard() {
               <input
                 type="date"
                 value={orderDateFilter}
-                onChange={e => setOrderDateFilter(e.target.value)}
+                onChange={e => {
+                  setOrderDateFilter(e.target.value);
+                  setSelectedOrderDayKey(e.target.value || todayOrderDayKey);
+                }}
                 aria-label="Filter orders by date"
               />
 
@@ -1273,15 +1298,35 @@ export default function OwnerDashboard() {
                   setOrderSearch('');
                   setOrderStatusFilter('ALL');
                   setOrderDateFilter('');
+                  setSelectedOrderDayKey(todayOrderDayKey);
                 }}
               >
                 Clear Filters
               </button>
             </div>
 
+            <div className="order-day-filter-bar" aria-label="Filter orders by day">
+              {orderDayOptions.map(dayKey => (
+                <button
+                  type="button"
+                  key={dayKey}
+                  className={`order-day-filter-button ${(selectedOrderDayKey || todayOrderDayKey) === dayKey ? 'is-active' : ''}`}
+                  aria-pressed={(selectedOrderDayKey || todayOrderDayKey) === dayKey}
+                  onClick={() => {
+                    setSelectedOrderDayKey(dayKey);
+                    setOrderDateFilter('');
+                  }}
+                >
+                  {dayKey === todayOrderDayKey
+                    ? `Today · ${formatOrderDayLabel(dayKey)}`
+                    : formatOrderDayLabel(dayKey)}
+                </button>
+              ))}
+            </div>
+
             <div className="orders-viewport">
               <div className="orders-list">
-                {filteredOrders.map(order => (
+                {visibleOrders.map(order => (
               <article
                 className={`order-card ${newOrderIds.includes(order.id) ? 'order-card-new' : ''}`}
                 key={order.id}
