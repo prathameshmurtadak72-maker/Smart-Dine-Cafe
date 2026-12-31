@@ -9391,3 +9391,50 @@ body:has(.owner-dashboard) {
 .auth-otp-back { background: transparent; }
 .auth-otp-option:disabled,
 .auth-otp-panel button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+
+/* Authentication: WebAuthn passkey actions */
+.auth-passkey-actions {
+  display: grid;
+  gap: 9px;
+  margin-top: 10px;
+}
+.auth-passkey-button,
+.auth-passkey-setup {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid rgba(221, 194, 135, .62);
+  border-radius: 12px;
+  color: #f7ebd0;
+  background: linear-gradient(120deg, rgba(20, 83, 60, .96), rgba(8, 45, 35, .98));
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.auth-passkey-button {
+  border-color: rgba(228, 203, 151, .85);
+  background: linear-gradient(120deg, #b99756, #806334);
+  color: #142b20;
+  box-shadow: 0 7px 20px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.auth-passkey-button:hover,
+.auth-passkey-setup:hover {
+  transform: translateY(-1px);
+  border-color: #f2d99f;
+  box-shadow: 0 9px 22px rgba(0, 0, 0, .22);
+}
+.auth-passkey-button:disabled,
+.auth-passkey-setup:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+.auth-passkey-note {
+  margin: 0;
+  color: rgba(238, 229, 207, .76);
+  font-size: .76rem;
+  line-height: 1.45;
+  text-align: center;
+}
