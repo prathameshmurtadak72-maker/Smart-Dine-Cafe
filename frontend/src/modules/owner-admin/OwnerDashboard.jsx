@@ -1342,10 +1342,12 @@ export default function OwnerDashboard() {
 
                     {order.items?.map((item, index) => (
                       <div className="order-item" key={`${item.menuItemId}-${index}`}>
-                        <span>{item.itemName} × {item.quantity}</span>
-                        <strong>{formatINR(item.lineTotal)}</strong>
+                        <span>{item.itemName} × {item.quantity}
+                          <small className="order-item-gst-detail">GST {Number(order.taxRate || 0).toFixed(2)}% included · Base {formatINR(item.lineTotal)}</small>
+                        </span>
+                        <strong>{formatINR(Number((Number(item.lineTotal || 0) * (1 + Number(order.taxRate || 0) / 100)).toFixed(2)))}</strong>
                       </div>
-                    ))}
+                   ))}
                   </div>
 
                   {order.customerNote && (
