@@ -1305,10 +1305,6 @@ export default function OwnerDashboard() {
               </button>
             </div>
 
-            <p className="order-filter-count">
-              Showing {visibleOrders.length} of {filteredOrders.length} filtered orders ({orders.length} total)
-            </p>
-
             <div className="order-day-accordion">
               {orderDayGroups.map(day => {
                 const isOpen = expandedOrderDayKey === day.key;
@@ -1333,30 +1329,31 @@ export default function OwnerDashboard() {
                           <p className="order-day-empty">No orders received on this day.</p>
                         ) : (
                           <div className="orders-list">
-                                        <div className="orders-panel-controls" aria-label="Order panel controls">
-              <span className="orders-panel-hint">
-                {ordersPanelExpanded ? `All ${filteredOrders.length} orders are visible` : `Showing first ${Math.min(4, filteredOrders.length)} orders`}
-              </span>
-              <div className="orders-panel-buttons">
-                <button
-                  type="button"
-                  className={ordersPanelExpanded ? 'orders-toggle-button is-expanded' : 'orders-toggle-button'}
-                  onClick={() => setOrdersPanelExpanded(value => !value)}
-                  aria-expanded={ordersPanelExpanded}
-                  aria-controls="orders-viewport"
-                  aria-label={ordersPanelExpanded ? 'Collapse orders to first four' : 'Expand to show all orders'}
-                  title={ordersPanelExpanded ? 'Show only first 4 orders' : 'Show all orders'}
-                  disabled={filteredOrders.length <= ORDERS_PREVIEW_COUNT}
-                >
-                  <span className="orders-toggle-chevron" aria-hidden="true">{ordersPanelExpanded ? '⌃' : '⌄'}</span>
-                  {ordersPanelExpanded ? 'Show only 4 orders' : `Show ${Math.max(0, filteredOrders.length - ORDERS_PREVIEW_COUNT)} more orders`}
-                </button>
-              </div>
-            </div>
-
-            <div className="orders-viewport" id="orders-viewport">
-              <div className="orders-list">
-              {day.orders.map(order => (
+                                        <div className="order-day-accordion">
+              {orderDayGroups.map(day => {
+                const isOpen = expandedOrderDayKey === day.key;
+                return (
+                  <section className={`order-day-group ${isOpen ? 'is-open' : ''} ${day.isToday ? 'is-current-day' : ''}`} key={day.key}>
+                    <button
+                      type="button"
+                      className="order-day-toggle"
+                      onClick={() => setExpandedOrderDayKey(current => current === day.key ? '' : day.key)}
+                      aria-expanded={isOpen}
+                    >
+                      <span className="order-day-heading">
+                        <strong>{day.isToday ? 'Today' : day.label}</strong>
+                        {day.isToday && <small>{day.label}</small>}
+                      </span>
+                      <span className="order-day-count">{day.orders.length} {day.orders.length === 1 ? 'order' : 'orders'}</span>
+                      <span className="order-day-chevron" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+                    </button>
+                    {isOpen && (
+                      <div className="orders-viewport" id={`orders-viewport-${day.key}`}>
+                        {day.orders.length === 0 ? (
+                          <p className="order-day-empty">No orders received on this day.</p>
+                        ) : (
+                          <div className="orders-list">
+                            {day.orders.map(order => (
                                 <article
                   className={`order-card ${newOrderIds.includes(order.id) ? 'order-card-new' : ''}`}
                   key={order.id}
