@@ -612,9 +612,9 @@ img {
   min-height: 100vh;
   padding: 45px 20px;
   background:
-    radial-gradient(circle at 12% 18%, rgba(198,161,91,.15), transparent 28%),
-    radial-gradient(circle at 88% 80%, rgba(18,107,78,.13), transparent 30%),
-    linear-gradient(135deg, #f5f6f0, #fcfbf7);
+    linear-gradient(115deg, rgba(2, 18, 12, .52), rgba(2, 24, 16, .72)),
+    url('/images/log%20in%20back%20image%20.png') center / cover no-repeat,
+    #082b20;
 }
 
 .auth-decoration {
@@ -643,10 +643,11 @@ img {
   position: relative;
   width: min(100%, 510px);
   padding: 42px;
-  border: 1px solid rgba(255,255,255,.85);
+  border: 1px solid rgba(231, 196, 116, .72);
   border-radius: 27px;
-  background: rgba(255,255,255,.88);
-  box-shadow: 0 25px 80px rgba(13,59,42,.12);
+  background: linear-gradient(145deg, rgba(4, 48, 33, .91), rgba(2, 28, 20, .88));
+  color: #fffaf0;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, .42), inset 0 0 35px rgba(230, 190, 105, .08);
   backdrop-filter: blur(18px);
   animation: authCardEnter .6s cubic-bezier(.2,.8,.2,1) both;
 }
@@ -680,7 +681,7 @@ img {
 
 .auth-brand-name {
   margin: 0;
-  color: var(--emerald-deep);
+  color: #f2d58f;
   font-family: 'Playfair Display', serif;
   font-size: 19px;
   font-weight: 700;
@@ -709,7 +710,7 @@ img {
 
 .auth-heading h1 {
   margin: 12px 0 10px;
-  color: var(--emerald-deep);
+  color: #fffaf0;
   font-family: 'Playfair Display', serif;
   font-size: clamp(28px, 5vw, 36px);
   line-height: 1.2;
@@ -718,7 +719,7 @@ img {
 
 .auth-heading p {
   margin: 0;
-  color: var(--muted);
+  color: rgba(255, 250, 240, .78);
   font-size: 13px;
   line-height: 1.8;
 }
@@ -735,12 +736,19 @@ img {
 
 .auth-form input {
   min-height: 51px;
-  background: #fcfdfb;
+  border-color: rgba(225, 203, 151, .55);
+  background: rgba(255, 255, 255, .09);
+  color: #fffaf0;
   font-size: 13px;
 }
 
+.auth-form input:focus {
+  border-color: #e9c875;
+  box-shadow: 0 0 0 3px rgba(233, 200, 117, .15);
+}
+
 .auth-form input::placeholder {
-  color: #aab2aa;
+  color: rgba(255, 250, 240, .58);
 }
 
 .auth-error {
@@ -764,8 +772,8 @@ img {
   padding: 0 19px;
   border: 1px solid rgba(255,255,255,.16);
   border-radius: 12px;
-  background: linear-gradient(110deg, #073b2c, #126b4e);
-  color: white;
+  background: linear-gradient(110deg, #d5a83f, #f6dc91);
+  color: #17251a;
   font-size: 13px;
   letter-spacing: .2px;
   box-shadow: 0 9px 22px rgba(18,107,78,.18);
@@ -791,12 +799,12 @@ img {
   justify-content: center;
   gap: 6px;
   margin-top: 24px;
-  color: var(--muted);
+  color: rgba(255, 250, 240, .78);
   font-size: 12px;
 }
 
 .auth-switch a {
-  color: var(--emerald);
+  color: #f2d58f;
   font-weight: 800;
 }
 
@@ -807,8 +815,8 @@ img {
   gap: 8px;
   margin-top: 27px;
   padding-top: 20px;
-  border-top: 1px solid #edf0e9;
-  color: #929a91;
+  border-top: 1px solid rgba(231, 196, 116, .28);
+  color: rgba(255, 250, 240, .62);
   font-size: 10px;
   text-align: center;
 }
