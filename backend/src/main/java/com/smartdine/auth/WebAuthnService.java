@@ -98,7 +98,7 @@ public class WebAuthnService {
         }
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = ResponseStatusException.class)
     public void finishRegistration(UUID challengeId, String email, String password, Map<String, Object> credential) {
         User user = authenticatedUser(email, password);
         Challenge challenge = consumeChallenge(challengeId, "REGISTRATION");
@@ -124,7 +124,7 @@ public class WebAuthnService {
         }
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = ResponseStatusException.class)
     public String finishAssertion(UUID challengeId, Map<String, Object> credential) {
         Challenge challenge = consumeChallenge(challengeId, "AUTHENTICATION");
         try {
