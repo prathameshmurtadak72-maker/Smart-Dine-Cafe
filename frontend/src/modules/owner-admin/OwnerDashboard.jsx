@@ -590,7 +590,7 @@ export default function OwnerDashboard() {
   });
   if (!orderDayGroupsMap.has(todayOrderDayKey)) orderDayGroupsMap.set(todayOrderDayKey, []);
   const orderDayGroups = Array.from(orderDayGroupsMap.entries())
-    .sort(([a], [b]) => b.localeCompare(a))
+    .sort(([a], [b]) => a === todayOrderDayKey ? -1 : b === todayOrderDayKey ? 1 : b.localeCompare(a))
     .map(([key, dayOrders]) => {
       const date = key === 'unknown-date' ? null : new Date(key + 'T00:00:00');
       return {
@@ -1306,10 +1306,18 @@ export default function OwnerDashboard() {
             </div>
 
             <div className="order-day-accordion">
+              {orderDayGroups.length === 0 && (
+                <section className="order-day-group is-current-day">
+                  <div className="order-day-toggle">
+                    <span className="order-day-heading"><strong>Today</strong><small>{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}</small></span>
+                    <span className="order-day-count">0 orders</span>
+                  </div>
+                  <p className="order-day-empty">No orders match the selected filters.</p>
+                </section>
+              )}
               {orderDayGroups.map(day => {
-                const firstOrderDayKey = orderDayGroups.find(group => group.orders.length > 0)?.key || todayOrderDayKey;
                 const isOpen = expandedOrderDayKey === null
-                  ? day.key === firstOrderDayKey
+                  ? day.isToday
                   : expandedOrderDayKey === day.key;
                 return (
                   <section className={`order-day-group ${isOpen ? 'is-open' : ''} ${day.isToday ? 'is-current-day' : ''}`} key={day.key}>
