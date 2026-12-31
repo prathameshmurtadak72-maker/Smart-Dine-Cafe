@@ -11,10 +11,12 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
     private final AuthService service;
     private final PasswordRecoveryService recovery;
+    private final EmailLoginOtpService emailOtp;
 
-    public AuthController(AuthService service, PasswordRecoveryService recovery) {
+    public AuthController(AuthService service, PasswordRecoveryService recovery, EmailLoginOtpService emailOtp) {
         this.service = service;
         this.recovery = recovery;
+        this.emailOtp = emailOtp;
     }
 
     @PostMapping("/register")
@@ -25,6 +27,19 @@ public class AuthController {
     @PostMapping("/login")
     Map<String, String> login(@Valid @RequestBody LoginRequest request) {
         return Map.of("accessToken", service.login(request));
+    }
+
+    @PostMapping("/login/request-otp")
+    ResponseEntity<Map<String, Object>> requestLoginOtp(@Valid @RequestBody LoginOtpRequest request) {
+        var challengeId = emailOtp.request(request.email(), request.password());
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                .body(Map.of("challengeId", challengeId, "message", "Verification code sent to your email."));
+    }
+
+    @PostMapping("/login/verify-otp")
+    ResponseEntity<Map<String, String>> verifyLoginOtp(@Valid @RequestBody VerifyLoginOtpRequest request) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                .body(Map.of("accessToken", emailOtp.verify(request.challengeId(), request.code())));
     }
 
     @PostMapping("/forgot-password")
