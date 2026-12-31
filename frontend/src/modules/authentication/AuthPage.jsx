@@ -66,7 +66,8 @@ function finishLoginWithToken(accessToken) {
   window.location.assign(claims.role === 'KITCHEN' ? '/kitchen' :
     ['MANAGER', 'WAITER', 'CASHIER'].includes(claims.role) ? '/staff-portal' : '/owner');
 }
-\nexport default function AuthPage({ register }) {
+
+export default function AuthPage({ register }) {
   const [loginRestaurantName, setLoginRestaurantName] = useState(() => {
     const saved = localStorage.getItem('restaurant-name') || '';
     return ['YOUR RESTAURANT', 'Your Restaurant'].includes(saved) ? '' : saved;
