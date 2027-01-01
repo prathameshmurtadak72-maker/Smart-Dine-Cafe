@@ -18,6 +18,12 @@ function bufferToBase64Url(value) {
 }
 
 function decodeCreationOptions(publicKey) {
+  // Yubico's toCredentialsCreateJson() already wraps options in { publicKey: ... }.
+  // Accept both the wrapped API response and a flattened WebAuthn options object.
+  publicKey = publicKey?.publicKey || publicKey;
+  if (!publicKey?.challenge || !publicKey?.user?.id) {
+    throw new Error('Passkey registration options are incomplete. Please refresh and try again.');
+  }
   return {
     ...publicKey,
     challenge: base64UrlToBuffer(publicKey.challenge),
@@ -27,6 +33,11 @@ function decodeCreationOptions(publicKey) {
 }
 
 function decodeRequestOptions(publicKey) {
+  // Yubico's toCredentialsGetJson() already wraps options in { publicKey: ... }.
+  publicKey = publicKey?.publicKey || publicKey;
+  if (!publicKey?.challenge) {
+    throw new Error('Passkey sign-in options are incomplete. Please refresh and try again.');
+  }
   return {
     ...publicKey,
     challenge: base64UrlToBuffer(publicKey.challenge),
