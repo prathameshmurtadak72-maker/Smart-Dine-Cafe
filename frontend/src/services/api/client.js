@@ -24,15 +24,20 @@ export async function api(path, body, method) {
   }
 
   if (!res.ok) {
-    const raw = await res.text().catch(() => '');
     let message = '';
-    if (raw) {
-      try {
-        const data = JSON.parse(raw);
-        message = data.detail || data.message || data.title || '';
-      } catch {
-        message = raw.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim();
+    if (typeof res.text === 'function') {
+      const raw = await res.text().catch(() => '');
+      if (raw) {
+        try {
+          const data = JSON.parse(raw);
+          message = data.detail || data.message || data.title || '';
+        } catch {
+          message = raw.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim();
+        }
       }
+    } else if (typeof res.json === 'function') {
+      const data = await res.json().catch(() => ({}));
+      message = data.detail || data.message || data.title || '';
     }
     if (res.status === 404 && isPasskeyRequest && /No static resource/i.test(message)) {
       message = 'Passkey API is not available on the running backend. Restart/update the Smart Dine backend so its latest AuthController passkey endpoints are loaded.';
