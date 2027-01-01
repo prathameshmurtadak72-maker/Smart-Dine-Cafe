@@ -4,13 +4,17 @@ export async function api(path, body, method) {
 
   const requestMethod = method || (body ? 'POST' : 'GET');
 
-  const res = await fetch('/api/v1' + path, {
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const isPasskeyRequest = normalizedPath.startsWith('/auth/login/passkey/');
+  const res = await fetch('/api/v1' + normalizedPath, {
     method: requestMethod,
     headers: {
+      'Accept': 'application/json',
       ...(body !== undefined && { 'Content-Type': 'application/json' }),
       ...(token && { Authorization: `Bearer ${token}` })
     },
-    ...(body !== undefined && { body: JSON.stringify(body) })
+    ...(body !== undefined && { body: JSON.stringify(body) }),
+    ...(isPasskeyRequest && { cache: 'no-store' })
   });
 
   if (res.status === 401 && !path.startsWith('/auth')) {
@@ -20,8 +24,20 @@ export async function api(path, body, method) {
   }
 
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error(data.detail || data.message || 'Request failed.');
+    const raw = await res.text().catch(() => '');
+    let message = '';
+    if (raw) {
+      try {
+        const data = JSON.parse(raw);
+        message = data.detail || data.message || data.title || '';
+      } catch {
+        message = raw.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim();
+      }
+    }
+    if (res.status === 404 && isPasskeyRequest && /No static resource/i.test(message)) {
+      message = 'Passkey API is not available on the running backend. Restart/update the Smart Dine backend so its latest AuthController passkey endpoints are loaded.';
+    }
+    throw new Error(message || `Request failed (HTTP ${res.status}).`);
   }
 
   if (res.status === 204) return null;
