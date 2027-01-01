@@ -76,8 +76,6 @@ export default function AuthPage({ register }) {
   useEffect(() => { document.title = restaurantName; }, [restaurantName]);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [otpChallenge, setOtpChallenge] = useState('');
-  const [otpCode, setOtpCode] = useState('');
   const formRef = useRef(null);
 
   async function submit(e) {
@@ -217,40 +215,6 @@ export default function AuthPage({ register }) {
             {!busy && <span className="auth-button-arrow">→</span>}
           </button>
 
-          {!register && !otpChallenge && (
-            <button className="auth-otp-option" type="button" disabled={busy} onClick={async () => {
-              setBusy(true); setError('');
-              try {
-                const values = Object.fromEntries(new FormData(formRef.current));
-                const result = await api('/auth/login/request-otp', { email: values.email, password: values.password });
-                setOtpChallenge(result.challengeId);
-              } catch (err) { setError(err.message || 'Could not send verification code.'); }
-              finally { setBusy(false); }
-            }}>✉ Sign in with email OTP</button>
-          )}
-          {!register && otpChallenge && (
-            <div className="auth-otp-panel">
-              <p>We sent a 6-digit verification code to your registered email.</p>
-              <label>Email verification code
-                <input type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6}
-                  value={otpCode} onChange={event => setOtpCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
-                  placeholder="Enter 6-digit code" required />
-              </label>
-              <button className="auth-submit" type="button" disabled={busy || otpCode.length !== 6} onClick={async () => {
-                setBusy(true); setError('');
-                try {
-                  const data = await api('/auth/login/verify-otp', { challengeId: otpChallenge, code: otpCode });
-                  if (!data?.accessToken) throw new Error('Access token was not received.');
-                  sessionStorage.setItem('token', data.accessToken);
-                  const payload = data.accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-                  const claims = JSON.parse(decodeURIComponent(Array.from(atob(payload), c => '%' + c.charCodeAt(0).toString(16).padStart(2, '0')).join('')));
-                  window.location.assign(claims.role === 'KITCHEN' ? '/kitchen' : ['MANAGER', 'WAITER', 'CASHIER'].includes(claims.role) ? '/staff-portal' : '/owner');
-                } catch (err) { setError(err.message || 'Verification failed.'); }
-                finally { setBusy(false); }
-              }}>Verify code and sign in</button>
-              <button className="auth-otp-back" type="button" onClick={() => { setOtpChallenge(''); setOtpCode(''); }}>Back to password login</button>
-            </div>
-          )}
           {!register && (
             <div className="auth-passkey-actions">
               <button className="auth-passkey-button" type="button" disabled={busy} onClick={async () => {
