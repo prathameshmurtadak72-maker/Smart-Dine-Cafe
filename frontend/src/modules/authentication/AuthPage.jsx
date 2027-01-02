@@ -263,7 +263,7 @@ export default function AuthPage({ register }) {
   .auth-switch { margin-top: 9px; font-size: 10px; }
   .auth-footer { margin-top: 10px; padding-top: 8px; font-size: 9px; }
 
-.auth-page .auth-bio-graphic { display:block; width:100%; max-width:118px; height:auto; overflow:visible; }
+.auth-page .auth-bio-graphic { display:block; width:100%; max-width:78px; height:auto; overflow:visible; }
 .auth-page .auth-faceid-button { background:linear-gradient(145deg,#03182d,#020914 75%); border:1px solid rgba(20,173,255,.75); box-shadow:0 0 18px rgba(0,151,255,.2),inset 0 0 20px rgba(0,105,210,.12); }
 .auth-page .auth-fingerprint-button { background:linear-gradient(145deg,#031c14,#020d0a 75%); border:1px solid rgba(26,225,112,.65); box-shadow:0 0 18px rgba(0,220,105,.16),inset 0 0 20px rgba(0,150,75,.1); }
 .auth-page .auth-faceid-button:hover { box-shadow:0 0 24px rgba(0,175,255,.4),inset 0 0 22px rgba(0,105,210,.16); }
@@ -274,7 +274,7 @@ export default function AuthPage({ register }) {
 .auth-page .auth-scan-pulse { transform-origin:80px 80px; animation:authBioPulse 2.4s ease-in-out infinite; }
 @keyframes authBiometricSweep { 0%,100% { transform:translateY(-43px); opacity:.15; } 50% { transform:translateY(43px); opacity:1; } }
 @keyframes authBioPulse { 0%,100% { transform:scale(.92); opacity:.3; } 50% { transform:scale(1.05); opacity:.85; } }
-@media (max-width:600px) { .auth-page .auth-bio-graphic { max-width:88px; } .auth-page .auth-faceid-button,.auth-page .auth-fingerprint-button { min-height:104px; padding:7px; } }
+@media (max-width:600px) { .auth-page .auth-bio-graphic { max-width:60px; } .auth-page .auth-faceid-button,.auth-page .auth-fingerprint-button { min-height:76px; padding:6px; } }
 @media (prefers-reduced-motion:reduce) { .auth-page .auth-scan-line,.auth-page .auth-scan-pulse { animation:none; } }
 
 }
