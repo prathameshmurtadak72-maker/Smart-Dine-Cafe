@@ -68,6 +68,17 @@ function serializePasskeyCredential(credential) {
   };
 }
 
+function friendlyAuthError(error, fallback = 'Sign-in could not be completed. Please try again.') {
+  const message = String(error?.message || '');
+  if (/relying party id|registrable domain suffix|well-known\\/webauthn/i.test(message)) {
+    return 'Secure passkey sign-in is not configured for this web address yet. Please use email and password for now.';
+  }
+  if (/not allowed|security error/i.test(message)) {
+    return 'This device or browser could not start secure passkey sign-in. Please try email and password.';
+  }
+  return message && message.length < 180 ? message : fallback;
+}
+
 function finishLoginWithToken(accessToken) {
   if (!accessToken) throw new Error('Access token was not received.');
   sessionStorage.setItem('token', accessToken);
@@ -119,14 +130,38 @@ export default function AuthPage({ register }) {
       window.location.assign(claims.role === 'KITCHEN' ? '/kitchen' : ['MANAGER', 'WAITER', 'CASHIER'].includes(claims.role) ? '/staff-portal' : '/owner');
 
     } catch (err) {
-      setError(err.message || 'Something went wrong.');
+      setError(friendlyAuthError(err, 'Something went wrong.'));
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <main className="narrow auth-page">
+    <>
+      <style>{`.auth-page { min-height: 100vh; min-height: 100dvh; }
+.auth-card { max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px); overflow-y: auto; overscroll-behavior: contain; }
+.auth-error { max-width: 100%; padding: 8px 10px; font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+ .auth-page { min-height: 100vh; min-height: 100dvh; align-items: start; padding: 12px 10px; }
+ .auth-card { width: min(100%, 440px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); padding: 19px 16px; border-radius: 17px; }
+ .auth-brand { gap: 10px; padding-bottom: 14px; }
+ .auth-brand-icon { width: 40px; height: 40px; font-size: 22px; }
+ .auth-brand-name { font-size: 16px; }
+ .auth-heading { margin: 17px 0 14px; }
+ .auth-heading h1 { margin: 7px 0; font-size: clamp(23px, 7vw, 29px); }
+ .auth-heading p { font-size: 11px; line-height: 1.5; }
+ .auth-form { gap: 12px; }
+ .auth-form label { gap: 6px; font-size: 11px; }
+ .auth-form input { min-height: 43px; padding: 9px 11px; font-size: 12px; }
+ .auth-page .auth-submit { min-height: 46px; }
+ .auth-page .auth-passkey-actions { gap: 8px; margin-top: 2px; }
+ .auth-page .auth-passkey-actions .auth-faceid-button, .auth-page .auth-passkey-actions .auth-fingerprint-button { min-height: 44px; padding: 9px 11px; font-size: 11px; }
+ .auth-page .auth-passkey-actions .auth-passkey-register-link { min-height: 34px; }
+ .auth-page .auth-passkey-note { font-size: 9px; line-height: 1.4; }
+ .auth-switch { margin-top: 13px; font-size: 11px; }
+ .auth-footer { margin-top: 15px; padding-top: 12px; font-size: 9px; }
+}`}</style>
+      <main className="narrow auth-page">
       <div className="auth-decoration auth-decoration-one" />
       <div className="auth-decoration auth-decoration-two" />
 
@@ -243,7 +278,7 @@ export default function AuthPage({ register }) {
                     credential: serializePasskeyCredential(credential)
                   });
                   finishLoginWithToken(result.accessToken);
-                } catch (err) { setError(err.message || 'Face ID sign-in failed.'); }
+                } catch (err) { setError(friendlyAuthError(err, 'Face ID sign-in failed.')); }
                 finally { setBusy(false); }
               }}>◉ Sign in with Face ID</button>
 
@@ -262,7 +297,7 @@ export default function AuthPage({ register }) {
                     credential: serializePasskeyCredential(credential)
                   });
                   finishLoginWithToken(result.accessToken);
-                } catch (err) { setError(err.message || 'Fingerprint sign-in failed.'); }
+                } catch (err) { setError(friendlyAuthError(err, 'Fingerprint sign-in failed.')); }
                 finally { setBusy(false); }
               }}>▦ Sign in with Fingerprint</button>
 
@@ -290,7 +325,7 @@ export default function AuthPage({ register }) {
                     credential: serializePasskeyCredential(credential)
                   });
                   window.alert('Passkey successfully registered on this device. Your device will offer its supported biometric or screen-lock verification.');
-                } catch (err) { setError(err.message || 'Could not register a passkey.'); }
+                } catch (err) { setError(friendlyAuthError(err, 'Could not register a passkey.')); }
                 finally { setBusy(false); }
               }}>＋ Register this device first (email + password)</button>
               <p className="auth-passkey-note">Both buttons use your device's secure passkey. Your phone or computer chooses Face ID, fingerprint or screen lock based on what it supports.</p>
@@ -322,5 +357,6 @@ export default function AuthPage({ register }) {
         </div>
       </section>
     </main>
+    </>
   );
 }
