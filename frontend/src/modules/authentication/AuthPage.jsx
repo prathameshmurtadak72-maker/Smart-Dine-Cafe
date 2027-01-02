@@ -101,6 +101,38 @@ export default function AuthPage({ register }) {
   const [showPassword, setShowPassword] = useState(false);
   const formRef = useRef(null);
 
+  async function setupDeviceBiometric(label) {
+    setBusy(true);
+    setError('');
+    try {
+      if (!window.PublicKeyCredential || !navigator.credentials) {
+        throw new Error('This browser or device does not support secure biometric sign-in.');
+      }
+      const values = Object.fromEntries(new FormData(formRef.current));
+      if (!String(values.email || '').trim() || !String(values.password || '')) {
+        throw new Error('For first-time setup, enter your email and password above to verify your account.');
+      }
+      const options = await api('/auth/login/passkey/register/options', {
+        email: values.email, password: values.password
+      });
+      const credential = await navigator.credentials.create({
+        publicKey: decodeCreationOptions(options.publicKey)
+      });
+      if (!credential) throw new Error('Biometric setup was cancelled.');
+      await api('/auth/login/passkey/register/verify', {
+        challengeId: options.challengeId,
+        email: values.email,
+        password: values.password,
+        credential: serializePasskeyCredential(credential)
+      });
+      window.alert(label + ' setup request completed. Your device will use its available biometric or screen-lock method for future passkey sign-in.');
+    } catch (err) {
+      setError(friendlyAuthError(err, 'Biometric setup could not be completed.'));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function submit(e) {
     e.preventDefault();
     setBusy(true);
@@ -341,34 +373,9 @@ export default function AuthPage({ register }) {
               }}>▦ Sign in with Fingerprint</button>
 
               <p className="auth-passkey-note auth-biometric-instructions">First-time setup: enter your email and password, then choose a setup button. After setup, use biometric sign-in without typing your password.</p>
-              <button className="auth-passkey-register-link auth-biometric-setup" type="button" disabled={busy} onClick={async () => {
-                setBusy(true); setError('');
-                try {
-                  if (!window.PublicKeyCredential || !navigator.credentials) {
-                    throw new Error('This browser or device does not support secure biometric sign-in.');
-                  }
-                  const values = Object.fromEntries(new FormData(formRef.current));
-                  if (!String(values.email || '').trim() || !String(values.password || '')) {
-                    throw new Error('For first-time setup, enter your email and password above to verify your account.');
-                  }
-                  const options = await api('/auth/login/passkey/register/options', {
-                    email: values.email, password: values.password
-                  });
-                  const credential = await navigator.credentials.create({
-                    publicKey: decodeCreationOptions(options.publicKey)
-                  });
-                  if (!credential) throw new Error('Biometric setup was cancelled.');
-                  await api('/auth/login/passkey/register/verify', {
-                    challengeId: options.challengeId,
-                    email: values.email,
-                    password: values.password,
-                    credential: serializePasskeyCredential(credential)
-                  });
-                  window.alert('Biometric sign-in is now set up on this device. Next time, use Face ID or fingerprint when your device offers it.');
-                } catch (err) { setError(friendlyAuthError(err, 'Biometric setup could not be completed.')); }
-                finally { setBusy(false); }
-              }}>＋ Set up Face ID / Fingerprint on this device</button>
-              <p className="auth-passkey-note">Your device controls which biometric is available. The browser may call this a passkey; it is the secure technology used for Face ID or fingerprint sign-in. It cannot be forced to use one specific biometric.</p>
+              <button className="auth-passkey-register-link auth-biometric-setup auth-face-setup" type="button" disabled={busy} onClick={() => setupDeviceBiometric('Face unlock')}>＋ Set up Face Unlock</button>
+              <button className="auth-passkey-register-link auth-biometric-setup auth-fingerprint-setup" type="button" disabled={busy} onClick={() => setupDeviceBiometric('Fingerprint')}>＋ Set up Fingerprint Unlock</button>
+              <p className="auth-passkey-note">Both setup buttons use your device's secure platform authenticator. Your phone chooses the supported method; a website cannot force Face Unlock instead of fingerprint. The browser may call this a passkey.</p>
             </div>
           )}}
 
