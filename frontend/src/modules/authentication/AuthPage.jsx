@@ -144,6 +144,125 @@ export default function AuthPage({ register }) {
   const [showPassword, setShowPassword] = useState(false);
   const [loginSuccess, setLoginSuccess] = useState(false);
   const formRef = useRef(null);
+  const cursorCanvasRef = useRef(null);
+
+  // Login-only pointer trail. The canvas is absent on registration and every other route.
+  useEffect(() => {
+    if (register) return undefined;
+    const canvas = cursorCanvasRef.current;
+    const page = canvas?.closest('.auth-page');
+    const context = canvas?.getContext('2d');
+    if (!canvas || !page || !context) return undefined;
+
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return undefined;
+
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+    let active = true;
+    let lastTime = 0;
+    const trail = [];
+    const particles = [];
+    const maxTrail = 26;
+    const maxParticles = 54;
+
+    const resize = () => {
+      const bounds = page.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, window.innerWidth);
+      height = Math.max(1, window.innerHeight);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const onPointerMove = event => {
+      if (event.pointerType === 'touch') return;
+      const x = event.clientX;
+      const y = event.clientY;
+      trail.push({ x, y, life: 1 });
+      if (trail.length > maxTrail) trail.shift();
+      if (Math.random() > .58 && particles.length < maxParticles) {
+        particles.push({
+          x: x + (Math.random() - .5) * 12,
+          y: y + (Math.random() - .5) * 12,
+          vx: (Math.random() - .5) * .7,
+          vy: (Math.random() - .5) * .7,
+          life: 1,
+          radius: 1 + Math.random() * 2
+        });
+      }
+    };
+
+    const draw = time => {
+      if (!active) return;
+      const delta = Math.min(32, time - (lastTime || time));
+      lastTime = time;
+      context.clearRect(0, 0, width, height);
+
+      for (let i = trail.length - 1; i >= 0; i--) {
+        trail[i].life -= delta / 560;
+        if (trail[i].life <= 0) trail.splice(i, 1);
+      }
+
+      if (trail.length > 1) {
+        context.save();
+        context.lineCap = 'round';
+        context.lineJoin = 'round';
+        for (let i = 1; i < trail.length; i++) {
+          const a = trail[i - 1];
+          const b = trail[i];
+          const alpha = Math.max(0, Math.min(a.life, b.life));
+          context.beginPath();
+          context.moveTo(a.x, a.y);
+          context.lineTo(b.x, b.y);
+          context.strokeStyle = 'rgba(226,194,119,' + (alpha * .72) + ')';
+          context.lineWidth = 2.2 * alpha + .35;
+          context.shadowBlur = 13 * alpha;
+          context.shadowColor = i % 3 === 0 ? '#19c889' : '#e8c77e';
+          context.stroke();
+        }
+        context.restore();
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const particle = particles[i];
+        particle.x += particle.vx * (delta / 16);
+        particle.y += particle.vy * (delta / 16);
+        particle.life -= delta / 760;
+        if (particle.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        context.beginPath();
+        context.arc(particle.x, particle.y, particle.radius * particle.life, 0, Math.PI * 2);
+        context.fillStyle = i % 2 ? 'rgba(30,220,151,' + particle.life + ')' : 'rgba(255,218,145,' + particle.life + ')';
+        context.shadowBlur = 10 * particle.life;
+        context.shadowColor = i % 2 ? '#20d99a' : '#f3d28c';
+        context.fill();
+      }
+
+      frame = window.requestAnimationFrame(draw);
+    };
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    frame = window.requestAnimationFrame(draw);
+
+    return () => {
+      active = false;
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onPointerMove);
+      context.clearRect(0, 0, width, height);
+      trail.length = 0;
+      particles.length = 0;
+    };
+  }, [register]);
 
   async function setupDeviceBiometric(label) {
     setBusy(true);
@@ -320,6 +439,18 @@ export default function AuthPage({ register }) {
 @media (prefers-reduced-motion:reduce) { .auth-page .auth-scan-line,.auth-page .auth-scan-pulse { animation:none; } }
 
 }
+/* Login-only gold and emerald cursor trail; never shown on registration or app pages */
+.auth-page .auth-cursor-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.auth-page > .auth-decoration { position: absolute; z-index: 0; pointer-events: none; }
+.auth-page > .auth-card { position: relative; z-index: 2; }
+
 /* Reference-inspired charcoal glass and champagne-gold login treatment */
 .auth-page {
   background:
@@ -675,6 +806,7 @@ export default function AuthPage({ register }) {
 `}
 </style>
       <main className="narrow auth-page">
+      {!register && <canvas ref={cursorCanvasRef} className="auth-cursor-trail" aria-hidden="true" />}
       <div className="auth-decoration auth-decoration-one" />
       <div className="auth-decoration auth-decoration-two" />
 
