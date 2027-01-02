@@ -228,7 +228,7 @@ export default function AuthPage({ register }) {
 
           {!register && (
             <div className="auth-passkey-actions">
-              <button className="auth-passkey-button" type="button" disabled={busy} onClick={async () => {
+              <button className="auth-passkey-button auth-faceid-button" type="button" disabled={busy} onClick={async () => {
                 setBusy(true); setError('');
                 try {
                   if (!window.PublicKeyCredential || !navigator.credentials) {
@@ -243,11 +243,30 @@ export default function AuthPage({ register }) {
                     credential: serializePasskeyCredential(credential)
                   });
                   finishLoginWithToken(result.accessToken);
-                } catch (err) { setError(err.message || 'Passkey sign-in failed.'); }
+                } catch (err) { setError(err.message || 'Face ID sign-in failed.'); }
                 finally { setBusy(false); }
-              }}>◉ Sign in with Face ID / Fingerprint</button>
+              }}>◉ Sign in with Face ID</button>
 
-              <button className="auth-passkey-setup" type="button" disabled={busy} onClick={async () => {
+              <button className="auth-passkey-setup auth-fingerprint-button" type="button" disabled={busy} onClick={async () => {
+                setBusy(true); setError('');
+                try {
+                  if (!window.PublicKeyCredential || !navigator.credentials) {
+                    throw new Error('Passkeys are not supported by this browser or device.');
+                  }
+                  const values = Object.fromEntries(new FormData(formRef.current));
+                  if (!String(values.email || '').trim()) throw new Error('Enter your email address first.');
+                  const options = await api('/auth/login/passkey/assertion/options', { email: values.email });
+                  const credential = await navigator.credentials.get({ publicKey: decodeRequestOptions(options.publicKey) });
+                  const result = await api('/auth/login/passkey/assertion/verify', {
+                    challengeId: options.challengeId,
+                    credential: serializePasskeyCredential(credential)
+                  });
+                  finishLoginWithToken(result.accessToken);
+                } catch (err) { setError(err.message || 'Fingerprint sign-in failed.'); }
+                finally { setBusy(false); }
+              }}>▦ Sign in with Fingerprint</button>
+
+              <button className="auth-passkey-register-link" type="button" disabled={busy} onClick={async () => {
                 setBusy(true); setError('');
                 try {
                   if (!window.PublicKeyCredential || !navigator.credentials) {
@@ -255,7 +274,7 @@ export default function AuthPage({ register }) {
                   }
                   const values = Object.fromEntries(new FormData(formRef.current));
                   if (!String(values.email || '').trim() || !String(values.password || '')) {
-                    throw new Error('Enter your email and password to securely add a passkey.');
+                    throw new Error('Enter your email and password to register a passkey on this device.');
                   }
                   const options = await api('/auth/login/passkey/register/options', {
                     email: values.email, password: values.password
@@ -270,14 +289,13 @@ export default function AuthPage({ register }) {
                     password: values.password,
                     credential: serializePasskeyCredential(credential)
                   });
-                  setError('');
-                  window.alert('Passkey successfully added to this device. You can now sign in with it.');
-                } catch (err) { setError(err.message || 'Could not add a passkey.'); }
+                  window.alert('Passkey successfully registered on this device. Your device will offer its supported biometric or screen-lock verification.');
+                } catch (err) { setError(err.message || 'Could not register a passkey.'); }
                 finally { setBusy(false); }
-              }}>＋ Set up Face ID / Fingerprint on this device</button>
-              <p className="auth-passkey-note">Secure passkey sign-in. Your device may verify with Face ID, fingerprint or its screen lock.</p>
+              }}>＋ Register this device first (email + password)</button>
+              <p className="auth-passkey-note">Both buttons use your device's secure passkey. Your phone or computer chooses Face ID, fingerprint or screen lock based on what it supports.</p>
             </div>
-          )}
+          )}}
 
 
         </form>
