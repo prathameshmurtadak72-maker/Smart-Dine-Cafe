@@ -219,7 +219,7 @@ export default function AuthPage({ register }) {
           context.moveTo(a.x, a.y);
           context.lineTo(b.x, b.y);
           context.strokeStyle = 'rgba(226,194,119,' + (alpha * .48) + ')';
-          context.lineWidth = 3.8 * alpha + .8;
+          context.lineWidth = 7 * alpha + 1.8;
           context.shadowBlur = 23 * alpha;
           context.shadowColor = i % 3 === 0 ? '#19c889' : '#e8c77e';
           context.stroke();
