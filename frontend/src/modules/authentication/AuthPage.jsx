@@ -340,7 +340,7 @@ export default function AuthPage({ register }) {
                   finishLoginWithToken(result.accessToken);
                 } catch (err) { setError(friendlyAuthError(err, 'Face ID sign-in failed.')); }
                 finally { setBusy(false); }
-              }}>◉ Sign in with Face ID</button>
+              }} aria-label="Sign in with Face ID" title="Sign in with Face ID">🙂</button>
 
               <button className="auth-passkey-setup auth-fingerprint-button" type="button" disabled={busy} onClick={async () => {
                 setBusy(true); setError('');
@@ -359,7 +359,7 @@ export default function AuthPage({ register }) {
                   finishLoginWithToken(result.accessToken);
                 } catch (err) { setError(friendlyAuthError(err, 'Fingerprint sign-in failed.')); }
                 finally { setBusy(false); }
-              }}>▦ Sign in with Fingerprint</button>
+              }} aria-label="Sign in with Fingerprint" title="Sign in with Fingerprint">👆</button>
 
               <button className="auth-passkey-register-link auth-biometric-setup auth-face-setup" type="button" disabled={busy} onClick={() => setupDeviceBiometric('Face unlock')}>＋ Set up Face Unlock</button>
               <button className="auth-passkey-register-link auth-biometric-setup auth-fingerprint-setup" type="button" disabled={busy} onClick={() => setupDeviceBiometric('Fingerprint')}>＋ Set up Fingerprint Unlock</button>
