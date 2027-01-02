@@ -245,7 +245,7 @@ export default function AuthPage({ register }) {
   .auth-brand-icon { width: 34px; height: 34px; font-size: 18px; }
   .auth-brand-name { font-size: 20px; letter-spacing: 1.5px; }
   .auth-brand-tagline { font-size: 8px; }
-  .auth-heading { margin: 10px 0 12px; }
+  .auth-heading { margin: 10px 0 12px; text-align: center; }
   .auth-eyebrow { font-size: 10px; letter-spacing: 2px; }
   .auth-heading h1 { margin: 5px 0; font-size: clamp(22px, 6vw, 26px); line-height: 1.12; }
   .auth-heading p { margin: 5px 0 0; font-size: 12px; line-height: 1.4; }
@@ -312,10 +312,6 @@ export default function AuthPage({ register }) {
         </div>
 
         <div className="auth-heading">
-          <span className="auth-eyebrow">
-            {register ? 'JOIN OUR EXPERIENCE' : 'WELCOME BACK'}
-          </span>
-
           <h1>
             {register ? 'Create your account' : 'Welcome back.'}
           </h1>
