@@ -1264,6 +1264,26 @@ export default function OwnerDashboard() {
                 onChange={e => setOrderSearch(e.target.value)}
               />
 
+            <div className="order-day-filter-bar" aria-label="Filter orders by day">
+              {orderDayOptions.map(dayKey => (
+                <button
+                  type="button"
+                  key={dayKey}
+                  className={`order-day-filter-button ${(selectedOrderDayKey || todayOrderDayKey) === dayKey ? 'is-active' : ''}`}
+                  aria-pressed={(selectedOrderDayKey || todayOrderDayKey) === dayKey}
+                  onClick={() => {
+                    setSelectedOrderDayKey(dayKey);
+                    setOrderDateFilter('');
+                  }}
+                >
+                  {dayKey === todayOrderDayKey
+                    ? `Today · ${formatOrderDayLabel(dayKey)}`
+                    : formatOrderDayLabel(dayKey)}
+                </button>
+              ))}
+            </div>
+
+
               <select
                 value={orderStatusFilter}
                 onChange={e => setOrderStatusFilter(e.target.value)}
@@ -1303,25 +1323,6 @@ export default function OwnerDashboard() {
               >
                 Clear Filters
               </button>
-            </div>
-
-            <div className="order-day-filter-bar" aria-label="Filter orders by day">
-              {orderDayOptions.map(dayKey => (
-                <button
-                  type="button"
-                  key={dayKey}
-                  className={`order-day-filter-button ${(selectedOrderDayKey || todayOrderDayKey) === dayKey ? 'is-active' : ''}`}
-                  aria-pressed={(selectedOrderDayKey || todayOrderDayKey) === dayKey}
-                  onClick={() => {
-                    setSelectedOrderDayKey(dayKey);
-                    setOrderDateFilter('');
-                  }}
-                >
-                  {dayKey === todayOrderDayKey
-                    ? `Today · ${formatOrderDayLabel(dayKey)}`
-                    : formatOrderDayLabel(dayKey)}
-                </button>
-              ))}
             </div>
 
             <div className="orders-viewport">
