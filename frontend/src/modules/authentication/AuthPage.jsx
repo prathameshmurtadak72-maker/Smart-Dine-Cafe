@@ -233,9 +233,6 @@ export default function AuthPage({ register }) {
           <div className="auth-brand-icon">{restaurantName.trim().charAt(0).toUpperCase()}</div>
           <div>
             <p className="auth-brand-name">{restaurantName}</p>
-            <span className="auth-brand-tagline">
-              THE ART OF DINING
-            </span>
           </div>
         </div>
 
