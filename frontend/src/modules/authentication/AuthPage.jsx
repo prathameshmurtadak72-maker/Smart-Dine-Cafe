@@ -802,6 +802,16 @@ export default function AuthPage({ register }) {
 }
 
 
+/* Rounded password field border */
+.auth-page .auth-password-wrap {
+  border-radius: 14px !important;
+  overflow: hidden;
+}
+.auth-page .auth-password-wrap input {
+  border-radius: 14px !important;
+}
+
+
 `}
 </style>
       <main className="narrow auth-page">
