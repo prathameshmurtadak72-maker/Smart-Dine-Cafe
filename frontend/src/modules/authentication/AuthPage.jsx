@@ -98,6 +98,7 @@ export default function AuthPage({ register }) {
   useEffect(() => { document.title = restaurantName; }, [restaurantName]);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const formRef = useRef(null);
 
   async function submit(e) {
@@ -182,7 +183,11 @@ export default function AuthPage({ register }) {
   .auth-page .auth-passkey-actions .auth-faceid-button,
   .auth-page .auth-passkey-actions .auth-fingerprint-button { min-height: 40px; padding: 8px 10px; font-size: 11px; }
   .auth-page .auth-passkey-actions .auth-passkey-register-link { min-height: 32px; padding: 7px 9px; font-size: 10px; }
-  .auth-page .auth-passkey-note { display: none; }
+  .auth-page .auth-passkey-note { display: block; margin: 6px 0 0; font-size: 9px; line-height: 1.35; }
+  .auth-page .auth-biometric-instructions { font-size: 10px; }
+  .auth-password-wrap { position: relative; display: flex; align-items: center; }
+  .auth-password-wrap input { width: 100%; padding-right: 58px !important; }
+  .auth-password-toggle { position: absolute; right: 8px; border: 0; background: transparent; color: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
   .auth-switch { margin-top: 9px; font-size: 10px; }
   .auth-footer { margin-top: 10px; padding-top: 8px; font-size: 9px; }
 }
@@ -258,16 +263,24 @@ export default function AuthPage({ register }) {
             />
           </label>
 
-          <label>
+          <label className="auth-password-label">
             Password
-            <input
-              name="password"
-              type="password"
-              placeholder="Enter your password"
-              minLength="8"
-              autoComplete={register ? 'new-password' : 'current-password'}
-              required
-            />
+            <div className="auth-password-wrap">
+              <input
+                name="password"
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Enter your password"
+                minLength="8"
+                autoComplete={register ? 'new-password' : 'current-password'}
+                required
+              />
+              <button
+                className="auth-password-toggle"
+                type="button"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                onClick={() => setShowPassword(value => !value)}
+              >{showPassword ? 'Hide' : 'Show'}</button>
+            </div>
           </label>
 
           {error && (
@@ -327,15 +340,16 @@ export default function AuthPage({ register }) {
                 finally { setBusy(false); }
               }}>▦ Sign in with Fingerprint</button>
 
-              <button className="auth-passkey-register-link" type="button" disabled={busy} onClick={async () => {
+              <p className="auth-passkey-note auth-biometric-instructions">First-time setup: enter your email and password, then choose a setup button. After setup, use biometric sign-in without typing your password.</p>
+              <button className="auth-passkey-register-link auth-biometric-setup" type="button" disabled={busy} onClick={async () => {
                 setBusy(true); setError('');
                 try {
                   if (!window.PublicKeyCredential || !navigator.credentials) {
-                    throw new Error('Passkeys are not supported by this browser or device.');
+                    throw new Error('This browser or device does not support secure biometric sign-in.');
                   }
                   const values = Object.fromEntries(new FormData(formRef.current));
                   if (!String(values.email || '').trim() || !String(values.password || '')) {
-                    throw new Error('Enter your email and password to register a passkey on this device.');
+                    throw new Error('For first-time setup, enter your email and password above to verify your account.');
                   }
                   const options = await api('/auth/login/passkey/register/options', {
                     email: values.email, password: values.password
@@ -343,18 +357,18 @@ export default function AuthPage({ register }) {
                   const credential = await navigator.credentials.create({
                     publicKey: decodeCreationOptions(options.publicKey)
                   });
-                  if (!credential) throw new Error('Passkey setup was cancelled.');
+                  if (!credential) throw new Error('Biometric setup was cancelled.');
                   await api('/auth/login/passkey/register/verify', {
                     challengeId: options.challengeId,
                     email: values.email,
                     password: values.password,
                     credential: serializePasskeyCredential(credential)
                   });
-                  window.alert('Passkey successfully registered on this device. Your device will offer its supported biometric or screen-lock verification.');
-                } catch (err) { setError(friendlyAuthError(err, 'Could not register a passkey.')); }
+                  window.alert('Biometric sign-in is now set up on this device. Next time, use Face ID or fingerprint when your device offers it.');
+                } catch (err) { setError(friendlyAuthError(err, 'Biometric setup could not be completed.')); }
                 finally { setBusy(false); }
-              }}>＋ Register this device first (email + password)</button>
-              <p className="auth-passkey-note">Both buttons use your device's secure passkey. Your phone or computer chooses Face ID, fingerprint or screen lock based on what it supports.</p>
+              }}>＋ Set up Face ID / Fingerprint on this device</button>
+              <p className="auth-passkey-note">Your device controls which biometric is available. The browser may call this a passkey; it is the secure technology used for Face ID or fingerprint sign-in. It cannot be forced to use one specific biometric.</p>
             </div>
           )}}
 
