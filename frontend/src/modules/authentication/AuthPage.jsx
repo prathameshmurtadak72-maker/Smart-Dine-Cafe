@@ -487,10 +487,13 @@ export default function AuthPage({ register }) {
 }
 
 
-.auth-page .auth-password-lock { position:absolute; z-index:1; left:12px; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:17px; height:19px; color:#e8ca89; opacity:.88; pointer-events:none; transition:color .22s ease,filter .22s ease; }
-.auth-page .auth-password-lock svg { display:block; width:17px; height:17px; }
-.auth-page .auth-password-wrap input { padding-left:38px !important; }
-.auth-page .auth-password-wrap:focus-within .auth-password-lock { color:#fff0bd; filter:drop-shadow(0 0 5px rgba(240,209,138,.65)); }
+.auth-page .auth-password-wrap input { padding-left:14px !important; }
+.auth-page .auth-password-toggle { right:8px; top:50%; transform:translateY(-50%); width:34px; height:32px; border:0; outline:0; box-shadow:none; background:transparent; color:rgba(255,245,220,.78); }
+.auth-page .auth-password-toggle svg { display:block; width:21px; height:21px; }
+.auth-page .auth-password-toggle:hover { color:#f3d99e; background:transparent; }
+.auth-page .auth-password-toggle:focus-visible { outline:1px solid rgba(232,202,137,.7); outline-offset:1px; }
+.auth-page .auth-password-toggle:active { transform:translateY(-50%); background:transparent; }
+.auth-page .auth-password-wrap:focus-within .auth-password-toggle { color:#f0d18a; filter:drop-shadow(0 0 5px rgba(240,209,138,.38)); }
 /* Storyboard details: password reveal, biometric labels and success transition */
 .auth-page .auth-password-wrap { position:relative; display:flex; align-items:center; width:100%; }
 .auth-page .auth-password-wrap input { width:100%; padding-right:48px !important; }
@@ -577,14 +580,7 @@ export default function AuthPage({ register }) {
           <label className="auth-password-label">
             Password
             <div className="auth-password-wrap">
-              <span className="auth-password-lock" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <rect x="5" y="10" width="14" height="11" rx="2.2" stroke="currentColor" strokeWidth="1.6"/>
-                  <path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-                  <circle cx="12" cy="15.5" r="1.2" fill="currentColor"/>
-                  <path d="M12 16.7v1.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                </svg>
-              </span>
+
               <input
                 name="password"
                 type={showPassword ? 'text' : 'password'}
@@ -597,7 +593,11 @@ export default function AuthPage({ register }) {
                 onClick={() => setShowPassword(value => !value)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 title={showPassword ? 'Hide password' : 'Show password'}>
-                {showPassword ? '◉' : '◎'}
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M2.2 12s3.5-6.2 9.8-6.2 9.8 6.2 9.8 6.2-3.5 6.2-9.8 6.2S2.2 12 2.2 12Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="12" cy="12" r="3.1" stroke="currentColor" strokeWidth="1.7"/>
+                  {showPassword && <path d="M4 4l16 16" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>}
+                </svg>
               </button>
             </div>
           </label>
