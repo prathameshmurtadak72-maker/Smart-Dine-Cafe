@@ -9438,3 +9438,146 @@ body:has(.owner-dashboard) {
   line-height: 1.45;
   text-align: center;
 }
+
+
+/* =========================================================
+   AUTH PASSKEY BUTTONS — PREMIUM EMERALD / CHAMPAGNE UI
+   Scoped to login only; preserves all authentication behavior.
+========================================================= */
+.auth-page .auth-passkey-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin-top: 5px;
+}
+
+.auth-page .auth-passkey-button,
+.auth-page .auth-passkey-setup {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  padding: 13px 17px;
+  overflow: hidden;
+  border: 1px solid rgba(231, 205, 151, .55);
+  border-radius: 15px;
+  color: #fff8e9;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: .025em;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-shadow: 0 9px 24px rgba(0, 0, 0, .22),
+              inset 0 1px 0 rgba(255, 255, 255, .13);
+  transition: transform .28s cubic-bezier(.2,.8,.2,1),
+              box-shadow .28s ease,
+              border-color .28s ease,
+              filter .28s ease;
+}
+
+.auth-page .auth-passkey-button {
+  border-color: rgba(246, 220, 163, .85);
+  background: linear-gradient(115deg, #e5c477 0%, #bd9650 48%, #94713b 100%);
+  color: #102d21;
+  box-shadow: 0 8px 23px rgba(192, 151, 74, .22),
+              inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+
+.auth-page .auth-passkey-setup {
+  border-color: rgba(119, 190, 153, .48);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(95, 190, 139, .19), transparent 42%),
+    linear-gradient(125deg, rgba(17, 91, 65, .98), rgba(5, 48, 35, .99));
+  color: #f3f8ed;
+}
+
+.auth-page .auth-passkey-button::before,
+.auth-page .auth-passkey-setup::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -80%;
+  left: -45%;
+  width: 34%;
+  height: 260%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent);
+  transform: rotate(22deg);
+  transition: left .65s ease;
+  pointer-events: none;
+}
+
+.auth-page .auth-passkey-button:hover::before,
+.auth-page .auth-passkey-setup:hover::before {
+  left: 125%;
+}
+
+.auth-page .auth-passkey-button:hover,
+.auth-page .auth-passkey-setup:hover {
+  transform: translateY(-3px);
+  border-color: #f4d99e;
+  filter: brightness(1.06);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .28),
+              0 0 18px rgba(221, 190, 119, .14);
+}
+
+.auth-page .auth-passkey-button:active,
+.auth-page .auth-passkey-setup:active {
+  transform: translateY(-1px) scale(.985);
+}
+
+.auth-page .auth-passkey-button:focus-visible,
+.auth-page .auth-passkey-setup:focus-visible {
+  outline: 3px solid rgba(246, 220, 163, .9);
+  outline-offset: 3px;
+}
+
+.auth-page .auth-passkey-button:disabled,
+.auth-page .auth-passkey-setup:disabled {
+  opacity: .55;
+  filter: grayscale(.2);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.auth-page .auth-passkey-note {
+  max-width: 390px;
+  margin: 1px auto 0;
+  color: rgba(244, 237, 218, .72);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: .015em;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .auth-page .auth-passkey-actions {
+    gap: 10px;
+  }
+  .auth-page .auth-passkey-button,
+  .auth-page .auth-passkey-setup {
+    min-height: 52px;
+    padding: 12px 13px;
+    border-radius: 13px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-page .auth-passkey-button,
+  .auth-page .auth-passkey-setup,
+  .auth-page .auth-passkey-button::before,
+  .auth-page .auth-passkey-setup::before {
+    transition: none !important;
+  }
+}
