@@ -315,7 +315,6 @@ export default function AuthPage({ register }) {
 @media (prefers-reduced-motion:reduce) { .auth-page .auth-scan-line,.auth-page .auth-scan-pulse { animation:none; } }
 
 }
-`}
 /* Reference-inspired charcoal glass and champagne-gold login treatment */
 .auth-page {
   background:
@@ -400,6 +399,8 @@ export default function AuthPage({ register }) {
   .auth-switch { margin-top:8px; }
   .auth-footer { margin-top:11px; padding-top:8px; }
 }
+
+`}
 </style>>
       <main className="narrow auth-page">
       <div className="auth-decoration auth-decoration-one" />
