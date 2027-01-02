@@ -62,6 +62,7 @@ public class WebAuthnService {
                 .build();
         AuthenticatorSelectionCriteria selection = AuthenticatorSelectionCriteria.builder()
                 .residentKey(ResidentKeyRequirement.REQUIRED)
+                .authenticatorAttachment(AuthenticatorAttachment.PLATFORM)
                 .userVerification(UserVerificationRequirement.REQUIRED)
                 .build();
         PublicKeyCredentialCreationOptions options = relyingParty.startRegistration(
