@@ -163,8 +163,8 @@ export default function AuthPage({ register }) {
     let lastTime = 0;
     const trail = [];
     const particles = [];
-    const maxTrail = reducedMotion ? 12 : 26;
-    const maxParticles = reducedMotion ? 10 : 54;
+    const maxTrail = reducedMotion ? 16 : 34;
+    const maxParticles = reducedMotion ? 14 : 64;
 
     const resize = () => {
       const bounds = page.getBoundingClientRect();
@@ -191,7 +191,7 @@ export default function AuthPage({ register }) {
           vx: (Math.random() - .5) * .7,
           vy: (Math.random() - .5) * .7,
           life: 1,
-          radius: 1 + Math.random() * 2
+          radius: 2 + Math.random() * 2.6
         });
       }
     };
@@ -218,9 +218,9 @@ export default function AuthPage({ register }) {
           context.beginPath();
           context.moveTo(a.x, a.y);
           context.lineTo(b.x, b.y);
-          context.strokeStyle = 'rgba(226,194,119,' + (alpha * .72) + ')';
-          context.lineWidth = 2.2 * alpha + .35;
-          context.shadowBlur = 13 * alpha;
+          context.strokeStyle = 'rgba(226,194,119,' + (alpha * .48) + ')';
+          context.lineWidth = 3.8 * alpha + .8;
+          context.shadowBlur = 23 * alpha;
           context.shadowColor = i % 3 === 0 ? '#19c889' : '#e8c77e';
           context.stroke();
         }
