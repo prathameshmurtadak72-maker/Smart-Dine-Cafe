@@ -400,6 +400,88 @@ export default function AuthPage({ register }) {
   .auth-footer { margin-top:11px; padding-top:8px; }
 }
 
+/* IG Cafe motion system: staged entrance, gold focus, biometric scan and CTA feedback */
+.auth-page .auth-card {
+  animation: cafeCardEnter .85s cubic-bezier(.18,.78,.24,1) both;
+  transform-origin: 50% 55%;
+}
+.auth-page .auth-brand {
+  animation: cafeBrandDrop .72s .12s cubic-bezier(.2,.8,.25,1) both;
+}
+.auth-page .auth-brand-icon {
+  animation: cafeLogoGlow 3.2s 1s ease-in-out infinite;
+}
+.auth-page .auth-heading {
+  animation: cafeFadeRise .7s .22s ease both;
+}
+.auth-page .auth-form > label:nth-of-type(1) { animation: cafeFadeRise .55s .30s ease both; }
+.auth-page .auth-form > label:nth-of-type(2) { animation: cafeFadeRise .55s .40s ease both; }
+.auth-page .auth-form > label:nth-of-type(3) { animation: cafeFadeRise .55s .50s ease both; }
+.auth-page .auth-submit {
+  position:relative;
+  overflow:hidden;
+  animation: cafeFadeRise .6s .60s ease both;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, filter .25s ease;
+}
+.auth-page .auth-submit::before {
+  content:"";
+  position:absolute;
+  top:-80%; left:-45%;
+  width:32%; height:260%;
+  transform:translateX(-180%) rotate(22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  animation:cafeGoldSweep 4.2s 1.4s ease-in-out infinite;
+  pointer-events:none;
+}
+.auth-page .auth-submit:hover { transform:translateY(-2px); filter:brightness(1.06); box-shadow:0 12px 28px rgba(209,169,91,.32),inset 0 1px 0 rgba(255,255,255,.5); }
+.auth-page .auth-submit:active { transform:scale(.97); }
+.auth-page .auth-passkey-actions { animation:cafeFadeRise .65s .72s ease both; }
+.auth-page .auth-passkey-actions .auth-faceid-button,
+.auth-page .auth-passkey-actions .auth-fingerprint-button {
+  position:relative;
+  overflow:hidden;
+  transition:transform .22s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease;
+}
+.auth-page .auth-passkey-actions .auth-faceid-button::after,
+.auth-page .auth-passkey-actions .auth-fingerprint-button::after {
+  content:"";
+  position:absolute; inset:8px;
+  border-radius:12px;
+  border:1px solid rgba(240,209,138,.0);
+  animation:cafeBioRing 2.8s ease-in-out infinite;
+  pointer-events:none;
+}
+.auth-page .auth-passkey-actions .auth-fingerprint-button::after { animation-delay:1.1s; }
+.auth-page .auth-passkey-actions .auth-faceid-button:hover,
+.auth-page .auth-passkey-actions .auth-fingerprint-button:hover { transform:translateY(-3px); }
+.auth-page .auth-bio-graphic { filter:drop-shadow(0 0 5px rgba(230,190,105,.16)); }
+.auth-page .auth-faceid-button .auth-scan-line { stroke:#ffe2a0; filter:drop-shadow(0 0 7px #d9b66f); animation-duration:2.5s; }
+.auth-page .auth-fingerprint-button .auth-scan-line { stroke:#ffe2a0; filter:drop-shadow(0 0 7px #d9b66f); animation-duration:2.1s; }
+.auth-page .auth-faceid-button .auth-scan-pulse,
+.auth-page .auth-fingerprint-button .auth-scan-pulse { stroke:#f0d18a; animation:cafeBioPulse 2.3s ease-in-out infinite; }
+.auth-page .auth-passkey-register-link { transition:transform .2s ease,background .2s ease,border-color .2s ease; }
+.auth-page .auth-passkey-register-link:active { transform:scale(.96); }
+.auth-page .auth-switch,
+.auth-page .auth-footer { animation:cafeFadeRise .55s .82s ease both; }
+.auth-page .auth-form input { transition:border-color .25s ease,box-shadow .25s ease,background .25s ease,transform .2s ease; }
+.auth-page .auth-form input:focus { border-color:rgba(239,207,137,.9); background:rgba(255,255,255,.12); box-shadow:0 0 0 3px rgba(223,184,103,.12),0 0 19px rgba(223,184,103,.16); }
+@keyframes cafeCardEnter { from { opacity:0; transform:translateY(22px) scale(.975); filter:blur(5px); } to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); } }
+@keyframes cafeBrandDrop { from { opacity:0; transform:translateY(-13px); } to { opacity:1; transform:translateY(0); } }
+@keyframes cafeFadeRise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes cafeLogoGlow { 0%,100% { box-shadow:0 0 0 rgba(223,184,103,0); } 50% { box-shadow:0 0 20px rgba(223,184,103,.22); } }
+@keyframes cafeGoldSweep { 0%,62%,100% { transform:translateX(-180%) rotate(22deg); } 78% { transform:translateX(520%) rotate(22deg); } }
+@keyframes cafeBioRing { 0%,100% { border-color:rgba(240,209,138,.04); box-shadow:0 0 0 rgba(223,184,103,0); } 50% { border-color:rgba(240,209,138,.28); box-shadow:0 0 16px rgba(223,184,103,.12); } }
+@keyframes cafeBioPulse { 0%,100% { transform:scale(.92); opacity:.28; } 50% { transform:scale(1.05); opacity:.9; } }
+@media (prefers-reduced-motion: reduce) {
+  .auth-page .auth-card,.auth-page .auth-brand,.auth-page .auth-brand-icon,
+  .auth-page .auth-heading,.auth-page .auth-form > label,.auth-page .auth-submit,
+  .auth-page .auth-passkey-actions,.auth-page .auth-switch,.auth-page .auth-footer,
+  .auth-page .auth-submit::before,.auth-page .auth-passkey-actions *::after {
+    animation:none !important; transition:none !important;
+  }
+}
+
+
 `}
 </style>
       <main className="narrow auth-page">
