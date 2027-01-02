@@ -217,9 +217,9 @@ export default function AuthPage({ register }) {
   .auth-page .auth-passkey-actions .auth-passkey-register-link { min-height: 32px; padding: 7px 9px; font-size: 10px; }
   .auth-page .auth-passkey-note { display: block; margin: 6px 0 0; font-size: 9px; line-height: 1.35; }
   .auth-page .auth-biometric-instructions { font-size: 10px; }
-  .auth-password-wrap { position: relative; display: flex; align-items: center; }
-  .auth-password-wrap input { width: 100%; padding-right: 58px !important; }
-  .auth-password-toggle { position: absolute; right: 8px; border: 0; background: transparent; color: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .auth-password-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+  .auth-password-wrap input { width: 100%; padding-right: 64px !important; }
+  .auth-password-toggle { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); z-index: 2; border: 0; background: transparent; color: inherit; font-size: 11px; font-weight: 700; line-height: 1; padding: 7px 5px; cursor: pointer; }
   .auth-switch { margin-top: 9px; font-size: 10px; }
   .auth-footer { margin-top: 10px; padding-top: 8px; font-size: 9px; }
 }
@@ -372,7 +372,6 @@ export default function AuthPage({ register }) {
                 finally { setBusy(false); }
               }}>▦ Sign in with Fingerprint</button>
 
-              <p className="auth-passkey-note auth-biometric-instructions">First-time setup: enter your email and password, then choose a setup button. After setup, use biometric sign-in without typing your password.</p>
               <button className="auth-passkey-register-link auth-biometric-setup auth-face-setup" type="button" disabled={busy} onClick={() => setupDeviceBiometric('Face unlock')}>＋ Set up Face Unlock</button>
               <button className="auth-passkey-register-link auth-biometric-setup auth-fingerprint-setup" type="button" disabled={busy} onClick={() => setupDeviceBiometric('Fingerprint')}>＋ Set up Fingerprint Unlock</button>
               <p className="auth-passkey-note">Both setup buttons use your device's secure platform authenticator. Your phone chooses the supported method; a website cannot force Face Unlock instead of fingerprint. The browser may call this a passkey.</p>
