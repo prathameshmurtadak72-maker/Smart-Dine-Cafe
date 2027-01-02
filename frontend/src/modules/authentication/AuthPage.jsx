@@ -98,7 +98,6 @@ export default function AuthPage({ register }) {
   useEffect(() => { document.title = restaurantName; }, [restaurantName]);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
   const formRef = useRef(null);
 
   async function setupDeviceBiometric(label) {
@@ -219,7 +218,6 @@ export default function AuthPage({ register }) {
   .auth-page .auth-biometric-instructions { font-size: 10px; }
   .auth-password-wrap { position: relative; display: flex; align-items: center; width: 100%; }
   .auth-password-wrap input { width: 100%; padding-right: 64px !important; }
-  .auth-password-toggle { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); z-index: 2; border: 0; background: transparent; color: inherit; font-size: 11px; font-weight: 700; line-height: 1; padding: 7px 5px; cursor: pointer; }
   .auth-switch { margin-top: 9px; font-size: 10px; }
   .auth-footer { margin-top: 10px; padding-top: 8px; font-size: 9px; }
 }
@@ -297,18 +295,12 @@ export default function AuthPage({ register }) {
             <div className="auth-password-wrap">
               <input
                 name="password"
-                type={showPassword ? 'text' : 'password'}
+                type="password"
                 placeholder="Enter your password"
                 minLength="8"
                 autoComplete={register ? 'new-password' : 'current-password'}
                 required
               />
-              <button
-                className="auth-password-toggle"
-                type="button"
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                onClick={() => setShowPassword(value => !value)}
-              >{showPassword ? 'Hide' : 'Show'}</button>
             </div>
           </label>
 
