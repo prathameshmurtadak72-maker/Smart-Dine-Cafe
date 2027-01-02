@@ -141,6 +141,8 @@ export default function AuthPage({ register }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [showBiometricSetup, setShowBiometricSetup] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [loginSuccess, setLoginSuccess] = useState(false);
   const formRef = useRef(null);
 
   async function setupDeviceBiometric(label) {
@@ -202,7 +204,10 @@ export default function AuthPage({ register }) {
       const payload = data.accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
       const claims = JSON.parse(decodeURIComponent(Array.from(atob(payload), c =>
         '%' + c.charCodeAt(0).toString(16).padStart(2, '0')).join('')));
-      window.location.assign(claims.role === 'KITCHEN' ? '/kitchen' : ['MANAGER', 'WAITER', 'CASHIER'].includes(claims.role) ? '/staff-portal' : '/owner');
+      const destination = claims.role === 'KITCHEN' ? '/kitchen' : ['MANAGER', 'WAITER', 'CASHIER'].includes(claims.role) ? '/staff-portal' : '/owner';
+      setLoginSuccess(true);
+      await new Promise(resolve => window.setTimeout(resolve, 850));
+      window.location.assign(destination);
 
     } catch (err) {
       setError(friendlyAuthError(err, 'Something went wrong.'));
@@ -482,13 +487,34 @@ export default function AuthPage({ register }) {
 }
 
 
+/* Storyboard details: password reveal, biometric labels and success transition */
+.auth-page .auth-password-wrap { position:relative; display:flex; align-items:center; width:100%; }
+.auth-page .auth-password-wrap input { width:100%; padding-right:48px !important; }
+.auth-page .auth-password-toggle { position:absolute; right:8px; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:32px; height:30px; padding:0; border:0; border-radius:8px; background:transparent; color:#e8ca89; font-size:19px; line-height:1; cursor:pointer; transition:color .2s ease,background .2s ease,transform .2s ease; }
+.auth-page .auth-password-toggle:hover { color:#fff0bd; background:rgba(232,202,137,.12); }
+.auth-page .auth-password-toggle:active { transform:translateY(-50%) scale(.88); }
+.auth-page .auth-passkey-actions .auth-faceid-button,.auth-page .auth-passkey-actions .auth-fingerprint-button { gap:3px; min-height:104px; }
+.auth-page .auth-bio-caption { display:block; color:rgba(246,224,178,.82); font-size:10px; font-weight:600; letter-spacing:.35px; text-align:center; }
+.auth-page .auth-faceid-button:hover .auth-bio-caption,.auth-page .auth-fingerprint-button:hover .auth-bio-caption { color:#fff0bd; text-shadow:0 0 10px rgba(240,209,138,.5); }
+.auth-page .auth-fingerprint-button rect { stroke:#d6ad5f; stroke-opacity:.45; }
+.auth-page .auth-fingerprint-button .auth-scan-line { stroke:#ffe2a0; filter:drop-shadow(0 0 7px #d9b66f); }
+.auth-page .auth-success-check { display:grid; place-items:center; width:25px; height:25px; flex:0 0 25px; border:1.5px solid rgba(54,119,74,.55); border-radius:50%; background:rgba(54,119,74,.13); color:#245c36; font-size:17px; animation:cafeSuccessPop .42s cubic-bezier(.18,.9,.25,1.4) both; }
+.auth-page .auth-card--success { border-color:rgba(220,194,133,.9); box-shadow:0 0 0 1px rgba(220,194,133,.12),0 25px 85px rgba(0,0,0,.58),0 0 36px rgba(216,180,103,.15); }
+.auth-page .auth-card--success .auth-submit { background:linear-gradient(105deg,#d8c28a,#f5e6b5 52%,#c8a96a); }
+.auth-page .auth-card--success .auth-submit::before { animation:none; opacity:0; }
+@keyframes cafeSuccessPop { from { opacity:0; transform:scale(.45) rotate(-35deg); } to { opacity:1; transform:scale(1) rotate(0); } }
+@keyframes cafeCaretBlink { 0%,48% { caret-color:#f6d994; } 49%,100% { caret-color:transparent; } }
+.auth-page .auth-form input:focus { animation:cafeCaretBlink 1.05s step-end infinite; }
+@media (max-width:600px) { .auth-page .auth-passkey-actions .auth-faceid-button,.auth-page .auth-passkey-actions .auth-fingerprint-button { min-height:82px; } .auth-page .auth-bio-caption { font-size:9px; } .auth-page .auth-password-toggle { right:5px; } }
+
+
 `}
 </style>
       <main className="narrow auth-page">
       <div className="auth-decoration auth-decoration-one" />
       <div className="auth-decoration auth-decoration-two" />
 
-      <section className="auth-card">
+      <section className={`auth-card${loginSuccess ? " auth-card--success" : ""}`}>
         <div className="auth-brand">
           <div className="auth-brand-icon">{restaurantName.trim().charAt(0).toUpperCase()}</div>
           <div>
@@ -549,12 +575,18 @@ export default function AuthPage({ register }) {
             <div className="auth-password-wrap">
               <input
                 name="password"
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 placeholder="Enter your password"
                 minLength="8"
                 autoComplete={register ? 'new-password' : 'current-password'}
                 required
               />
+              <button className="auth-password-toggle" type="button"
+                onClick={() => setShowPassword(value => !value)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                title={showPassword ? 'Hide password' : 'Show password'}>
+                {showPassword ? '◉' : '◎'}
+              </button>
             </div>
           </label>
 
@@ -565,14 +597,10 @@ export default function AuthPage({ register }) {
           )}
 
           <button className="auth-submit" type="submit" disabled={busy}>
-            <span>
-              {busy
-                ? 'Please wait...'
-                : register
-                  ? 'Create your account'
-                  : 'Sign in to dashboard'}
+            <span className={loginSuccess ? 'auth-submit-success' : ''}>
+              {loginSuccess ? 'Welcome! Opening dashboard' : busy ? 'Verifying securely...' : register ? 'Create your account' : 'Sign in to dashboard'}
             </span>
-            {!busy && <span className="auth-button-arrow">→</span>}
+            {loginSuccess ? <span className="auth-success-check" aria-hidden="true">✓</span> : !busy && <span className="auth-button-arrow">→</span>}
           </button>
 
           {!register && (
@@ -594,7 +622,7 @@ export default function AuthPage({ register }) {
                   finishLoginWithToken(result.accessToken);
                 } catch (err) { setError(friendlyAuthError(err, 'Face ID sign-in failed.')); }
                 finally { setBusy(false); }
-              }} aria-label="Sign in with Face ID" title="Sign in with Face ID"><FaceScanGraphic /></button>
+              }} aria-label="Sign in with Face ID" title="Sign in with Face ID"><FaceScanGraphic /><span className="auth-bio-caption">Face Unlock</span></button>
 
               <button className="auth-passkey-setup auth-fingerprint-button" type="button" disabled={busy} onClick={async () => {
                 setBusy(true); setError('');
@@ -613,7 +641,7 @@ export default function AuthPage({ register }) {
                   finishLoginWithToken(result.accessToken);
                 } catch (err) { setError(friendlyAuthError(err, 'Fingerprint sign-in failed.')); }
                 finally { setBusy(false); }
-              }} aria-label="Sign in with Fingerprint" title="Sign in with Fingerprint"><FingerprintScanGraphic /></button>
+              }} aria-label="Sign in with Fingerprint" title="Sign in with Fingerprint"><FingerprintScanGraphic /><span className="auth-bio-caption">Fingerprint</span></button>
 
               <button
                 className="auth-passkey-register-link auth-biometric-setup"
