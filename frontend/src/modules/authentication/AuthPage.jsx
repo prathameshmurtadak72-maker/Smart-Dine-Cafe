@@ -333,11 +333,7 @@ export default function AuthPage({ register }) {
             {register ? 'Create your account' : 'Welcome back.'}
           </h1>
 
-          <p>
-            {register
-              ? 'Bring your restaurant experience to the next level.'
-              : 'Sign in to manage your restaurant with elegance.'}
-          </p>
+
         </div>
 
         <form ref={formRef} className="auth-form" onSubmit={submit}>
