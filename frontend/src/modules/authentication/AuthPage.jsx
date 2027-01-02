@@ -539,6 +539,23 @@ export default function AuthPage({ register }) {
 .auth-page .auth-password-wrap .auth-password-toggle:active { background:transparent !important; }
 
 
+/* Increase the glass transparency so the cafe background is more visible */
+.auth-page .auth-card {
+  background:
+    radial-gradient(circle at 78% 20%, rgba(205,158,79,.055), transparent 34%),
+    linear-gradient(145deg, rgba(29,28,24,.57), rgba(13,17,15,.62)) !important;
+  border-color:rgba(226,199,143,.48);
+  backdrop-filter:blur(13px) saturate(112%);
+  -webkit-backdrop-filter:blur(13px) saturate(112%);
+  box-shadow:0 25px 75px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,245,215,.09),inset 0 0 30px rgba(219,184,111,.035);
+}
+.auth-page .auth-card--success {
+  background:
+    radial-gradient(circle at 78% 20%, rgba(205,158,79,.075), transparent 34%),
+    linear-gradient(145deg, rgba(29,28,24,.61), rgba(13,17,15,.66)) !important;
+}
+
+
 `}
 </style>
       <main className="narrow auth-page">
