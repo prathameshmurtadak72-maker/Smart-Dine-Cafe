@@ -6,7 +6,7 @@ export async function api(path, body, method) {
 
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
   const isPasskeyRequest = normalizedPath.startsWith('/auth/login/passkey/');
-  const isTableQrImageRequest = /^\/owner\/tables\/\d+\/qr$/.test(normalizedPath);
+  const isTableQrImageRequest = /^\/owner\/tables\/[^/]+\/qr$/.test(normalizedPath);
   const res = await fetch('/api/v1' + normalizedPath, {
     method: requestMethod,
     headers: {
