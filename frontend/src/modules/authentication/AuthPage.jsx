@@ -596,6 +596,82 @@ export default function AuthPage({ register }) {
 }
 
 
+/* More expressive restaurant, email and password micro-interactions */
+.auth-page .auth-form > label {
+  position:relative;
+  color:rgba(255,239,207,.9);
+  transform-origin:50% 100%;
+  animation:cafeFieldEnter .72s cubic-bezier(.2,.75,.25,1) both;
+}
+.auth-page .auth-form > label:nth-of-type(1) { animation-delay:.24s; }
+.auth-page .auth-form > label:nth-of-type(2) { animation-delay:.36s; }
+.auth-page .auth-form > label:nth-of-type(3) { animation-delay:.48s; }
+.auth-page .auth-form > label:focus-within {
+  color:#ffe5a8;
+  text-shadow:0 0 12px rgba(233,196,119,.22);
+}
+.auth-page .auth-form > label > input,
+.auth-page .auth-password-wrap {
+  border:1px solid rgba(230,211,174,.23);
+  background:rgba(245,238,221,.065);
+  box-shadow:inset 0 1px 8px rgba(0,0,0,.12);
+  transition:background .28s ease,border-color .28s ease,box-shadow .28s ease,transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.auth-page .auth-form > label > input:hover,
+.auth-page .auth-password-wrap:hover {
+  background:rgba(245,238,221,.09);
+  border-color:rgba(231,199,127,.46);
+}
+.auth-page .auth-form > label:focus-within > input,
+.auth-page .auth-password-wrap:focus-within {
+  background:rgba(245,238,221,.105);
+  border-color:rgba(244,211,145,.95);
+  box-shadow:0 0 0 1px rgba(244,211,145,.2),0 0 18px rgba(221,181,100,.2),inset 0 0 12px rgba(221,181,100,.055);
+  transform:translateY(-1px);
+}
+.auth-page .auth-form input::placeholder {
+  color:rgba(246,239,224,.48);
+  transition:color .25s ease,letter-spacing .25s ease,opacity .25s ease;
+}
+.auth-page .auth-form input:focus::placeholder {
+  color:rgba(255,239,207,.7);
+  letter-spacing:.2px;
+}
+.auth-page .auth-form input:focus-visible { outline:none; }
+.auth-page .auth-password-lock { transition:color .25s ease,filter .25s ease; }
+.auth-page .auth-password-wrap:focus-within .auth-password-lock {
+  color:#ffe4a5;
+  filter:drop-shadow(0 0 7px rgba(240,209,138,.75));
+}
+.auth-page .auth-password-toggle svg { transition:filter .25s ease; }
+.auth-page .auth-password-wrap:focus-within .auth-password-toggle svg {
+  filter:drop-shadow(0 0 5px rgba(240,209,138,.45));
+}
+@keyframes cafeFieldEnter {
+  0% { opacity:0; transform:translateY(15px) scale(.985); filter:blur(3px); }
+  70% { opacity:1; transform:translateY(-1px) scale(1.003); filter:blur(0); }
+  100% { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+}
+/* Lighter, clearer glass card and translucent form surfaces */
+.auth-page .auth-card {
+  background:
+    radial-gradient(circle at 78% 18%,rgba(205,158,79,.035),transparent 36%),
+    linear-gradient(145deg,rgba(25,25,22,.37),rgba(10,14,12,.43)) !important;
+  border-color:rgba(226,199,143,.43);
+  backdrop-filter:blur(10px) saturate(108%);
+  -webkit-backdrop-filter:blur(10px) saturate(108%);
+  box-shadow:0 22px 65px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,245,215,.07);
+}
+.auth-page .auth-card--success {
+  background:linear-gradient(145deg,rgba(25,25,22,.43),rgba(10,14,12,.48)) !important;
+}
+@media (prefers-reduced-motion:reduce) {
+  .auth-page .auth-form > label { animation:none !important; }
+  .auth-page .auth-form > label > input,.auth-page .auth-password-wrap,
+  .auth-page .auth-form input::placeholder { transition:none !important; }
+}
+
+
 `}
 </style>
       <main className="narrow auth-page">
