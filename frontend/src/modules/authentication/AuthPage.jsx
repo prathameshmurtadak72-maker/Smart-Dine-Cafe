@@ -155,7 +155,6 @@ export default function AuthPage({ register }) {
     if (!canvas || !page || !context) return undefined;
 
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return undefined;
 
     let width = 0;
     let height = 0;
@@ -164,8 +163,8 @@ export default function AuthPage({ register }) {
     let lastTime = 0;
     const trail = [];
     const particles = [];
-    const maxTrail = 26;
-    const maxParticles = 54;
+    const maxTrail = reducedMotion ? 12 : 26;
+    const maxParticles = reducedMotion ? 10 : 54;
 
     const resize = () => {
       const bounds = page.getBoundingClientRect();
@@ -443,7 +442,7 @@ export default function AuthPage({ register }) {
 .auth-page .auth-cursor-trail {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 3;
   width: 100%;
   height: 100%;
   pointer-events: none;
