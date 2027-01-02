@@ -494,6 +494,10 @@ export default function AuthPage({ register }) {
 .auth-page .auth-password-toggle:focus-visible { outline:1px solid rgba(232,202,137,.7); outline-offset:1px; }
 .auth-page .auth-password-toggle:active { transform:translateY(-50%); background:transparent; }
 .auth-page .auth-password-wrap:focus-within .auth-password-toggle { color:#f0d18a; filter:drop-shadow(0 0 5px rgba(240,209,138,.38)); }
+.auth-page .auth-password-lock { position:absolute; z-index:1; left:12px; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:17px; height:19px; color:#e8ca89; opacity:.9; pointer-events:none; }
+.auth-page .auth-password-lock svg { display:block; width:17px; height:17px; }
+.auth-page .auth-password-wrap input { padding-left:38px !important; }
+.auth-page .auth-password-wrap:focus-within .auth-password-lock { color:#fff0bd; filter:drop-shadow(0 0 5px rgba(240,209,138,.5)); }
 /* Storyboard details: password reveal, biometric labels and success transition */
 .auth-page .auth-password-wrap { position:relative; display:flex; align-items:center; width:100%; }
 .auth-page .auth-password-wrap input { width:100%; padding-right:48px !important; }
@@ -581,6 +585,13 @@ export default function AuthPage({ register }) {
             Password
             <div className="auth-password-wrap">
 
+              <span className="auth-password-lock" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="5" y="10" width="14" height="11" rx="2.2" stroke="currentColor" strokeWidth="1.6"/>
+                  <path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+                  <circle cx="12" cy="15.5" r="1.2" fill="currentColor"/>
+                </svg>
+              </span>
               <input
                 name="password"
                 type={showPassword ? 'text' : 'password'}
