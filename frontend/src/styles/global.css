@@ -9691,3 +9691,19 @@ body:has(.owner-dashboard) {
   justify-self: center;
 }
 
+/* Biometric scanner buttons: transparent background, scanner artwork only. */
+.auth-page .auth-passkey-actions .auth-faceid-button,
+.auth-page .auth-passkey-actions .auth-fingerprint-button {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+.auth-page .auth-passkey-actions .auth-faceid-button:hover {
+  background: transparent !important;
+  box-shadow: 0 0 14px rgba(0, 174, 255, .12) !important;
+}
+.auth-page .auth-passkey-actions .auth-fingerprint-button:hover {
+  background: transparent !important;
+  box-shadow: 0 0 14px rgba(0, 230, 110, .1) !important;
+}
+
