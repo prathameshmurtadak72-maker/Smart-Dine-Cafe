@@ -246,6 +246,18 @@ export default function AuthPage({ register }) {
   .auth-brand-name { font-size: 20px; letter-spacing: 1.5px; }
   .auth-brand-tagline { font-size: 8px; }
   .auth-heading { margin: 10px 0 12px; text-align: center; }
+  .auth-form label { text-align: center; align-items: center; }
+  .auth-form label > input,
+  .auth-form label .auth-password-wrap { text-align: center; }
+  .auth-form label input::placeholder { text-align: center; }
+  .auth-form label input { transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease; }
+  .auth-form label input:focus { transform: translateY(-1px); box-shadow: 0 0 0 3px rgba(218,190,133,.13), 0 0 16px rgba(218,190,133,.12); }
+  .auth-heading h1 { animation: authWelcomeIn .75s cubic-bezier(.2,.75,.25,1) both; }
+  .auth-heading p { animation: authWelcomeIn .9s .12s ease both; }
+  .auth-form label { animation: authWelcomeIn .65s ease both; }
+  .auth-form label:nth-of-type(2) { animation-delay: .08s; }
+  .auth-form label:nth-of-type(3) { animation-delay: .16s; }
+  @keyframes authWelcomeIn { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
   .auth-eyebrow { font-size: 10px; letter-spacing: 2px; }
   .auth-heading h1 { margin: 5px 0; font-size: clamp(22px, 6vw, 26px); line-height: 1.12; }
   .auth-heading p { margin: 5px 0 0; font-size: 12px; line-height: 1.4; }
