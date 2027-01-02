@@ -93,20 +93,20 @@ function FaceScanGraphic() {
   return (
     <svg className="auth-bio-graphic auth-face-graphic" viewBox="0 0 160 160" aria-hidden="true">
       <defs>
-        <radialGradient id="faceGlow"><stop stopColor="#087dff" stopOpacity=".34"/><stop offset="1" stopColor="#00152d" stopOpacity="0"/></radialGradient>
+        <radialGradient id="faceGlow"><stop stopColor="#d9b66f" stopOpacity=".34"/><stop offset="1" stopColor="#21180d" stopOpacity="0"/></radialGradient>
         <clipPath id="faceClip"><path d="M80 12 C43 12 27 39 30 78 L38 111 Q48 145 80 151 Q112 145 122 111 L130 78 C133 39 117 12 80 12Z"/></clipPath>
       </defs>
       <circle cx="80" cy="80" r="75" fill="url(#faceGlow)"/>
-      <g clipPath="url(#faceClip)" fill="none" stroke="#12baff" strokeWidth="1" opacity=".8">
+      <g clipPath="url(#faceClip)" fill="none" stroke="#e8c77e" strokeWidth="1" opacity=".8">
         <path d="M30 43 Q80 20 130 43 M27 62 Q80 40 133 62 M28 83 Q80 62 132 83 M34 105 Q80 85 126 105 M45 127 Q80 112 115 127"/>
         <path d="M45 14 Q28 78 57 149 M62 10 Q47 80 68 153 M80 8 V154 M98 10 Q113 80 92 153 M115 14 Q132 78 103 149"/>
         <path d="M31 55 L58 36 80 49 102 36 129 55 M30 82 L54 66 80 78 106 66 130 82 M38 111 L61 96 80 106 99 96 122 111 M48 132 L70 119 90 119 112 132"/>
         <path d="M45 73 Q57 60 70 73 M90 73 Q103 60 115 73 M67 91 Q80 99 93 91 M62 119 Q80 130 98 119"/>
       </g>
-      <path d="M80 12 C43 12 27 39 30 78 L38 111 Q48 145 80 151 Q112 145 122 111 L130 78 C133 39 117 12 80 12Z" fill="none" stroke="#20caff" strokeWidth="2"/>
-      <g fill="#7deaff"><circle cx="55" cy="72" r="2.6"/><circle cx="105" cy="72" r="2.6"/><circle cx="80" cy="91" r="2"/><circle cx="63" cy="119" r="1.8"/><circle cx="97" cy="119" r="1.8"/></g>
+      <path d="M80 12 C43 12 27 39 30 78 L38 111 Q48 145 80 151 Q112 145 122 111 L130 78 C133 39 117 12 80 12Z" fill="none" stroke="#f1d28b" strokeWidth="2"/>
+      <g fill="#fff0bd"><circle cx="55" cy="72" r="2.6"/><circle cx="105" cy="72" r="2.6"/><circle cx="80" cy="91" r="2"/><circle cx="63" cy="119" r="1.8"/><circle cx="97" cy="119" r="1.8"/></g>
       <path className="auth-scan-line auth-face-scan" d="M22 78 H138"/>
-      <path d="M8 25 V8 H34 M126 8 H152 V34 M8 135 V152 H34 M126 152 H152 V126" fill="none" stroke="#159cff" strokeWidth="2"/>
+      <path d="M8 25 V8 H34 M126 8 H152 V34 M8 135 V152 H34 M126 152 H152 V126" fill="none" stroke="#d6ad5f" strokeWidth="2"/>
     </svg>
   );
 }
@@ -114,9 +114,9 @@ function FaceScanGraphic() {
 function FingerprintScanGraphic() {
   return (
     <svg className="auth-bio-graphic auth-fingerprint-graphic" viewBox="0 0 160 160" aria-hidden="true">
-      <defs><radialGradient id="fingerGlow"><stop stopColor="#00e66b" stopOpacity=".22"/><stop offset="1" stopColor="#001d14" stopOpacity="0"/></radialGradient></defs>
+      <defs><radialGradient id="fingerGlow"><stop stopColor="#d9b66f" stopOpacity=".22"/><stop offset="1" stopColor="#21180d" stopOpacity="0"/></radialGradient></defs>
       <rect x="4" y="4" width="152" height="152" rx="27" fill="url(#fingerGlow)" stroke="#087a43" strokeOpacity=".45"/>
-      <g fill="none" stroke="#18ed78" strokeWidth="4" strokeLinecap="round">
+      <g fill="none" stroke="#f0d18a" strokeWidth="4" strokeLinecap="round">
         <path d="M35 67 C43 39 62 24 81 24 C101 24 120 40 127 64"/>
         <path d="M27 82 C31 48 55 34 80 34 C106 34 129 52 133 81"/>
         <path d="M30 99 C30 64 49 46 80 46 C111 46 130 66 130 94"/>
@@ -126,7 +126,7 @@ function FingerprintScanGraphic() {
         <path d="M84 137 C72 123 70 105 80 98 C88 94 91 105 88 119"/>
       </g>
       <path className="auth-scan-line auth-fingerprint-scan" d="M5 80 H155"/>
-      <circle className="auth-scan-pulse" cx="80" cy="80" r="57" fill="none" stroke="#4aff9a" strokeOpacity=".35" strokeWidth="1.5"/>
+      <circle className="auth-scan-pulse" cx="80" cy="80" r="57" fill="none" stroke="#fff0bd" strokeOpacity=".35" strokeWidth="1.5"/>
     </svg>
   );
 }
@@ -315,7 +315,92 @@ export default function AuthPage({ register }) {
 @media (prefers-reduced-motion:reduce) { .auth-page .auth-scan-line,.auth-page .auth-scan-pulse { animation:none; } }
 
 }
-`}</style>>
+`}
+/* Reference-inspired charcoal glass and champagne-gold login treatment */
+.auth-page {
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(205,160,82,.20), transparent 42%),
+    linear-gradient(115deg, rgba(12,10,7,.62), rgba(8,9,8,.76)),
+    url('/images/log%20in%20back%20image%20.png') center / cover no-repeat,
+    #17130d;
+}
+.auth-card {
+  width: min(100%, 440px);
+  padding: 30px 28px 24px;
+  border: 1px solid rgba(226,199,143,.68);
+  border-radius: 23px;
+  background:
+    radial-gradient(circle at 78% 20%, rgba(205,158,79,.13), transparent 31%),
+    linear-gradient(145deg, rgba(29,28,24,.88), rgba(13,17,15,.91));
+  box-shadow: 0 25px 75px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,245,215,.12), inset 0 0 36px rgba(219,184,111,.055);
+  backdrop-filter: blur(22px) saturate(115%);
+}
+.auth-brand { justify-content:center; gap:11px; padding-bottom:18px; border-bottom-color:rgba(226,199,143,.28); }
+.auth-brand-icon {
+  width:39px; height:39px; border-radius:11px;
+  border-color:rgba(226,199,143,.48);
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
+  color:#f0d18a; font-size:22px;
+}
+.auth-brand-name { color:#e8ca89; font-size:25px; letter-spacing:1px; }
+.auth-heading { margin:20px 0 17px; text-align:center; }
+.auth-heading h1 { margin:0; color:#fffaf0; font-size:clamp(25px,4vw,31px); }
+.auth-form { gap:12px; }
+.auth-form label { gap:6px; color:rgba(255,245,220,.72); font-size:11px; font-weight:500; }
+.auth-form input {
+  min-height:43px; border-color:rgba(220,203,165,.24); border-radius:9px;
+  background:rgba(255,255,255,.095); color:#fffaf0; text-align:left;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.15);
+}
+.auth-form input:focus { border-color:rgba(231,199,126,.8); box-shadow:0 0 0 3px rgba(231,199,126,.12),0 0 18px rgba(218,177,91,.1); }
+.auth-form input::placeholder { color:rgba(255,250,240,.48); text-align:left; }
+.auth-page .auth-submit {
+  min-height:45px; margin-top:4px; border-radius:10px;
+  background:linear-gradient(105deg,#d4ad62,#f1d58e 52%,#c99a4d);
+  color:#2c2111; box-shadow:0 8px 22px rgba(183,137,55,.25),inset 0 1px 0 rgba(255,255,255,.42);
+}
+.auth-page .auth-submit:hover { background:linear-gradient(105deg,#e5c77f,#f6e3ad); color:#21180d; }
+.auth-button-arrow { color:#5b421b; }
+.auth-page .auth-passkey-actions {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:center; gap:10px; margin-top:1px;
+}
+.auth-page .auth-passkey-actions .auth-faceid-button,
+.auth-page .auth-passkey-actions .auth-fingerprint-button {
+  display:grid; place-items:center; width:100%; min-height:92px;
+  padding:9px; border:1px solid rgba(226,199,143,.32); border-radius:15px;
+  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.16);
+}
+.auth-page .auth-passkey-actions .auth-faceid-button:hover,
+.auth-page .auth-passkey-actions .auth-fingerprint-button:hover {
+  border-color:rgba(239,208,142,.78); background:rgba(224,190,119,.09);
+  box-shadow:0 0 22px rgba(218,177,91,.14);
+}
+.auth-page .auth-bio-graphic { width:100%; max-width:100px; height:auto; }
+.auth-page .auth-passkey-register-link { grid-column:1 / -1; margin:0 auto; }
+.auth-switch { margin-top:11px; font-size:11px; }
+.auth-switch a { color:#e8ca89; }
+.auth-footer { margin-top:15px; padding-top:11px; border-top-color:rgba(226,199,143,.2); font-size:9px; }
+@media (max-width:600px) {
+  .auth-page { align-items:center; padding:8px 10px; }
+  .auth-card { width:min(100%,420px); padding:18px 15px 15px; border-radius:18px; }
+  .auth-brand { padding-bottom:11px; }
+  .auth-brand-icon { width:33px; height:33px; font-size:18px; }
+  .auth-brand-name { font-size:21px; }
+  .auth-heading { margin:13px 0 12px; }
+  .auth-heading h1 { font-size:25px; }
+  .auth-form { gap:9px; }
+  .auth-form input { min-height:39px; }
+  .auth-page .auth-passkey-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:0; }
+  .auth-page .auth-passkey-actions .auth-faceid-button,
+  .auth-page .auth-passkey-actions .auth-fingerprint-button { min-height:76px; padding:6px; }
+  .auth-page .auth-bio-graphic { max-width:78px; }
+  .auth-page .auth-passkey-register-link { grid-column:1 / -1; }
+  .auth-switch { margin-top:8px; }
+  .auth-footer { margin-top:11px; padding-top:8px; }
+}
+</style>>
       <main className="narrow auth-page">
       <div className="auth-decoration auth-decoration-one" />
       <div className="auth-decoration auth-decoration-two" />
