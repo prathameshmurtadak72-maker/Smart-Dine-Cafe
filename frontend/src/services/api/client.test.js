@@ -97,18 +97,24 @@ test('api returns null for a successful 204 response', async () => {
   }
 });
 
-test('api returns image responses as blobs', async () => {
+test('api requests and returns table QR PNG images for UUID table IDs', async () => {
   const image = new Blob(['png-data'], { type: 'image/png' });
+  let request;
   const browser = installBrowserMocks({
-    fetchImpl: async () => ({
-      ok: true,
-      status: 200,
-      headers: { get: () => 'image/png' },
-      blob: async () => image
-    })
+    fetchImpl: async (_url, options) => {
+      request = options;
+      return {
+        ok: true,
+        status: 200,
+        headers: { get: () => 'image/png' },
+        blob: async () => image
+      };
+    }
   });
   try {
-    assert.equal(await api('/owner/tables/1/qr'), image);
+    const tableId = '550e8400-e29b-41d4-a716-446655440000';
+    assert.equal(await api(`/owner/tables/${tableId}/qr`), image);
+    assert.equal(request.headers.Accept, 'image/png');
   } finally {
     browser.restore();
   }
