@@ -89,6 +89,48 @@ function finishLoginWithToken(accessToken) {
     ['MANAGER', 'WAITER', 'CASHIER'].includes(claims.role) ? '/staff-portal' : '/owner');
 }
 
+function FaceScanGraphic() {
+  return (
+    <svg className="auth-bio-graphic auth-face-graphic" viewBox="0 0 160 160" aria-hidden="true">
+      <defs>
+        <radialGradient id="faceGlow"><stop stopColor="#087dff" stopOpacity=".34"/><stop offset="1" stopColor="#00152d" stopOpacity="0"/></radialGradient>
+        <clipPath id="faceClip"><path d="M80 12 C43 12 27 39 30 78 L38 111 Q48 145 80 151 Q112 145 122 111 L130 78 C133 39 117 12 80 12Z"/></clipPath>
+      </defs>
+      <circle cx="80" cy="80" r="75" fill="url(#faceGlow)"/>
+      <g clipPath="url(#faceClip)" fill="none" stroke="#12baff" strokeWidth="1" opacity=".8">
+        <path d="M30 43 Q80 20 130 43 M27 62 Q80 40 133 62 M28 83 Q80 62 132 83 M34 105 Q80 85 126 105 M45 127 Q80 112 115 127"/>
+        <path d="M45 14 Q28 78 57 149 M62 10 Q47 80 68 153 M80 8 V154 M98 10 Q113 80 92 153 M115 14 Q132 78 103 149"/>
+        <path d="M31 55 L58 36 80 49 102 36 129 55 M30 82 L54 66 80 78 106 66 130 82 M38 111 L61 96 80 106 99 96 122 111 M48 132 L70 119 90 119 112 132"/>
+        <path d="M45 73 Q57 60 70 73 M90 73 Q103 60 115 73 M67 91 Q80 99 93 91 M62 119 Q80 130 98 119"/>
+      </g>
+      <path d="M80 12 C43 12 27 39 30 78 L38 111 Q48 145 80 151 Q112 145 122 111 L130 78 C133 39 117 12 80 12Z" fill="none" stroke="#20caff" strokeWidth="2"/>
+      <g fill="#7deaff"><circle cx="55" cy="72" r="2.6"/><circle cx="105" cy="72" r="2.6"/><circle cx="80" cy="91" r="2"/><circle cx="63" cy="119" r="1.8"/><circle cx="97" cy="119" r="1.8"/></g>
+      <path className="auth-scan-line auth-face-scan" d="M22 78 H138"/>
+      <path d="M8 25 V8 H34 M126 8 H152 V34 M8 135 V152 H34 M126 152 H152 V126" fill="none" stroke="#159cff" strokeWidth="2"/>
+    </svg>
+  );
+}
+
+function FingerprintScanGraphic() {
+  return (
+    <svg className="auth-bio-graphic auth-fingerprint-graphic" viewBox="0 0 160 160" aria-hidden="true">
+      <defs><radialGradient id="fingerGlow"><stop stopColor="#00e66b" stopOpacity=".22"/><stop offset="1" stopColor="#001d14" stopOpacity="0"/></radialGradient></defs>
+      <rect x="4" y="4" width="152" height="152" rx="27" fill="url(#fingerGlow)" stroke="#087a43" strokeOpacity=".45"/>
+      <g fill="none" stroke="#18ed78" strokeWidth="4" strokeLinecap="round">
+        <path d="M35 67 C43 39 62 24 81 24 C101 24 120 40 127 64"/>
+        <path d="M27 82 C31 48 55 34 80 34 C106 34 129 52 133 81"/>
+        <path d="M30 99 C30 64 49 46 80 46 C111 46 130 66 130 94"/>
+        <path d="M42 120 C36 85 51 58 80 58 C107 58 120 78 119 101"/>
+        <path d="M55 135 C44 107 47 72 80 70 C105 69 111 88 108 109"/>
+        <path d="M70 140 C58 119 58 88 80 83 C97 81 101 96 98 116"/>
+        <path d="M84 137 C72 123 70 105 80 98 C88 94 91 105 88 119"/>
+      </g>
+      <path className="auth-scan-line auth-fingerprint-scan" d="M5 80 H155"/>
+      <circle className="auth-scan-pulse" cx="80" cy="80" r="57" fill="none" stroke="#4aff9a" strokeOpacity=".35" strokeWidth="1.5"/>
+    </svg>
+  );
+}
+
 export default function AuthPage({ register }) {
   const [loginRestaurantName, setLoginRestaurantName] = useState(() => {
     const saved = localStorage.getItem('restaurant-name') || '';
@@ -220,6 +262,21 @@ export default function AuthPage({ register }) {
   .auth-password-wrap input { width: 100%; padding-right: 64px !important; }
   .auth-switch { margin-top: 9px; font-size: 10px; }
   .auth-footer { margin-top: 10px; padding-top: 8px; font-size: 9px; }
+
+.auth-page .auth-bio-graphic { display:block; width:100%; max-width:118px; height:auto; overflow:visible; }
+.auth-page .auth-faceid-button { background:linear-gradient(145deg,#03182d,#020914 75%); border:1px solid rgba(20,173,255,.75); box-shadow:0 0 18px rgba(0,151,255,.2),inset 0 0 20px rgba(0,105,210,.12); }
+.auth-page .auth-fingerprint-button { background:linear-gradient(145deg,#031c14,#020d0a 75%); border:1px solid rgba(26,225,112,.65); box-shadow:0 0 18px rgba(0,220,105,.16),inset 0 0 20px rgba(0,150,75,.1); }
+.auth-page .auth-faceid-button:hover { box-shadow:0 0 24px rgba(0,175,255,.4),inset 0 0 22px rgba(0,105,210,.16); }
+.auth-page .auth-fingerprint-button:hover { box-shadow:0 0 24px rgba(0,230,110,.34),inset 0 0 22px rgba(0,150,75,.16); }
+.auth-page .auth-scan-line { stroke-width:2.8; stroke-linecap:round; stroke-dasharray:22 138; animation:authBiometricSweep 2.2s ease-in-out infinite; }
+.auth-page .auth-face-scan { stroke:#39d8ff; filter:drop-shadow(0 0 5px #00aaff); }
+.auth-page .auth-fingerprint-scan { stroke:#42ff98; filter:drop-shadow(0 0 5px #00f078); animation-duration:1.8s; }
+.auth-page .auth-scan-pulse { transform-origin:80px 80px; animation:authBioPulse 2.4s ease-in-out infinite; }
+@keyframes authBiometricSweep { 0%,100% { transform:translateY(-43px); opacity:.15; } 50% { transform:translateY(43px); opacity:1; } }
+@keyframes authBioPulse { 0%,100% { transform:scale(.92); opacity:.3; } 50% { transform:scale(1.05); opacity:.85; } }
+@media (max-width:600px) { .auth-page .auth-bio-graphic { max-width:88px; } .auth-page .auth-faceid-button,.auth-page .auth-fingerprint-button { min-height:104px; padding:7px; } }
+@media (prefers-reduced-motion:reduce) { .auth-page .auth-scan-line,.auth-page .auth-scan-pulse { animation:none; } }
+
 }
 `}</style>>
       <main className="narrow auth-page">
@@ -340,7 +397,7 @@ export default function AuthPage({ register }) {
                   finishLoginWithToken(result.accessToken);
                 } catch (err) { setError(friendlyAuthError(err, 'Face ID sign-in failed.')); }
                 finally { setBusy(false); }
-              }} aria-label="Sign in with Face ID" title="Sign in with Face ID">🙂</button>
+              }} aria-label="Sign in with Face ID" title="Sign in with Face ID"><FaceScanGraphic /></button>
 
               <button className="auth-passkey-setup auth-fingerprint-button" type="button" disabled={busy} onClick={async () => {
                 setBusy(true); setError('');
@@ -359,7 +416,7 @@ export default function AuthPage({ register }) {
                   finishLoginWithToken(result.accessToken);
                 } catch (err) { setError(friendlyAuthError(err, 'Fingerprint sign-in failed.')); }
                 finally { setBusy(false); }
-              }} aria-label="Sign in with Fingerprint" title="Sign in with Fingerprint">👆</button>
+              }} aria-label="Sign in with Fingerprint" title="Sign in with Fingerprint"><FingerprintScanGraphic /></button>
 
               <button className="auth-passkey-register-link auth-biometric-setup auth-face-setup" type="button" disabled={busy} onClick={() => setupDeviceBiometric('Face unlock')}>＋ Set up Face Unlock</button>
               <button className="auth-passkey-register-link auth-biometric-setup auth-fingerprint-setup" type="button" disabled={busy} onClick={() => setupDeviceBiometric('Fingerprint')}>＋ Set up Fingerprint Unlock</button>
