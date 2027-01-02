@@ -223,6 +223,11 @@ export default function AuthPage({ register }) {
   align-items: center;
   padding: 18px 12px;
 }
+.auth-brand {
+  justify-content: center;
+  text-align: center;
+}
+.auth-brand > div { text-align: center; }
 .auth-card {
   box-sizing: border-box;
   width: min(100%, 440px);
