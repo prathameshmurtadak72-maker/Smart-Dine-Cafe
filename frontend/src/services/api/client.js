@@ -6,10 +6,11 @@ export async function api(path, body, method) {
 
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
   const isPasskeyRequest = normalizedPath.startsWith('/auth/login/passkey/');
+  const isTableQrImageRequest = /^\/owner\/tables\/\d+\/qr$/.test(normalizedPath);
   const res = await fetch('/api/v1' + normalizedPath, {
     method: requestMethod,
     headers: {
-      'Accept': 'application/json',
+      'Accept': isTableQrImageRequest ? 'image/png' : 'application/json',
       ...(body !== undefined && { 'Content-Type': 'application/json' }),
       ...(token && { Authorization: `Bearer ${token}` })
     },
