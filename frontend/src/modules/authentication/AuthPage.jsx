@@ -401,7 +401,7 @@ export default function AuthPage({ register }) {
 }
 
 `}
-</style>>
+</style>
       <main className="narrow auth-page">
       <div className="auth-decoration auth-decoration-one" />
       <div className="auth-decoration auth-decoration-two" />
