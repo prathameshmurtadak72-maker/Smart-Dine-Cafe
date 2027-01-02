@@ -9809,3 +9809,78 @@ object {
     max-height: 52vh;
   }
 }
+
+
+/* ORDER DATE SHORTCUTS — premium compact row directly under order search */
+.orders-dashboard-section .order-management-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) minmax(145px, 1fr) minmax(145px, 1fr) auto auto;
+  align-items: center;
+  gap: 11px;
+}
+.orders-dashboard-section .order-management-toolbar > .order-day-filter-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  margin: 1px 0 5px;
+  padding: 12px 14px;
+  border: 1px solid rgba(205, 220, 233, .9);
+  border-radius: 15px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(225, 239, 255, .9), transparent 48%),
+    linear-gradient(135deg, #f8fbff, #edf3fa);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 5px 16px rgba(36, 63, 91, .07);
+}
+.orders-dashboard-section .order-day-filter-button {
+  min-height: 39px;
+  padding: 8px 14px;
+  border: 1px solid #d5dfeb;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #ffffff, #edf3f9);
+  color: #29435f;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .01em;
+  line-height: 1.25;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(34, 57, 82, .07), inset 0 1px 0 #fff;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+.orders-dashboard-section .order-day-filter-button:hover {
+  transform: translateY(-2px);
+  border-color: #9fb8d2;
+  box-shadow: 0 7px 15px rgba(34, 57, 82, .12);
+}
+.orders-dashboard-section .order-day-filter-button.is-active {
+  border-color: #b8944f;
+  background: linear-gradient(135deg, #164e3b, #0b3429);
+  color: #fff1cf;
+  box-shadow: 0 5px 13px rgba(13, 61, 44, .22), inset 0 1px 0 rgba(255,255,255,.16);
+}
+@media (max-width: 850px) {
+  .orders-dashboard-section .order-management-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .orders-dashboard-section .order-management-toolbar > .order-day-filter-bar {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 520px) {
+  .orders-dashboard-section .order-management-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .orders-dashboard-section .order-management-toolbar > .order-day-filter-bar {
+    gap: 7px;
+    padding: 10px;
+  }
+  .orders-dashboard-section .order-day-filter-button {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 37px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+}
