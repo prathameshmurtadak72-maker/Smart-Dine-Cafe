@@ -70,7 +70,7 @@ function serializePasskeyCredential(credential) {
 
 function friendlyAuthError(error, fallback = 'Sign-in could not be completed. Please try again.') {
   const message = String(error?.message || '');
-  if (/relying party id|registrable domain suffix|well-known\\/webauthn/i.test(message)) {
+  if (/relying party id|registrable domain suffix|well-known.*webauthn/i.test(message)) {
     return 'Secure passkey sign-in is not configured for this web address yet. Please use email and password for now.';
   }
   if (/not allowed|security error/i.test(message)) {
