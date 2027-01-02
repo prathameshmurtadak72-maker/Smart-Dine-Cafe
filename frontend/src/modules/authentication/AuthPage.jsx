@@ -519,6 +519,26 @@ export default function AuthPage({ register }) {
 @media (max-width:600px) { .auth-page .auth-passkey-actions .auth-faceid-button,.auth-page .auth-passkey-actions .auth-fingerprint-button { min-height:82px; } .auth-page .auth-bio-caption { font-size:9px; } .auth-page .auth-password-toggle { right:5px; } }
 
 
+/* Keep the password eye perfectly stationary in every interaction state */
+.auth-page .auth-password-wrap .auth-password-toggle,
+.auth-page .auth-password-wrap .auth-password-toggle:hover,
+.auth-page .auth-password-wrap .auth-password-toggle:focus,
+.auth-page .auth-password-wrap .auth-password-toggle:focus-visible,
+.auth-page .auth-password-wrap .auth-password-toggle:active {
+  position:absolute !important;
+  top:50% !important;
+  right:8px !important;
+  transform:translateY(-50%) !important;
+  translate:none !important;
+  scale:1 !important;
+  rotate:0deg !important;
+  margin:0 !important;
+  animation:none !important;
+  transition:color .2s ease,filter .2s ease !important;
+}
+.auth-page .auth-password-wrap .auth-password-toggle:active { background:transparent !important; }
+
+
 `}
 </style>
       <main className="narrow auth-page">
