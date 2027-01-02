@@ -9707,3 +9707,105 @@ body:has(.owner-dashboard) {
   box-shadow: 0 0 14px rgba(0, 230, 110, .1) !important;
 }
 
+
+
+/* =========================================================
+   RESPONSIVE MEDIA — images and videos adapt to every screen
+   Additive rules: preserve each asset's aspect ratio and source.
+========================================================= */
+img,
+video,
+picture,
+canvas,
+svg {
+  max-inline-size: 100%;
+}
+
+img,
+video {
+  block-size: auto;
+}
+
+video {
+  display: block;
+  max-inline-size: 100%;
+  object-fit: contain;
+}
+
+picture {
+  display: block;
+  max-inline-size: 100%;
+}
+
+picture img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+
+/* Media inside cards and content panels must not force page overflow. */
+.owner-dashboard img,
+.owner-dashboard video,
+.owner-dashboard picture,
+.auth-page img,
+.auth-page video,
+.auth-page picture {
+  max-inline-size: 100%;
+}
+
+.owner-dashboard video,
+.auth-page video {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: min(70vh, 720px);
+  object-fit: contain;
+}
+
+/* Product/category photos keep their proportions while filling their own frame. */
+.menu-product-image-wrap {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.menu-product-image-wrap img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Embedded media scales with its responsive parent. */
+iframe,
+embed,
+object {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  img,
+  video {
+    max-width: 100%;
+  }
+
+  .owner-dashboard img,
+  .owner-dashboard video,
+  .owner-dashboard picture,
+  .owner-section img,
+  .owner-section video {
+    max-width: 100%;
+  }
+
+  .owner-dashboard video,
+  .auth-page video {
+    max-height: 60vh;
+  }
+}
+
+@media (max-width: 420px) {
+  .owner-dashboard video,
+  .auth-page video {
+    max-height: 52vh;
+  }
+}
