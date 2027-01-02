@@ -71,7 +71,7 @@ function serializePasskeyCredential(credential) {
 function friendlyAuthError(error, fallback = 'Sign-in could not be completed. Please try again.') {
   const message = String(error?.message || '');
   if (/relying party id|registrable domain suffix|well-known.*webauthn/i.test(message)) {
-    return 'Secure passkey sign-in is not configured for this web address yet. Please use email and password for now.';
+    return ''; // Keep technical RP-ID configuration details off the customer-facing login page.
   }
   if (/not allowed|security error/i.test(message)) {
     return 'This device or browser could not start secure passkey sign-in. Please try email and password.';
@@ -138,29 +138,55 @@ export default function AuthPage({ register }) {
 
   return (
     <>
-      <style>{`.auth-page { min-height: 100vh; min-height: 100dvh; }
-.auth-card { max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px); overflow-y: auto; overscroll-behavior: contain; }
+      <style>{`.auth-page {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px 12px;
+}
+.auth-card {
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 .auth-error { max-width: 100%; padding: 8px 10px; font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
 @media (max-width: 600px) {
- .auth-page { min-height: 100vh; min-height: 100dvh; align-items: start; padding: 12px 10px; }
- .auth-card { width: min(100%, 440px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); padding: 19px 16px; border-radius: 17px; }
- .auth-brand { gap: 10px; padding-bottom: 14px; }
- .auth-brand-icon { width: 40px; height: 40px; font-size: 22px; }
- .auth-brand-name { font-size: 16px; }
- .auth-heading { margin: 17px 0 14px; }
- .auth-heading h1 { margin: 7px 0; font-size: clamp(23px, 7vw, 29px); }
- .auth-heading p { font-size: 11px; line-height: 1.5; }
- .auth-form { gap: 12px; }
- .auth-form label { gap: 6px; font-size: 11px; }
- .auth-form input { min-height: 43px; padding: 9px 11px; font-size: 12px; }
- .auth-page .auth-submit { min-height: 46px; }
- .auth-page .auth-passkey-actions { gap: 8px; margin-top: 2px; }
- .auth-page .auth-passkey-actions .auth-faceid-button, .auth-page .auth-passkey-actions .auth-fingerprint-button { min-height: 44px; padding: 9px 11px; font-size: 11px; }
- .auth-page .auth-passkey-actions .auth-passkey-register-link { min-height: 34px; }
- .auth-page .auth-passkey-note { font-size: 9px; line-height: 1.4; }
- .auth-switch { margin-top: 13px; font-size: 11px; }
- .auth-footer { margin-top: 15px; padding-top: 12px; font-size: 9px; }
-}`}</style>
+  .auth-page { min-height: 100vh; min-height: 100dvh; align-items: flex-start; padding: 8px 10px; }
+  .auth-card {
+    width: min(100%, 420px);
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    padding: 15px 14px;
+    border-radius: 16px;
+  }
+  .auth-brand { gap: 8px; padding-bottom: 9px; }
+  .auth-brand-icon { width: 34px; height: 34px; font-size: 18px; }
+  .auth-brand-name { font-size: 14px; }
+  .auth-brand-tagline { font-size: 8px; }
+  .auth-heading { margin: 10px 0 12px; }
+  .auth-eyebrow { font-size: 10px; letter-spacing: 2px; }
+  .auth-heading h1 { margin: 5px 0; font-size: clamp(22px, 6vw, 26px); line-height: 1.12; }
+  .auth-heading p { margin: 5px 0 0; font-size: 12px; line-height: 1.4; }
+  .auth-form { gap: 9px; }
+  .auth-form label { gap: 5px; font-size: 11px; }
+  .auth-form input { min-height: 39px; padding: 8px 10px; font-size: 13px; }
+  .auth-page .auth-submit { min-height: 42px; padding: 9px 12px; font-size: 13px; }
+  .auth-page .auth-passkey-actions { gap: 7px; margin-top: 0; }
+  .auth-page .auth-passkey-actions .auth-faceid-button,
+  .auth-page .auth-passkey-actions .auth-fingerprint-button { min-height: 40px; padding: 8px 10px; font-size: 11px; }
+  .auth-page .auth-passkey-actions .auth-passkey-register-link { min-height: 32px; padding: 7px 9px; font-size: 10px; }
+  .auth-page .auth-passkey-note { display: none; }
+  .auth-switch { margin-top: 9px; font-size: 10px; }
+  .auth-footer { margin-top: 10px; padding-top: 8px; font-size: 9px; }
+}
+`}</style>>
       <main className="narrow auth-page">
       <div className="auth-decoration auth-decoration-one" />
       <div className="auth-decoration auth-decoration-two" />
