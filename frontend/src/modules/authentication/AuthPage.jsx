@@ -374,7 +374,6 @@ export default function AuthPage({ register }) {
 
               <button className="auth-passkey-register-link auth-biometric-setup auth-face-setup" type="button" disabled={busy} onClick={() => setupDeviceBiometric('Face unlock')}>＋ Set up Face Unlock</button>
               <button className="auth-passkey-register-link auth-biometric-setup auth-fingerprint-setup" type="button" disabled={busy} onClick={() => setupDeviceBiometric('Fingerprint')}>＋ Set up Fingerprint Unlock</button>
-              <p className="auth-passkey-note">Both setup buttons use your device's secure platform authenticator. Your phone chooses the supported method; a website cannot force Face Unlock instead of fingerprint. The browser may call this a passkey.</p>
             </div>
           )}}
 
