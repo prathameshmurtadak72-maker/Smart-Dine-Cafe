@@ -364,8 +364,7 @@ export default function AuthPage({ register }) {
               <button className="auth-passkey-register-link auth-biometric-setup auth-face-setup" type="button" disabled={busy} onClick={() => setupDeviceBiometric('Face unlock')}>＋ Set up Face Unlock</button>
               <button className="auth-passkey-register-link auth-biometric-setup auth-fingerprint-setup" type="button" disabled={busy} onClick={() => setupDeviceBiometric('Fingerprint')}>＋ Set up Fingerprint Unlock</button>
             </div>
-          )}}
-
+          )}
 
         </form>
 
