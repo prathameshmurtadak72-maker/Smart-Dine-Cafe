@@ -556,6 +556,46 @@ export default function AuthPage({ register }) {
 }
 
 
+/* Animated champagne Welcome back heading */
+.auth-page .auth-heading h1 {
+  position:relative;
+  display:inline-block;
+  color:#f4ead2;
+  background:linear-gradient(105deg,#fff8e8 0%,#e5c987 24%,#fffdf5 42%,#cda85f 58%,#fff1cf 76%,#f4ead2 100%);
+  background-size:220% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 18px rgba(225,190,115,.12);
+  animation:cafeWelcomeReveal .9s cubic-bezier(.18,.78,.24,1) both,cafeWelcomeShimmer 5s 1s linear infinite,cafeWelcomeGlow 3.4s 1.2s ease-in-out infinite;
+  will-change:background-position,filter,transform;
+}
+.auth-page .auth-heading h1::after {
+  content:"";
+  position:absolute;
+  left:50%; bottom:-7px;
+  width:0; height:1px;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,#e7c77f,transparent);
+  box-shadow:0 0 9px rgba(231,199,127,.5);
+  animation:cafeWelcomeUnderline .75s .55s ease-out forwards;
+}
+@keyframes cafeWelcomeReveal {
+  from { opacity:0; transform:translateY(15px) scale(.97); filter:blur(5px); }
+  to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+}
+@keyframes cafeWelcomeShimmer { to { background-position:220% center; } }
+@keyframes cafeWelcomeGlow {
+  0%,100% { filter:drop-shadow(0 0 2px rgba(225,190,115,.12)); }
+  50% { filter:drop-shadow(0 0 9px rgba(225,190,115,.32)); }
+}
+@keyframes cafeWelcomeUnderline { to { width:76%; } }
+@media (prefers-reduced-motion:reduce) {
+  .auth-page .auth-heading h1,.auth-page .auth-heading h1::after { animation:none !important; }
+  .auth-page .auth-heading h1 { background-position:center; }
+}
+
+
 `}
 </style>
       <main className="narrow auth-page">
