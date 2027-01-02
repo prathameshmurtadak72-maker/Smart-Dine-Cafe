@@ -201,7 +201,7 @@ export default function AuthPage({ register }) {
   }
   .auth-brand { gap: 8px; padding-bottom: 9px; }
   .auth-brand-icon { width: 34px; height: 34px; font-size: 18px; }
-  .auth-brand-name { font-size: 14px; }
+  .auth-brand-name { font-size: 20px; letter-spacing: 1.5px; }
   .auth-brand-tagline { font-size: 8px; }
   .auth-heading { margin: 10px 0 12px; }
   .auth-eyebrow { font-size: 10px; letter-spacing: 2px; }
