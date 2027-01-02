@@ -140,6 +140,7 @@ export default function AuthPage({ register }) {
   useEffect(() => { document.title = restaurantName; }, [restaurantName]);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [showBiometricSetup, setShowBiometricSetup] = useState(false);
   const formRef = useRef(null);
 
   async function setupDeviceBiometric(label) {
@@ -255,7 +256,26 @@ export default function AuthPage({ register }) {
   .auth-page .auth-passkey-actions { gap: 7px; margin-top: 0; }
   .auth-page .auth-passkey-actions .auth-faceid-button,
   .auth-page .auth-passkey-actions .auth-fingerprint-button { min-height: 40px; padding: 8px 10px; font-size: 11px; }
-  .auth-page .auth-passkey-actions .auth-passkey-register-link { min-height: 32px; padding: 7px 9px; font-size: 10px; }
+  .auth-page .auth-biometric-setup-choices {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 8px;
+  border: 1px solid rgba(225, 199, 143, .2);
+  border-radius: 11px;
+  background: rgba(255,255,255,.035);
+}
+.auth-page .auth-biometric-setup-choices span {
+  flex-basis: 100%;
+  color: rgba(247,232,198,.82);
+  font-size: 10px;
+  text-align: center;
+}
+.auth-page .auth-passkey-actions .auth-passkey-register-link { min-height: 32px; padding: 7px 9px; font-size: 10px; }
   .auth-page .auth-passkey-note { display: block; margin: 6px 0 0; font-size: 9px; line-height: 1.35; }
   .auth-page .auth-biometric-instructions { font-size: 10px; }
   .auth-password-wrap { position: relative; display: flex; align-items: center; width: 100%; }
@@ -418,8 +438,22 @@ export default function AuthPage({ register }) {
                 finally { setBusy(false); }
               }} aria-label="Sign in with Fingerprint" title="Sign in with Fingerprint"><FingerprintScanGraphic /></button>
 
-              <button className="auth-passkey-register-link auth-biometric-setup auth-face-setup" type="button" disabled={busy} onClick={() => setupDeviceBiometric('Face unlock')}>＋ Set up Face Unlock</button>
-              <button className="auth-passkey-register-link auth-biometric-setup auth-fingerprint-setup" type="button" disabled={busy} onClick={() => setupDeviceBiometric('Fingerprint')}>＋ Set up Fingerprint Unlock</button>
+              <button
+                className="auth-passkey-register-link auth-biometric-setup"
+                type="button"
+                disabled={busy}
+                aria-expanded={showBiometricSetup}
+                onClick={() => setShowBiometricSetup(value => !value)}
+              >
+                {showBiometricSetup ? '✕ Cancel setup' : '＋ Set up biometric'}
+              </button>
+              {showBiometricSetup && (
+                <div className="auth-biometric-setup-choices">
+                  <span>Choose what to set up</span>
+                  <button className="auth-passkey-register-link" type="button" disabled={busy} onClick={() => setupDeviceBiometric('Face unlock')}>Face Unlock</button>
+                  <button className="auth-passkey-register-link" type="button" disabled={busy} onClick={() => setupDeviceBiometric('Fingerprint')}>Fingerprint</button>
+                </div>
+              )}
             </div>
           )}
 
